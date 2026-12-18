@@ -24,6 +24,8 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [lightbox, setLightbox] = useState<ActiveLightbox | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const isOpen = lightbox !== null;
 
   const visibleAlbums = useMemo(() => {
     if (selectedCategory === 'All') return albums;
@@ -31,8 +33,9 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   }, [albums, selectedCategory]);
 
   useEffect(() => {
-    if (!lightbox) return;
+    if (!isOpen) return;
 
+    triggerRef.current = document.activeElement as HTMLElement | null;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
@@ -63,8 +66,9 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = originalOverflow;
+      triggerRef.current?.focus();
     };
-  }, [lightbox]);
+  }, [isOpen]);
 
   const currentPhoto = lightbox ? lightbox.photos[lightbox.index] : null;
 

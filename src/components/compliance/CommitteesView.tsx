@@ -1,0 +1,281 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import {
+  Download,
+  ExternalLink,
+  FileClock,
+  Mail,
+  Phone,
+  Scale,
+  ShieldAlert,
+  UserCheck,
+  Users,
+} from 'lucide-react';
+import type { CommitteeWithMembers } from '@/types/database';
+
+export interface CommitteesViewProps {
+  committees: CommitteeWithMembers[];
+}
+
+export function CommitteesView({ committees }: CommitteesViewProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeCommittee = committees[activeIndex] ?? committees[0];
+
+  if (!activeCommittee) {
+    return null;
+  }
+
+  const isExternalLink = (url: string) => /^https?:\/\//i.test(url);
+
+  return (
+    <div className="space-y-6">
+      {/* Accessible Tab Bar */}
+      <div
+        role="tablist"
+        aria-label="Statutory Committees and Cells"
+        className="flex flex-wrap gap-2 rounded-2xl border border-jain-blue/15 bg-white p-2.5 shadow-xs"
+      >
+        {committees.map((committee, index) => {
+          const isSelected = index === activeIndex;
+          return (
+            <button
+              key={committee.id}
+              id={`tab-${committee.slug}`}
+              role="tab"
+              type="button"
+              aria-selected={isSelected}
+              aria-controls={`panel-${committee.slug}`}
+              onClick={() => setActiveIndex(index)}
+              className={`rounded-xl px-4 py-2.5 text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 sm:text-sm ${
+                isSelected
+                  ? 'bg-jain-navy text-white shadow-xs'
+                  : 'text-jain-navy hover:bg-jain-ice'
+              }`}
+            >
+              {committee.short_name || committee.name}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Active Committee Panel */}
+      <div
+        id={`panel-${activeCommittee.slug}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${activeCommittee.slug}`}
+        className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-sm sm:p-8"
+      >
+        <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 lg:flex-row lg:items-start">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-jain-blue">
+              AICTE APH 2024–27 Statutory Cell
+            </p>
+            <h2 className="mt-1.5 font-serif text-2xl font-bold text-jain-navy sm:text-3xl">
+              {activeCommittee.name}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-700">
+              {activeCommittee.description}
+            </p>
+          </div>
+
+          {activeCommittee.external_url && (
+            <div className="shrink-0">
+              {isExternalLink(activeCommittee.external_url) ? (
+                <a
+                  href={activeCommittee.external_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-jain-cta px-4 py-2.5 text-xs font-bold text-jain-navy shadow-xs transition hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-jain-navy"
+                >
+                  <span>Visit Official Portal</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  href={activeCommittee.external_url}
+                  className="inline-flex items-center gap-2 rounded-lg bg-jain-cta px-4 py-2.5 text-xs font-bold text-jain-navy shadow-xs transition hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-jain-navy"
+                >
+                  <span>Lodge Online Grievance</span>
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Nodal Officer + Helpline / Ombudsman Cards */}
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-xl border border-jain-blue/15 bg-jain-ice/50 p-4">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-royal">
+              <UserCheck className="h-4 w-4" aria-hidden="true" />
+              <span>Nodal Officer / Chairperson</span>
+            </div>
+            <p className="mt-2 font-serif text-base font-bold text-jain-navy">
+              {activeCommittee.nodal_officer || '[To Be Updated via /admin]'}
+            </p>
+            <div className="mt-2 space-y-1 text-xs text-slate-700">
+              {activeCommittee.nodal_phone && (
+                <p className="flex items-center gap-1.5 font-tabular">
+                  <Phone className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
+                  <span>{activeCommittee.nodal_phone}</span>
+                </p>
+              )}
+              {activeCommittee.nodal_email && (
+                <p className="flex items-center gap-1.5">
+                  <Mail className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
+                  <a
+                    href={`mailto:${activeCommittee.nodal_email}`}
+                    className="underline decoration-jain-blue/40 hover:text-jain-royal"
+                  >
+                    {activeCommittee.nodal_email}
+                  </a>
+                </p>
+              )}
+            </div>
+          </div>
+
+          {activeCommittee.helpline && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
+                <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                <span>Helpline &amp; Reporting</span>
+              </div>
+              <p className="mt-2 font-tabular text-sm font-bold text-jain-navy">
+                {activeCommittee.helpline}
+              </p>
+              {activeCommittee.slug === 'anti-ragging' && (
+                <p className="mt-1.5 text-xs text-slate-700">
+                  Submit mandatory Anti-Ragging Affidavit online at{' '}
+                  <a
+                    href="https://www.antiragging.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-jain-royal underline"
+                  >
+                    antiragging.in
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* KUD Ombudsman Info (for SGRC) */}
+        {activeCommittee.ombudsman_info && (
+          <div className="mt-4 rounded-xl border border-jain-navy/15 bg-jain-navy p-4 text-white">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
+              <Scale className="h-4 w-4" aria-hidden="true" />
+              <span>University Appointed Ombudsman</span>
+            </div>
+            <p className="mt-1.5 text-sm leading-relaxed text-blue-100">
+              {activeCommittee.ombudsman_info}
+            </p>
+          </div>
+        )}
+
+        {/* Member Roster Table */}
+        <div className="mt-8">
+          <div className="flex items-center gap-2">
+            <Users className="h-4 w-4 text-jain-blue" aria-hidden="true" />
+            <h3 className="font-serif text-lg font-bold text-jain-navy">
+              Committee Member Roster
+            </h3>
+          </div>
+
+          <div className="mt-3 overflow-hidden rounded-xl border border-slate-200">
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
+                    <th scope="col" className="px-4 py-3">
+                      Member Name
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Role
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Designation
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Contact
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 bg-white">
+                  {activeCommittee.members.map((member) => (
+                    <tr key={member.id} className="hover:bg-jain-ice/35">
+                      <td className="px-4 py-3 font-semibold text-jain-navy">{member.name}</td>
+                      <td className="px-4 py-3 text-slate-700">{member.role}</td>
+                      <td className="px-4 py-3 text-slate-600">{member.designation}</td>
+                      <td className="px-4 py-3 font-tabular text-xs text-slate-600">
+                        {member.phone || member.email ? (
+                          <div className="space-y-0.5">
+                            {member.phone && <p>{member.phone}</p>}
+                            {member.email && <p>{member.email}</p>}
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">Via Campus Office</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {/* Linked Committee PDFs */}
+        <div className="mt-8 border-t border-slate-100 pt-6">
+          <h3 className="font-serif text-lg font-bold text-jain-navy">
+            Official Constitution Orders &amp; Minutes
+          </h3>
+          {activeCommittee.documents.length === 0 ? (
+            <p className="mt-2 text-xs text-slate-500">
+              No documents attached to this committee yet.
+            </p>
+          ) : (
+            <ul className="mt-3 space-y-3">
+              {activeCommittee.documents.map((doc) => {
+                const isPublished = doc.status === 'published' && Boolean(doc.file_url);
+                return (
+                  <li
+                    key={doc.id}
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-jain-navy">{doc.title}</p>
+                      <p className="mt-0.5 text-xs text-slate-600">
+                        AY {doc.academic_year}
+                        {doc.notes ? ` · ${doc.notes}` : ''}
+                      </p>
+                    </div>
+
+                    {isPublished && doc.file_url ? (
+                      <a
+                        href={doc.file_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-jain-navy px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta"
+                      >
+                        <Download className="h-3.5 w-3.5 text-jain-cta" aria-hidden="true" />
+                        <span>Download PDF</span>
+                      </a>
+                    ) : (
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">
+                        <FileClock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>[Pending Official Upload]</span>
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
