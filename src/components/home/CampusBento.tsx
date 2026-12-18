@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { GalleryAlbumWithPhotos } from '@/types/database';
 import { Reveal } from '@/components/motion/Reveal';
 
@@ -55,9 +55,6 @@ export function CampusBento({ albums }: CampusBentoProps) {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                Vidyanagar Campus Culture
-              </p>
               <h2
                 id="campus-bento-heading"
                 className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -65,10 +62,8 @@ export function CampusBento({ albums }: CampusBentoProps) {
                 Management Fests, NSS Outreach &amp; Student Leadership
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-700">
-                From flagship BBA fests like <span className="font-semibold text-jain-navy">Prudence</span>,{' '}
-                <span className="font-semibold text-jain-navy">Cavalcade</span>, and{' '}
-                <span className="font-semibold text-jain-navy">Infinity</span> to our state-award-winning
-                NSS community camps, Vidyanagar campus life builds real-world leadership.
+                See photos from Prudence, Cavalcade and Infinity, along with NSS community camps
+                and other events at the Vidyanagar campus.
               </p>
             </div>
 
@@ -92,21 +87,14 @@ export function CampusBento({ albums }: CampusBentoProps) {
               >
                 <Image
                   src={album.cover_image_url}
-                  alt={album.title}
+                  alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-jain-navy/95 via-jain-navy/40 to-transparent"
-                  aria-hidden="true"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-jain-cta backdrop-blur-sm">
-                    <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    {badge}
-                  </span>
-                  <h3 className="mt-2 font-serif text-lg font-bold leading-snug text-white">
+                <div className="absolute inset-x-0 bottom-0 bg-jain-navy px-4 py-3 text-white">
+                  <p className="text-xs text-blue-100">{badge}</p>
+                  <h3 className="mt-1 font-serif text-lg font-bold leading-snug text-white">
                     {album.title}
                   </h3>
                 </div>

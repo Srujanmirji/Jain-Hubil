@@ -41,13 +41,9 @@ export default async function AboutPage() {
     <>
       {/* Deep Blue Editorial Page Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+            <p className="text-xs font-bold text-jain-cta">
               {institution.trustName}
             </p>
             <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
@@ -65,9 +61,6 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                Institutional Profile
-              </p>
               <h2
                 id="overview-heading"
                 className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -114,9 +107,6 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                Guiding Philosophy
-              </p>
               <h2
                 id="vision-mission-heading"
                 className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -168,9 +158,6 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                Academic &amp; Institutional Leadership
-              </p>
               <h2
                 id="leadership-heading"
                 className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -240,7 +227,7 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-jain-cta">
                 <Network className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>AICTE Governance Transparency</span>
               </p>
@@ -289,7 +276,7 @@ export default async function AboutPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
               <div className="rounded-2xl border border-jain-blue/15 bg-white p-8 shadow-sm">
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold text-jain-blue">
                   <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{institution.campusName}</span>
                 </p>

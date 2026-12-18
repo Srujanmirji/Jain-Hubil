@@ -18,9 +18,6 @@ export function BbaHighlights({ bbaContent }: BbaHighlightsProps) {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                Why JAIN College, Hubli BBA
-              </p>
               <h2
                 id="bba-highlights-heading"
                 className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -91,7 +88,7 @@ export function BbaHighlights({ bbaContent }: BbaHighlightsProps) {
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-jain-cta">
                   <BookOpen className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-blue-200">
+                <p className="mt-4 text-xs font-semibold text-blue-200">
                   {bbaContent.duration}
                 </p>
                 <h3 className="mt-1 font-serif text-2xl font-bold text-white">
@@ -120,7 +117,7 @@ export function BbaHighlights({ bbaContent }: BbaHighlightsProps) {
               <h3 className="font-serif text-2xl font-bold text-jain-navy">
                 Experiential BBA Pedagogy
               </h3>
-              <span className="text-xs font-semibold uppercase tracking-wider text-jain-blue">
+              <span className="text-xs font-semibold text-jain-blue">
                 Beyond Classroom Theory
               </span>
             </div>

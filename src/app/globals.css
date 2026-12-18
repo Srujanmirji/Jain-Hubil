@@ -1,3 +1,5 @@
+/* Hallmark · genre: editorial · theme: JAIN Blue · built: the project · redesign: polish */
+/* Lead with the BBA programme and a real campus photograph. */
 @import "tailwindcss";
 
 @theme inline {
@@ -23,9 +25,22 @@
   --jain-blue-bright: #0558A5;
   --jain-ice: #EEF4FB;
   --jain-cta: #F59E0B;
-  --jain-ink: #0F172A;
+  --jain-ink: #10213A;
   --jain-muted: #475569;
   --jain-border: #D6E3F3;
+  --jain-white: #F6F8FF;
+  --jain-on-navy: #F2F6FC;
+  --contrast-black: #000000;
+  --contrast-blue: #111111;
+  --contrast-surface: #1A1A1A;
+  --contrast-accent: #FACC15;
+  --contrast-muted: #E5E7EB;
+  --jain-focus-halo: rgba(0, 28, 84, 0.28);
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 html {
@@ -52,25 +67,25 @@ html.font-scale-xl {
 
 /* GIGW 3.0 High Contrast Mode */
 html.high-contrast {
-  --jain-navy: #000000;
-  --jain-royal: #000000;
-  --jain-blue: #111111;
-  --jain-blue-bright: #FACC15;
-  --jain-ice: #1A1A1A;
-  --jain-cta: #FACC15;
-  --jain-ink: #FFFFFF;
-  --jain-muted: #E5E7EB;
-  --jain-border: #FACC15;
+  --jain-navy: var(--contrast-black);
+  --jain-royal: var(--contrast-black);
+  --jain-blue: var(--contrast-blue);
+  --jain-blue-bright: var(--contrast-accent);
+  --jain-ice: var(--contrast-surface);
+  --jain-cta: var(--contrast-accent);
+  --jain-ink: var(--jain-white);
+  --jain-muted: var(--contrast-muted);
+  --jain-border: var(--contrast-accent);
 }
 
 html.high-contrast body {
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
+  background-color: var(--jain-navy) !important;
+  color: var(--jain-white) !important;
 }
 
 html.high-contrast a,
 html.high-contrast button {
-  color: #FACC15;
+  color: var(--jain-cta);
 }
 
 html.high-contrast section,
@@ -79,9 +94,9 @@ html.high-contrast footer,
 html.high-contrast main,
 html.high-contrast article,
 html.high-contrast aside {
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
-  border-color: #FACC15 !important;
+  background-color: var(--jain-navy) !important;
+  color: var(--jain-white) !important;
+  border-color: var(--jain-cta) !important;
 }
 
 /* Accessible focus outlines (WCAG 2.2 AA) */
@@ -93,25 +108,32 @@ html.high-contrast aside {
 /* GIGW 3.0 Enhanced Focus Ring Mode */
 html.focus-highlight *:focus,
 html.focus-highlight *:focus-visible {
-  outline: 4px solid #F59E0B !important;
+  outline: 4px solid var(--jain-cta) !important;
   outline-offset: 3px !important;
-  box-shadow: 0 0 0 6px rgba(0, 28, 84, 0.28) !important;
+  box-shadow: 0 0 0 6px var(--jain-focus-halo) !important;
 }
 
 .skip-to-content {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   z-index: 100;
   background-color: var(--jain-navy);
-  color: #FFFFFF;
-  padding: 0.75rem 1.25rem;
+  color: var(--jain-on-navy);
   font-weight: 600;
 }
 
 .skip-to-content:focus {
   left: 0.5rem;
   top: 0.5rem;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 0.75rem 1.25rem;
 }
 
 /* Seamless infinite marquee keyframes */
@@ -130,5 +152,31 @@ html.focus-highlight *:focus-visible {
   }
   to {
     transform: translate3d(0, 0, 0);
+  }
+}
+
+h1, h2, h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+#home-heading ~ div a:active {
+  transform: translateY(1px);
+}
+
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

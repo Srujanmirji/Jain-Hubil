@@ -26,7 +26,7 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
   });
 
   describe('Homepage (/)', () => {
-    it('renders hero, 4-stat bar, trust strip, 5 VEPs, recruiters, faculty, campus bento, 5-step admissions, and notices with zero PUC/B.Com mentions', async () => {
+    it('renders hero, programme facts, trust strip, 5 VEPs, recruiters, faculty, campus bento, 5-step admissions, and notices with zero PUC/B.Com mentions', async () => {
       const ui = await HomePage();
       const { container } = render(ui);
 
@@ -37,21 +37,21 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       expect(
         screen.getByRole('heading', {
           level: 1,
-          name: /Shape Your Management Career.*BBA at JAIN College, Hubli/i,
+          name: /^BBA at JAIN College, Hubli$/i,
         }),
       ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Apply for BBA/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /Ask about admissions/i })).toBeInTheDocument();
       const brochureLink = screen.getByRole('link', { name: /Download Brochure/i });
       expect(brochureLink).toHaveAttribute(
         'href',
         '/documents/3550-Jain-college-hubli-brochure-2023-V1.pdf',
       );
 
-      // Above-the-fold 4-stat bar
-      expect(screen.getByText('APH 2024–27')).toBeInTheDocument();
-      expect(screen.getByText('3 Yrs / 6 Sems')).toBeInTheDocument();
-      expect(screen.getAllByText('5 VEPs').length).toBeGreaterThanOrEqual(1);
-      expect(screen.getByText('100% Mentoring')).toBeInTheDocument();
+      // Above-the-fold programme facts
+      expect(screen.getByText('3 years')).toBeInTheDocument();
+      expect(screen.getByText('6 semesters')).toBeInTheDocument();
+      expect(screen.getByText('5 programmes')).toBeInTheDocument();
+      expect(screen.queryByText(/100% Mentoring/i)).not.toBeInTheDocument();
 
       // Trust strip & 1-click disclosure link
       const disclosureLinks = screen.getAllByRole('link', { name: /Mandatory Disclosure/i });

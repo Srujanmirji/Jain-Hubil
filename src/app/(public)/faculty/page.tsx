@@ -28,15 +28,8 @@ export default async function FacultyPage() {
     <>
       {/* Deep Navy Editorial Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
-              Department of Business Administration
-            </p>
             <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
               BBA Faculty Directory
             </h1>
@@ -53,7 +46,7 @@ export default async function FacultyPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-jain-blue/15 bg-white p-5 shadow-2xs">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
+              <div className="flex items-center gap-2 text-xs font-bold text-jain-blue">
                 <Users className="h-4 w-4" aria-hidden="true" />
                 <span>Listed BBA Faculty</span>
               </div>
@@ -64,7 +57,7 @@ export default async function FacultyPage() {
             </div>
 
             <div className="rounded-2xl border border-jain-blue/15 bg-white p-5 shadow-2xs">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
+              <div className="flex items-center gap-2 text-xs font-bold text-jain-blue">
                 <Award className="h-4 w-4" aria-hidden="true" />
                 <span>Doctoral / Pursuing PhD</span>
               </div>
@@ -75,7 +68,7 @@ export default async function FacultyPage() {
             </div>
 
             <div className="rounded-2xl border border-jain-blue/15 bg-white p-5 shadow-2xs">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
+              <div className="flex items-center gap-2 text-xs font-bold text-jain-blue">
                 <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Avg. Teaching Experience</span>
               </div>
@@ -86,7 +79,7 @@ export default async function FacultyPage() {
             </div>
 
             <div className="rounded-2xl border border-jain-navy/20 bg-jain-navy p-5 text-white shadow-2xs">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
+              <div className="flex items-center gap-2 text-xs font-bold text-jain-cta">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>SFR &amp; Cadre Ratio</span>
               </div>
@@ -120,9 +113,6 @@ export default async function FacultyPage() {
                 />
               </div>
               <div className="p-6 lg:col-span-5 lg:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                  Vidyanagar Academic Mentors
-                </p>
                 <h2 className="mt-2 font-serif text-2xl font-bold text-jain-navy">
                   Dedicated BBA Faculty Team
                 </h2>

@@ -22,7 +22,7 @@ export function AdmissionsFunnel({ admissions }: AdmissionsFunnelProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+            <p className="text-xs font-bold text-jain-blue">
               Admissions {admissions.academicYear} · Vidyanagar BBA Campus
             </p>
             <h2

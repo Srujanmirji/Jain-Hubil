@@ -39,7 +39,7 @@ export function NoticesSection({ notices }: NoticesSectionProps) {
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-jain-blue">
                 <Bell className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Announcements &amp; Campus Updates</span>
               </p>
@@ -90,7 +90,7 @@ export function NoticesSection({ notices }: NoticesSectionProps) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${TYPE_STYLES[item.type]}`}
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${TYPE_STYLES[item.type]}`}
                     >
                       {item.type}
                     </span>

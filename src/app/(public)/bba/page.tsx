@@ -54,32 +54,23 @@ export default async function BbaPage() {
     <>
       {/* Christ-Inspired Deep Navy Programme Hero */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal direction="down" distance={14} className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
-                Undergraduate Management Programme
-              </p>
               <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
                 {bba.programName}
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
-                Industry-oriented management education at {institution.name} combining Karnatak
-                University academic rigour, 5 hands-on Value Enhancement Programmes, and dedicated
-                corporate mentoring.
+                A full-time, six-semester programme at {institution.name}, affiliated to Karnatak
+                University, Dharwad. Students take five Value Enhancement Programmes alongside
+                their degree coursework.
               </p>
 
               {/* Programme Tags */}
               <div className="mt-6 flex flex-wrap gap-2.5">
                 {[
-                  '3 Years · 6 Semesters',
-                  'Full-Time On Campus',
-                  'Karnatak University, Dharwad',
-                  'AICTE Approved',
+                  '3 years',
+                  'Vidyanagar campus',
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -111,7 +102,7 @@ export default async function BbaPage() {
                 </div>
               ) : (
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
+                  <div className="flex items-center gap-2 text-xs font-bold text-jain-cta">
                     <GraduationCap className="h-4 w-4" aria-hidden="true" />
                     <span>From the Desk of HOD – BBA</span>
                   </div>
@@ -151,7 +142,7 @@ export default async function BbaPage() {
                   aria-label="On this page"
                   className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-xs"
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+                  <p className="text-xs font-bold text-jain-blue">
                     Programme Guide
                   </p>
                   <ul className="mt-4 space-y-1.5">
@@ -171,13 +162,13 @@ export default async function BbaPage() {
 
                 {/* Quick Facts Card */}
                 <div className="rounded-2xl bg-jain-navy p-6 text-white shadow-md">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+                  <p className="text-xs font-bold text-jain-cta">
                     Quick Facts
                   </p>
                   <dl className="mt-4 divide-y divide-white/15 text-sm">
                     {quickFacts.map((fact) => (
                       <div key={fact.label} className="py-3 first:pt-0 last:pb-0">
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-blue-200">
+                        <dt className="text-xs font-semibold text-blue-200">
                           {fact.label}
                         </dt>
                         <dd className="mt-0.5 font-medium text-white">{fact.value}</dd>
@@ -212,9 +203,6 @@ export default async function BbaPage() {
                 aria-labelledby="about-bba-heading"
                 className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
               >
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                  Programme Overview
-                </p>
                 <h2
                   id="about-bba-heading"
                   className="mt-2 font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
@@ -236,9 +224,6 @@ export default async function BbaPage() {
                       <Target className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
-                        9 Programme Educational Objectives
-                      </p>
                       <h2
                         id="objectives-outcomes-heading"
                         className="font-serif text-2xl font-bold text-jain-navy"
@@ -268,7 +253,7 @@ export default async function BbaPage() {
                       <Award className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
+                      <p className="text-xs font-bold text-jain-blue">
                         7 Graduate Attributes
                       </p>
                       <h3 className="font-serif text-2xl font-bold text-jain-navy">
@@ -296,7 +281,7 @@ export default async function BbaPage() {
               {/* 5 Value Enhancement Programmes */}
               <section id="veps" aria-labelledby="veps-heading" className="scroll-mt-24">
                 <div className="mb-5">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-jain-blue">
                     <Sparkles className="h-3.5 w-3.5 text-jain-cta" aria-hidden="true" />
                     <span>Career-Ready Differentiators</span>
                   </p>
@@ -360,9 +345,6 @@ export default async function BbaPage() {
                 aria-labelledby="pedagogy-heading"
                 className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
               >
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                  Teaching &amp; Learning Methodology
-                </p>
                 <h2
                   id="pedagogy-heading"
                   className="mt-1 font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
@@ -390,7 +372,7 @@ export default async function BbaPage() {
                 </div>
 
                 <div className="mt-6 rounded-xl border border-jain-navy/15 bg-jain-navy p-5 text-white">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
+                  <div className="flex items-center gap-2 text-xs font-bold text-jain-cta">
                     <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
                     <span>Examination &amp; Continuous Assessment</span>
                   </div>

@@ -36,14 +36,14 @@ export default async function HomePage() {
     <>
       <HeroSection
         hero={settings.hero}
-        stats={settings.stats}
+        stats={settings.stats.filter(({ value }) => value !== '100% Mentoring' && value !== 'APH 2024–27')}
         pinnedNotice={pinnedNotice}
       />
       <TrustStrip institution={settings.institution} />
       <BbaHighlights bbaContent={settings.bba_content} />
       <PlacementsPreview
         placementsContent={settings.placements_content}
-        stats={placements.stats}
+        stats={placements.stats.filter(({ value }) => value !== '100% Students')}
         recruiters={placements.recruiters}
       />
       <FacultyPreview faculty={faculty} />

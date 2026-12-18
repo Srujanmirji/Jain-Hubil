@@ -127,9 +127,6 @@ export function MegaMenuOverlay({
         <div className="flex flex-col justify-between bg-gradient-to-br from-jain-navy via-jain-royal to-jain-blue p-6 text-white sm:p-8 lg:w-5/12">
           <div>
             <div className="pr-12 lg:pr-0">
-              <p className="text-xs font-semibold uppercase tracking-widest text-jain-cta">
-                Quick Access & Portals
-              </p>
               <h2 className="mt-1 font-serif text-2xl font-bold text-white">
                 {institution.name}
               </h2>
@@ -237,7 +234,7 @@ export function MegaMenuOverlay({
 
             <div className="mt-2 grid gap-8 sm:grid-cols-2 lg:mt-6 lg:grid-cols-3">
               <div>
-                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
+                <h3 className="flex items-center gap-2 text-xs font-bold text-jain-blue">
                   <GraduationCap className="h-4 w-4" aria-hidden="true" />
                   <span>Academics & BBA</span>
                 </h3>
@@ -276,7 +273,7 @@ export function MegaMenuOverlay({
               </div>
 
               <div>
-                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
+                <h3 className="flex items-center gap-2 text-xs font-bold text-jain-blue">
                   <Building2 className="h-4 w-4" aria-hidden="true" />
                   <span>Campus & Careers</span>
                 </h3>
@@ -315,7 +312,7 @@ export function MegaMenuOverlay({
               </div>
 
               <div>
-                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
+                <h3 className="flex items-center gap-2 text-xs font-bold text-jain-blue">
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   <span>AICTE & Statutory</span>
                 </h3>
