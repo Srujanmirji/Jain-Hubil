@@ -190,7 +190,7 @@ export default async function PlacementsPage() {
                 </div>
                 <figcaption className="p-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
-                    Alumni Spotlight · National Honour
+                    Alumni news
                   </p>
                   <h3 className="mt-1 font-serif text-lg font-bold text-jain-navy">
                     Rushali Doshi — Honoured by Hon. Home Minister Shri Amit
@@ -224,7 +224,7 @@ export default async function PlacementsPage() {
                   id="c2c-heading"
                   className="mt-5 font-serif text-2xl font-bold text-white"
                 >
-                  Connect to Careers — Flagship Campus Drive
+                  Connect to Careers campus drive
                 </h2>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-blue-100/90">
                   {content.connectToCareersHighlight}

@@ -37,6 +37,9 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       );
       expect(within(screen.getByRole('navigation', { name: 'Popular college resources' })).getByRole('link', { name: 'Mandatory Disclosure' })).toHaveAttribute('href', '/mandatory-disclosure');
       expect(screen.getByRole('heading', { name: 'Discover the BBA programme' })).toBeInTheDocument();
+      // Claims the college has not verified, and the closed admissions cycle, stay off the page.
+      expect(screen.queryByText(/100% Mentoring/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/2025–26 Open/i)).not.toBeInTheDocument();
       expect(screen.getByRole('heading', { name: 'Value Enhancement Programmes' })).toBeInTheDocument();
       expect(screen.getByText(/Maya Kulhalli/i)).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'Browse the photo gallery' })).toHaveAttribute('href', '/campus-life#gallery');

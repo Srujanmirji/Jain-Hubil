@@ -132,7 +132,7 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="text-sm font-bold text-white">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -151,7 +151,7 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
 
           {/* Column 3: AICTE & Statutory Info */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="text-sm font-bold text-white">
               AICTE &amp; Statutory Info
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
@@ -170,7 +170,7 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
 
           {/* Column 4: Helplines & Admissions */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="text-sm font-bold text-white">
               Helplines &amp; Portals
             </h3>
             <div className="mt-4 space-y-4">

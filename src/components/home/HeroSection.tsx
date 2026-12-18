@@ -29,11 +29,17 @@ const eventSlides = [
   },
 ];
 
+// Seed-data defaults the carousel replaces: only a banner the college uploads itself becomes an extra slide.
+const DEFAULT_BANNERS = [
+  '/images/brand/jain-college-banner.jpg',
+  '/images/gallery/bba-freshers-meet-prarambh/1.jpg',
+];
+const DEFAULT_APPLY_LABELS = ['apply for bba', 'ask about admissions'];
+
 export function HeroSection({ hero }: { hero: HeroSettings }) {
   const { openEnquiryDrawer } = useEnquiryDrawer();
   const slides =
-    hero.heroImageUrl &&
-    hero.heroImageUrl !== '/images/brand/jain-college-banner.jpg'
+    hero.heroImageUrl && !DEFAULT_BANNERS.includes(hero.heroImageUrl)
       ? [
           { src: hero.heroImageUrl, title: 'JAIN College banner', focus: DEFAULT_FOCUS },
           ...eventSlides,
@@ -49,11 +55,13 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
   const defaultApply =
     hero.primaryCtaHref === '/admissions#enquiry-form' || !hero.primaryCtaHref;
   const applyLabel =
-    hero.primaryCtaLabel === 'Apply for BBA'
+    !hero.primaryCtaLabel ||
+    DEFAULT_APPLY_LABELS.includes(hero.primaryCtaLabel.toLowerCase())
       ? 'Apply Now'
-      : hero.primaryCtaLabel || 'Apply Now';
+      : hero.primaryCtaLabel;
   const customSecondary =
-    hero.secondaryCtaHref && hero.secondaryCtaLabel !== 'Download Brochure';
+    hero.secondaryCtaHref &&
+    hero.secondaryCtaLabel.toLowerCase() !== 'download brochure';
 
   function step(delta: number) {
     setIndex((index + delta + slides.length) % slides.length);

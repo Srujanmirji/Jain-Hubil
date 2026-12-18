@@ -167,9 +167,6 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
         {/* Header */}
         <div className="flex items-start justify-between gap-4 bg-jain-navy px-6 py-5 text-white">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-jain-cta">
-              Admissions Open · BBA
-            </p>
             <h2 className="mt-1 font-serif text-xl font-bold text-white">
               BBA Admissions Enquiry
             </h2>

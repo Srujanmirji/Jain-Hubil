@@ -52,6 +52,16 @@ html {
   font-size: 100%;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 body {
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -135,18 +145,25 @@ html.focus-highlight *:focus-visible {
 
 .skip-to-content {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   z-index: 100;
   background-color: var(--jain-navy);
   color: #FFFFFF;
-  padding: 0.75rem 1.25rem;
   font-weight: 600;
 }
 
 .skip-to-content:focus {
   left: 0.5rem;
   top: 0.5rem;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 0.75rem 1.25rem;
 }
 
 /* Seamless infinite marquee keyframes */
@@ -318,6 +335,10 @@ html.focus-highlight *:focus-visible {
   .jgi-utility > div::after { content: ""; flex: none; width: 2.5rem; }
   .jgi-utility a { padding-inline: .75rem; }
   .jgi-utility a::before { display: none; }
+}
+/* Without scripting nothing can reveal the content, so show it as it is. */
+@media (scripting: none) {
+  [data-motion-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 /* Reduced motion: drop movement, keep a short fade so state changes stay legible. */
 @media (prefers-reduced-motion: reduce) {
