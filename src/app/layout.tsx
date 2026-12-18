@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col bg-jain-bone font-sans text-jain-ink antialiased">
+      <body suppressHydrationWarning className="flex min-h-screen flex-col bg-jain-bone font-sans text-jain-ink antialiased">
         <a href="#main-content" className="skip-to-content">
           Skip to Main Content
         </a>

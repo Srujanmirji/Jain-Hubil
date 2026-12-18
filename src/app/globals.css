@@ -348,18 +348,29 @@ html.focus-highlight *:focus-visible {
   background: var(--jain-navy);
   color: white;
 }
+/* Desktop: solid Night plate attached to the screen's left edge, floating inside the photo. */
+@media (min-width: 45.0625rem) {
+  .jgi-hero-wrap { width: 100%; max-width: none; padding-inline: 0; }
+  .jgi-hero-plate {
+    width: min(37.5rem, 100%);
+    margin-bottom: 2.5rem;
+    padding: 2.5rem;
+  }
+}
 .jgi-hero-plate > * { animation: jgi-rise 800ms var(--ease-out) both; }
 .jgi-hero-plate > :nth-child(2) { animation-delay: 90ms; }
 .jgi-hero-plate > :nth-child(3) { animation-delay: 180ms; }
 .jgi-hero-plate > :nth-child(4) { animation-delay: 270ms; }
 .jgi-hero h1 {
   margin-top: .75rem;
-  font-size: clamp(2.5rem, 1rem + 3.6vw, 4.25rem);
-  line-height: 1.03;
-  letter-spacing: -.022em;
+  line-height: 1.1;
+  letter-spacing: -.02em;
   text-wrap: balance;
 }
+.jgi-hero .jgi-hero-plate h1 { font-family: var(--font-sans); font-weight: 700; font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem); }
 .jgi-hero p.jgi-hero-sub { margin-top: 1rem; font-size: clamp(1.0625rem, .95rem + .5vw, 1.375rem); line-height: 1.45; color: rgba(255,255,255,.86); }
+.jgi-hero-plate .jgi-button { background: white; border-color: white; color: var(--jain-navy); }
+.jgi-hero-plate .jgi-button:hover { background: var(--jain-ice); border-color: var(--jain-ice); color: var(--jain-navy); }
 .jgi-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin-top: 1.5rem; }
 .jgi-hero-actions a:not(.jgi-button) { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; font-weight: 650; }
 .jgi-hero-actions a:not(.jgi-button):hover { text-decoration: underline; text-underline-offset: .2em; }
@@ -379,8 +390,9 @@ html.focus-highlight *:focus-visible {
 .jgi-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--jain-royal); }
 .jgi-hero-plate .jgi-eyebrow, .jgi-chapter-night .jgi-eyebrow { color: rgba(255,255,255,.78); }
 
+
 /* Intake strip sits under the plate's overhang. */
-.jgi-quick { background: var(--jain-bone); padding-top: 3rem; border-bottom: 1px solid var(--jain-border); }
+.jgi-quick { background: var(--jain-bone); padding-top: 2rem; border-bottom: 1px solid var(--jain-border); }
 .jgi-quick ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--jain-border); }
 .jgi-quick li + li { border-inline-start: 1px solid var(--jain-border); }
 .jgi-quick a {
