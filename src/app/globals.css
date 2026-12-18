@@ -14,6 +14,9 @@
 }
 
 :root {
+  --font-playfair: "Playfair Display";
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-inter: "Inter";
   --jain-navy: #001C54;
   --jain-royal: #094183;
   --jain-blue: #00559A;
