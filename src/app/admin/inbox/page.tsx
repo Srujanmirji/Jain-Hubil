@@ -61,31 +61,56 @@ function InboxContent() {
       setLoading(false);
       return;
     }
-    const supabase = createBrowserSupabaseClient();
-    const [grvRes, enqRes] = await Promise.all([
-      supabase
-        .from('grievances')
-        .select('*')
-        .order('created_at', { ascending: false }),
-      supabase
-        .from('enquiries')
-        .select('*')
-        .order('created_at', { ascending: false }),
-    ]);
+    try {
+      const supabase = createBrowserSupabaseClient();
+      const [grvRes, enqRes] = await Promise.all([
+        supabase
+          .from('grievances')
+          .select('*')
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('enquiries')
+          .select('*')
+          .order('created_at', { ascending: false }),
+      ]);
 
-    const grvList = (grvRes.data as GrievanceRecord[]) ?? [];
-    setGrievances(grvList);
-    setEnquiries((enqRes.data as EnquiryRecord[]) ?? []);
+      const readErrors: string[] = [];
+      if (grvRes.error) {
+        readErrors.push(`Grievances: ${grvRes.error.message}`);
+      }
+      if (enqRes.error) {
+        readErrors.push(`Enquiries: ${enqRes.error.message}`);
+      }
+      if (readErrors.length > 0) {
+        setFeedback({
+          type: 'error',
+          text: `Failed to load inbox data (${readErrors.join('; ')}).`,
+        });
+      }
 
-    const nextNotes: Record<string, string> = {};
-    const nextStatus: Record<string, GrievanceStatus> = {};
-    for (const g of grvList) {
-      nextNotes[g.id] = g.resolution_note ?? '';
-      nextStatus[g.id] = g.status;
+      const grvList = (grvRes.data as GrievanceRecord[]) ?? [];
+      setGrievances(grvList);
+      setEnquiries((enqRes.data as EnquiryRecord[]) ?? []);
+
+      const nextNotes: Record<string, string> = {};
+      const nextStatus: Record<string, GrievanceStatus> = {};
+      for (const g of grvList) {
+        nextNotes[g.id] = g.resolution_note ?? '';
+        nextStatus[g.id] = g.status;
+      }
+      setNotesDraft(nextNotes);
+      setStatusDraft(nextStatus);
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text:
+          err instanceof Error
+            ? `Failed to load inbox data (${err.message}).`
+            : 'Failed to load inbox data from Supabase.',
+      });
+    } finally {
+      setLoading(false);
     }
-    setNotesDraft(nextNotes);
-    setStatusDraft(nextStatus);
-    setLoading(false);
   }
 
   useEffect(() => {

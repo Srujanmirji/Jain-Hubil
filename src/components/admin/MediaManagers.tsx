@@ -160,7 +160,11 @@ export function GalleryManager({
   async function handleDeletePhoto(id: string) {
     if (!selectedAlbumId) return;
     const supabase = createBrowserSupabaseClient();
-    await supabase.from('gallery_photos').delete().eq('id', id);
+    const { error } = await supabase.from('gallery_photos').delete().eq('id', id);
+    if (error) {
+      onMessage({ type: 'error', text: error.message });
+      return;
+    }
     await triggerRevalidate(['/campus-life', '/']);
     await loadPhotos(selectedAlbumId);
   }
@@ -364,7 +368,11 @@ export function NoticesManager({
 
   async function handleDelete(id: string) {
     const supabase = createBrowserSupabaseClient();
-    await supabase.from('notices_events').delete().eq('id', id);
+    const { error } = await supabase.from('notices_events').delete().eq('id', id);
+    if (error) {
+      onMessage({ type: 'error', text: error.message });
+      return;
+    }
     await triggerRevalidate(['/', '/campus-life', '/admissions']);
     await loadNotices();
   }
@@ -558,7 +566,11 @@ export function PlacementsManager({
 
   async function handleDeleteRecruiter(id: string) {
     const supabase = createBrowserSupabaseClient();
-    await supabase.from('recruiters').delete().eq('id', id);
+    const { error } = await supabase.from('recruiters').delete().eq('id', id);
+    if (error) {
+      onMessage({ type: 'error', text: error.message });
+      return;
+    }
     await triggerRevalidate(['/placements', '/']);
     await loadAll();
   }
@@ -589,7 +601,11 @@ export function PlacementsManager({
 
   async function handleDeleteStat(id: string) {
     const supabase = createBrowserSupabaseClient();
-    await supabase.from('placement_stats').delete().eq('id', id);
+    const { error } = await supabase.from('placement_stats').delete().eq('id', id);
+    if (error) {
+      onMessage({ type: 'error', text: error.message });
+      return;
+    }
     await triggerRevalidate(['/placements', '/']);
     await loadAll();
   }

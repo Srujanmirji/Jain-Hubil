@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  Activity,
   AlertCircle,
   ArrowRight,
   FileText,
@@ -37,6 +38,12 @@ const INITIAL_COUNTS: DashboardCounts = {
   noticesCount: 0,
 };
 
+interface HealthStatus {
+  ok: boolean;
+  db: 'connected' | 'fallback' | 'error';
+  timestamp: string | null;
+}
+
 export default function AdminOverviewPage() {
   const [counts, setCounts] = useState<DashboardCounts>(INITIAL_COUNTS);
   const [loading, setLoading] = useState(true);
@@ -44,6 +51,33 @@ export default function AdminOverviewPage() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [revalidating, setRevalidating] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [health, setHealth] = useState<HealthStatus | null>(null);
+  const [checkingHealth, setCheckingHealth] = useState(false);
+
+  async function checkHealth() {
+    setCheckingHealth(true);
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      if (!res.ok) {
+        setHealth({ ok: false, db: 'error', timestamp: new Date().toISOString() });
+        return;
+      }
+      const data = (await res.json()) as {
+        ok: boolean;
+        db: 'connected' | 'fallback';
+        timestamp: string;
+      };
+      setHealth({
+        ok: Boolean(data.ok),
+        db: data.db === 'connected' ? 'connected' : 'fallback',
+        timestamp: data.timestamp ?? null,
+      });
+    } catch {
+      setHealth({ ok: false, db: 'error', timestamp: new Date().toISOString() });
+    } finally {
+      setCheckingHealth(false);
+    }
+  }
 
   async function loadDashboard() {
     setLoading(true);
@@ -101,6 +135,7 @@ export default function AdminOverviewPage() {
 
   useEffect(() => {
     void loadDashboard();
+    void checkHealth();
   }, []);
 
   async function handleRevalidate() {
@@ -254,6 +289,69 @@ export default function AdminOverviewPage() {
           {statusMessage}
         </div>
       )}
+
+      <section
+        aria-label="System health status"
+        className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-xs sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="flex items-center gap-3">
+          <div
+            className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+              health?.db === 'connected'
+                ? 'bg-emerald-50 text-emerald-700'
+                : health?.db === 'fallback'
+                  ? 'bg-amber-50 text-amber-700'
+                  : 'bg-slate-100 text-slate-600'
+            }`}
+          >
+            <Activity className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-sm font-bold text-[#001C54]">
+                Supabase Keep-Alive &amp; API Health
+              </p>
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                  health?.db === 'connected'
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : health?.db === 'fallback'
+                      ? 'bg-amber-100 text-amber-900'
+                      : health?.db === 'error'
+                        ? 'bg-red-100 text-red-800'
+                        : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {checkingHealth && !health
+                  ? 'Checking…'
+                  : health?.db === 'connected'
+                    ? 'Connected'
+                    : health?.db === 'fallback'
+                      ? 'Fallback Mode'
+                      : health?.db === 'error'
+                        ? 'Unreachable'
+                        : 'Pending'}
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Endpoint: <code className="font-mono text-slate-700">/api/health</code>
+              {health?.timestamp
+                ? ` · Last checked ${new Date(health.timestamp).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+                : ' · Scheduled daily at 04:00 UTC (09:30 IST)'}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => void checkHealth()}
+          disabled={checkingHealth}
+          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 sm:self-auto"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${checkingHealth ? 'animate-spin' : ''}`} />
+          <span>{checkingHealth ? 'Checking…' : 'Check Health'}</span>
+        </button>
+      </section>
 
       <section aria-label="Live summary counts">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -56,7 +56,15 @@ export default function AdminSettingsPage() {
           .from('site_settings')
           .select('key, value');
 
-        if (!error && data) {
+        if (error) {
+          setFeedback({
+            type: 'error',
+            text: `Could not load live settings from Supabase (${error.message}). Showing fallback values.`,
+          });
+          return;
+        }
+
+        if (data) {
           const merged: SiteSettingsMap = { ...SEED_DATA.siteSettings };
           for (const row of data as Array<{ key: SiteSettingsKey; value: unknown }>) {
             if (row.key in merged && row.value !== null && row.value !== undefined) {
@@ -65,6 +73,14 @@ export default function AdminSettingsPage() {
           }
           setSettings(merged);
         }
+      } catch (err) {
+        setFeedback({
+          type: 'error',
+          text:
+            err instanceof Error
+              ? `Could not load live settings (${err.message}). Showing fallback values.`
+              : 'Could not load live settings from Supabase. Showing fallback values.',
+        });
       } finally {
         setLoading(false);
       }

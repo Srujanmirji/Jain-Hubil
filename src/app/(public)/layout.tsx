@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { getSiteSettings } from '@/lib/data';
 import { SiteShell } from '@/components/layout/SiteShell';
+import { InstitutionJsonLd } from '@/components/seo/InstitutionJsonLd';
 
 export default async function PublicLayout({
   children,
@@ -9,5 +10,10 @@ export default async function PublicLayout({
 }>) {
   const settings = await getSiteSettings();
 
-  return <SiteShell settings={settings}>{children}</SiteShell>;
+  return (
+    <>
+      <InstitutionJsonLd institution={settings.institution} />
+      <SiteShell settings={settings}>{children}</SiteShell>
+    </>
+  );
 }
