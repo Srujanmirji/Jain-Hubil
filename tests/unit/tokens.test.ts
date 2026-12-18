@@ -16,6 +16,8 @@ describe('JAIN Blue design tokens & brand assets', () => {
     expect(css).toContain('--jain-blue-bright');
     expect(css).toContain('--jain-ice');
     expect(css).toContain('--jain-cta');
+    expect(css).toContain('--color-jain-navy: var(--jain-navy)');
+    expect(css).toContain('--font-tabular');
   });
 
   it('includes official Hubli logo and favicon in public/images/brand', () => {

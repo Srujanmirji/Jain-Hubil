@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-jain-navy: #001C54;
-  --color-jain-royal: #094183;
-  --color-jain-blue: #00559A;
-  --color-jain-bright: #0558A5;
-  --color-jain-ice: #EEF4FB;
-  --color-jain-cta: #F59E0B;
+  --color-jain-navy: var(--jain-navy);
+  --color-jain-royal: var(--jain-royal);
+  --color-jain-blue: var(--jain-blue);
+  --color-jain-bright: var(--jain-blue-bright);
+  --color-jain-ice: var(--jain-ice);
+  --color-jain-cta: var(--jain-cta);
 
   --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
-  --font-heading: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-tabular: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 :root {
