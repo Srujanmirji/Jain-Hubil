@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import type { ReactNode } from 'react';
+import { useReducedMotion } from 'motion/react';
 
 export interface InfiniteMarqueeProps {
   children: ReactNode;
@@ -19,7 +19,6 @@ export function InfiniteMarquee({
   className = '',
 }: InfiniteMarqueeProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [isPaused, setIsPaused] = useState(false);
 
   if (prefersReducedMotion) {
     return (
@@ -29,28 +28,23 @@ export function InfiniteMarquee({
     );
   }
 
-  const animateX = direction === 'left' ? ['0%', '-50%'] : ['-50%', '0%'];
+  const animationName = direction === 'left' ? 'marquee-scroll' : 'marquee-scroll-reverse';
 
   return (
-    <div
-      className={`overflow-hidden ${className}`.trim()}
-      onMouseEnter={pauseOnHover ? () => setIsPaused(true) : undefined}
-      onMouseLeave={pauseOnHover ? () => setIsPaused(false) : undefined}
-    >
-      <motion.div
-        className="flex w-max items-center gap-8"
-        animate={isPaused ? undefined : { x: animateX }}
-        transition={{
-          repeat: Infinity,
-          ease: 'linear',
-          duration: speedSeconds,
+    <div className={`overflow-hidden ${className}`.trim()}>
+      <div
+        className={`flex w-max items-center ${
+          pauseOnHover ? 'hover:[animation-play-state:paused]' : ''
+        }`.trim()}
+        style={{
+          animation: `${animationName} ${speedSeconds}s linear infinite`,
         }}
       >
-        <div className="flex shrink-0 items-center gap-8">{children}</div>
-        <div className="flex shrink-0 items-center gap-8" aria-hidden="true">
+        <div className="flex shrink-0 items-center gap-8 pr-8">{children}</div>
+        <div className="flex shrink-0 items-center gap-8 pr-8" aria-hidden="true">
           {children}
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

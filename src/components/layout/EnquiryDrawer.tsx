@@ -240,7 +240,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                   value={form.name}
                   onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="Enter student full name"
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus:outline-none"
+                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                 />
               </div>
 
@@ -257,7 +257,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     value={form.email}
                     onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="you@example.com"
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus:outline-none"
+                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   />
                 </div>
 
@@ -273,7 +273,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     value={form.phone}
                     onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
                     placeholder="+91 98765 43210"
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus:outline-none"
+                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   />
                 </div>
               </div>
@@ -290,7 +290,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     value={form.city}
                     onChange={(e) => setForm((prev) => ({ ...prev, city: e.target.value }))}
                     placeholder="Hubli / Dharwad"
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus:outline-none"
+                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   />
                 </div>
 
@@ -308,7 +308,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, qualification: e.target.value }))
                     }
-                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus:outline-none"
+                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   >
                     <option value="10+2 / PUC II">10+2 / PUC II</option>
                     <option value="CBSE / ISC Class XII">CBSE / ISC Class XII</option>
@@ -329,7 +329,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                   value={form.message}
                   onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                   placeholder="Ask about BBA curriculum, Value Enhancement Programmes, fees, or campus visit..."
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus:outline-none"
+                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                 />
               </div>
 

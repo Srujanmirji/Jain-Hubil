@@ -28,6 +28,17 @@ export interface MegaMenuOverlayProps {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+function isElementVisible(el: HTMLElement): boolean {
+  let current: HTMLElement | null = el;
+  while (current) {
+    if (current.hasAttribute('hidden')) return false;
+    const style = window.getComputedStyle(current);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    current = current.parentElement;
+  }
+  return true;
+}
+
 export function MegaMenuOverlay({
   isOpen,
   onClose,
@@ -57,7 +68,7 @@ export function MegaMenuOverlay({
       if (event.key === 'Tab' && dialogRef.current) {
         const focusables = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        );
+        ).filter(isElementVisible);
         if (focusables.length === 0) return;
 
         const first = focusables[0];
@@ -102,27 +113,26 @@ export function MegaMenuOverlay({
         aria-label="Site navigation menu"
         className="relative flex h-full w-full max-w-6xl flex-col overflow-y-auto bg-white shadow-2xl lg:my-6 lg:h-auto lg:max-h-[calc(100vh-3rem)] lg:flex-row lg:rounded-2xl"
       >
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close navigation menu"
+          className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-jain-navy/80 text-white shadow-sm transition-colors hover:bg-jain-royal lg:border-slate-200 lg:bg-white lg:text-slate-700 lg:hover:bg-jain-ice lg:hover:text-jain-navy cursor-pointer"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+
         {/* Left Panel: Quick-Access Icon Tile Grid (Compliance & Portals) */}
         <div className="flex flex-col justify-between bg-gradient-to-br from-jain-navy via-jain-royal to-jain-blue p-6 text-white sm:p-8 lg:w-5/12">
           <div>
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-jain-cta">
-                  Quick Access & Portals
-                </p>
-                <h2 className="mt-1 font-serif text-2xl font-bold text-white">
-                  {institution.name}
-                </h2>
-              </div>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={onClose}
-                aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer lg:hidden"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
+            <div className="pr-12 lg:pr-0">
+              <p className="text-xs font-semibold uppercase tracking-widest text-jain-cta">
+                Quick Access & Portals
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-white">
+                {institution.name}
+              </h2>
             </div>
 
             <p className="mt-2 text-xs text-blue-100">
@@ -219,18 +229,10 @@ export function MegaMenuOverlay({
         {/* Right Panel: Structured Navigation Links */}
         <div className="flex flex-1 flex-col justify-between bg-white p-6 sm:p-8">
           <div>
-            <div className="hidden items-center justify-between border-b border-slate-200 pb-4 lg:flex">
+            <div className="hidden items-center justify-between border-b border-slate-200 pb-4 pr-12 lg:flex">
               <p className="text-sm font-semibold text-jain-navy">
                 Explore JAIN College, Hubli — Exclusive BBA Campus
               </p>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition-colors hover:bg-jain-ice hover:text-jain-navy cursor-pointer"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
             </div>
 
             <div className="mt-2 grid gap-8 sm:grid-cols-2 lg:mt-6 lg:grid-cols-3">

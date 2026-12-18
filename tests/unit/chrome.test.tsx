@@ -122,6 +122,39 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
         'https://www.aicte-india.org/feedback/',
       );
     });
+
+    it('focuses the single visible close button on open and traps Tab/Shift+Tab', () => {
+      const onClose = vi.fn();
+      render(
+        <MegaMenuOverlay
+          isOpen={true}
+          onClose={onClose}
+          institution={institution}
+        />,
+      );
+
+      const dialog = screen.getByRole('dialog', { name: /Site navigation menu/i });
+      const closeButtons = within(dialog).getAllByRole('button', {
+        name: /Close navigation menu/i,
+      });
+      expect(closeButtons).toHaveLength(1);
+
+      const closeBtn = closeButtons[0];
+      expect(document.activeElement).toBe(closeBtn);
+
+      // Shift+Tab from first focusable element wraps to last focusable element
+      const focusables = dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      );
+      const lastFocusable = focusables[focusables.length - 1];
+
+      fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+      expect(document.activeElement).toBe(lastFocusable);
+
+      // Tab from last focusable element wraps back to first focusable element (close button)
+      fireEvent.keyDown(document, { key: 'Tab', shiftKey: false });
+      expect(document.activeElement).toBe(closeBtn);
+    });
   });
 
   describe('Footer', () => {

@@ -110,3 +110,22 @@ html.focus-highlight *:focus-visible {
   left: 0.5rem;
   top: 0.5rem;
 }
+
+/* Seamless infinite marquee keyframes */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
