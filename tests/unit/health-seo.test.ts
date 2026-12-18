@@ -87,7 +87,7 @@ describe('Health Check API, Sitemap & Robots (Task 8)', () => {
   });
 
   describe('src/app/sitemap.ts', () => {
-    it('includes all 11 public routes under https://hbl.jaincollege.ac.in and excludes /admin and /api', async () => {
+    it('includes all 12 public routes under https://hbl.jaincollege.ac.in and excludes /admin and /api', async () => {
       const { default: sitemap } = await import('@/app/sitemap');
       const entries = sitemap();
       const urls = entries.map((entry) => entry.url);
@@ -104,9 +104,10 @@ describe('Health Check API, Sitemap & Robots (Task 8)', () => {
         'https://hbl.jaincollege.ac.in/committees',
         'https://hbl.jaincollege.ac.in/grievance',
         'https://hbl.jaincollege.ac.in/contact',
+        'https://hbl.jaincollege.ac.in/privacy',
       ];
 
-      expect(entries).toHaveLength(11);
+      expect(entries).toHaveLength(12);
       for (const route of expectedRoutes) {
         expect(urls).toContain(route);
       }

@@ -5,12 +5,15 @@ import path from 'node:path';
 describe('JAIN Blue design tokens & brand assets', () => {
   it('defines all required JAIN Blue CSS variables in globals.css', () => {
     const css = fs.readFileSync(path.join(process.cwd(), 'src/app/globals.css'), 'utf8');
-    expect(css).toContain('#001C54');
-    expect(css).toContain('#094183');
-    expect(css).toContain('#00559A');
-    expect(css).toContain('#0558A5');
-    expect(css).toContain('#EEF4FB');
-    expect(css).toContain('#F59E0B');
+    expect(css).toContain('#071E42');
+    expect(css).toContain('#123F82');
+    expect(css).toContain('#F2A20C'); // Marigold
+    expect(css).toContain('#FAF7F1'); // Bone
+    expect(css).toContain('#1B2433'); // Ink
+    expect(css).toContain('#4B5565');
+    expect(css).toContain('#E9EFF8'); // Mist
+    expect(css).toContain('#D9D4C7');
+    expect(css).toContain('--jain-bone');
     expect(css).toContain('--jain-navy');
     expect(css).toContain('--jain-blue');
     expect(css).toContain('--jain-blue-bright');
@@ -18,6 +21,8 @@ describe('JAIN Blue design tokens & brand assets', () => {
     expect(css).toContain('--jain-cta');
     expect(css).toContain('--color-jain-navy: var(--jain-navy)');
     expect(css).toContain('--font-tabular');
+    expect(css).toContain('Newsreader Variable');
+    expect(css).toContain('Hanken Grotesk Variable');
   });
 
   it('includes official Hubli logo and favicon in public/images/brand', () => {

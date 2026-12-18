@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { SEED_DATA } from '@/data/seed';
-import { SemesterCurriculumTabs } from '@/components/bba/SemesterCurriculumTabs';
+import { SemesterCurriculum } from '@/components/bba/SemesterCurriculum';
 import { FacultyDirectory } from '@/components/faculty/FacultyDirectory';
 import { GalleryLightbox } from '@/components/campus/GalleryLightbox';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
@@ -38,37 +38,28 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
     vi.clearAllMocks();
   });
 
-  describe('SemesterCurriculumTabs', () => {
-    it('switches active semester content when clicking Semester 1 through Semester 6', () => {
-      render(
-        <SemesterCurriculumTabs
-          semesters={SEED_DATA.bbaSemesters}
-          syllabusDoc={SEED_DATA.documents.find((d) => d.category === 'syllabus') ?? null}
-        />,
-      );
+  describe('SemesterCurriculum', () => {
+    it('rail opens the chosen semester, marks it current and fills the steps before it', () => {
+      const { container } = render(<SemesterCurriculum semesters={SEED_DATA.bbaSemesters} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Semester III' }));
 
-      expect(screen.getByRole('tablist')).toBeInTheDocument();
-      const tabs = screen.getAllByRole('tab');
-      expect(tabs).toHaveLength(6);
+      const groups = [...container.querySelectorAll('details')];
+      expect(groups.map((group) => group.open)).toEqual([false, false, true, false, false, false]);
+      expect(screen.getByRole('button', { name: 'Semester III' })).toHaveAttribute('aria-current', 'step');
+      expect(screen.getByRole('button', { name: 'Semester I' })).not.toHaveAttribute('aria-current');
+      const states = [...container.querySelectorAll('.jgi-rail li')].map((li) => li.getAttribute('data-state'));
+      expect(states).toEqual(['done', 'done', 'current', 'ahead', 'ahead', 'ahead']);
+    });
 
-      // Semester 1 active by default
-      expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
-      expect(screen.getByText('Management Principles & Practice')).toBeInTheDocument();
-
-      // Click through Semester 2 to Semester 6
-      const expectedSubjects = [
-        'Management Principles & Practice',
-        'Organisational Behaviour',
-        'Principles of Marketing',
-        'Financial Management',
-        'Entrepreneurship Development Programme',
-        'International Business',
-      ];
-
-      expectedSubjects.forEach((subjectName, index) => {
-        fireEvent.click(tabs[index]);
-        expect(tabs[index]).toHaveAttribute('aria-selected', 'true');
-        expect(screen.getByText(subjectName)).toBeInTheDocument();
+    it('renders the six semester disclosures and their subject tables', () => {
+      const { container } = render(<SemesterCurriculum semesters={SEED_DATA.bbaSemesters} />);
+      const groups = [...container.querySelectorAll('details')];
+      expect(groups).toHaveLength(6);
+      expect(groups[0].open).toBe(true);
+      expect(groups.slice(1).every((group) => !group.open)).toBe(true);
+      ['Management Principles & Practice', 'Organisational Behaviour', 'Principles of Marketing',
+        'Financial Management', 'Entrepreneurship Development Programme', 'International Business'].forEach((subject, index) => {
+        expect(groups[index]).toHaveTextContent(subject);
       });
     });
   });

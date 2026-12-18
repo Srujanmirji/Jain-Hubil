@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { publishedText } from '@/lib/published-text';
+import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -39,33 +41,18 @@ export default async function AboutPage() {
 
   return (
     <>
-      {/* Deep Blue Editorial Page Header */}
-      <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal direction="down" distance={14}>
-            <p className="text-xs font-bold text-jain-cta">
-              {institution.trustName}
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
-              About {institution.name}
-            </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
-              {institution.affiliation} · {institution.recognition}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PublicPageHeader title={`About ${institution.name}`} shortTitle="About" description="Centre for Management Studies · Vidyanagar campus" />
 
       {/* Institutional Overview & JGI Legacy (White Band) */}
-      <section className="bg-white py-16 lg:py-20" aria-labelledby="overview-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-white jgi-interior-section" aria-labelledby="overview-heading">
+        <div className="jgi-wrap">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal className="lg:col-span-7">
               <h2
                 id="overview-heading"
-                className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
+                className="jgi-section-title"
               >
-                Dedicated Undergraduate Management Excellence in North Karnataka
+                Institutional overview
               </h2>
               <p className="mt-5 text-base leading-relaxed text-slate-700">{about.overview}</p>
               <p className="mt-4 text-base leading-relaxed text-slate-700">{about.jgiLegacy}</p>
@@ -73,14 +60,14 @@ export default async function AboutPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/bba"
-                  className="inline-flex items-center gap-2 rounded-lg bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal"
+                  className="inline-flex items-center gap-2 bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal"
                 >
                   <span>Explore BBA Programme</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/mandatory-disclosure"
-                  className="inline-flex items-center gap-2 rounded-lg border border-jain-navy/20 bg-jain-ice px-5 py-2.5 text-sm font-semibold text-jain-navy transition hover:bg-jain-navy hover:text-white"
+                  className="inline-flex items-center gap-2 border border-jain-navy/20 bg-jain-ice px-5 py-2.5 text-sm font-semibold text-jain-navy transition hover:bg-jain-navy hover:text-white"
                 >
                   <span>AICTE Mandatory Disclosure</span>
                 </Link>
@@ -88,10 +75,10 @@ export default async function AboutPage() {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-jain-blue/15 bg-jain-ice shadow-lg">
+              <div className="relative aspect-[4/3] overflow-hidden border border-jain-blue/15 bg-jain-ice ">
                 <Image
-                  src="/images/facilities/corporate-bba.jpg"
-                  alt="JAIN College Hubli BBA students and academic environment"
+                  src="/images/client/highlights/campus-group.jpg"
+                  alt="Students outside JAIN College, Hubli"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -103,13 +90,13 @@ export default async function AboutPage() {
       </section>
 
       {/* Vision & Mission Cards (Ice-Blue Band) */}
-      <section className="bg-jain-ice py-16 lg:py-20" aria-labelledby="vision-mission-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="jgi-interior-section" aria-labelledby="vision-mission-heading">
+        <div className="jgi-wrap">
           <Reveal>
             <div className="max-w-2xl">
               <h2
                 id="vision-mission-heading"
-                className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
+                className="jgi-section-title"
               >
                 Vision &amp; Mission
               </h2>
@@ -118,8 +105,8 @@ export default async function AboutPage() {
 
           <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Reveal>
-              <div className="flex h-full flex-col rounded-2xl bg-jain-navy p-8 text-white shadow-md">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-jain-cta">
+              <div className="flex h-full flex-col bg-jain-navy p-8 text-white ">
+                <div className="inline-flex h-11 w-11 items-center justify-center bg-white/10 text-jain-ice">
                   <Compass className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mt-5 font-serif text-2xl font-bold text-white">Our Vision</h3>
@@ -128,8 +115,8 @@ export default async function AboutPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col rounded-2xl border border-jain-blue/15 bg-white p-8 shadow-sm">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-jain-ice text-jain-royal">
+              <div className="flex h-full flex-col border border-jain-blue/15 bg-white p-8 ">
+                <div className="inline-flex h-11 w-11 items-center justify-center bg-jain-ice text-jain-royal">
                   <Target className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mt-5 font-serif text-2xl font-bold text-jain-navy">Our Mission</h3>
@@ -154,13 +141,13 @@ export default async function AboutPage() {
       </section>
 
       {/* Leadership Messages (White Band) */}
-      <section className="bg-white py-16 lg:py-24" aria-labelledby="leadership-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-jain-ice jgi-interior-section" aria-labelledby="leadership-heading">
+        <div className="jgi-wrap">
           <Reveal>
             <div className="max-w-3xl">
               <h2
                 id="leadership-heading"
-                className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
+                className="jgi-section-title"
               >
                 Messages from Our Leadership
               </h2>
@@ -170,7 +157,7 @@ export default async function AboutPage() {
           <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {about.leadershipMessages.map((leader) => (
               <StaggerItem key={leader.id} className="h-full">
-                <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-slate-50/50 p-6 sm:p-8">
+                <article className="flex h-full flex-col border border-slate-200 bg-slate-50/50 p-6 sm:p-8">
                   <div className="flex items-center gap-4">
                     {leader.photoUrl ? (
                       <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-jain-blue/20 bg-white">
@@ -185,7 +172,7 @@ export default async function AboutPage() {
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-jain-navy font-serif text-xl font-bold text-jain-cta"
+                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-jain-navy font-serif text-xl font-bold text-jain-ice"
                       >
                         {getInitials(leader.name)}
                       </div>
@@ -196,13 +183,13 @@ export default async function AboutPage() {
                         {leader.name}
                       </h3>
                       <p className="text-sm font-semibold text-jain-royal">{leader.role}</p>
-                      <p className="text-xs text-slate-500">{leader.organization}</p>
+                      <p className="text-xs text-jain-muted">{leader.organization}</p>
                     </div>
                   </div>
 
-                  <blockquote className="mt-5 flex items-start gap-2.5 rounded-xl bg-white p-4 text-sm font-medium italic text-jain-navy shadow-xs">
+                  <blockquote className="mt-5 flex items-start gap-2.5 bg-white p-4 text-sm font-medium italic text-jain-navy ">
                     <Quote
-                      className="mt-0.5 h-4 w-4 shrink-0 text-jain-cta"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-jain-ice"
                       aria-hidden="true"
                     />
                     <span>&ldquo;{leader.quote}&rdquo;</span>
@@ -224,10 +211,10 @@ export default async function AboutPage() {
         className="bg-jain-navy py-16 text-white lg:py-24"
         aria-labelledby="org-chart-heading"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="jgi-wrap">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-jain-cta">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-ice">
                 <Network className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>AICTE Governance Transparency</span>
               </p>
@@ -248,15 +235,15 @@ export default async function AboutPage() {
             {about.orgChart.map((node, index) => (
               <li
                 key={node.title}
-                className="flex flex-col justify-between gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-5 backdrop-blur-sm sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-2 border border-white/15 bg-white/5 px-6 py-5 backdrop-blur-sm sm:flex-row sm:items-center"
               >
                 <div className="flex items-center gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jain-cta font-tabular text-sm font-bold text-jain-navy">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jain-blue font-tabular text-sm font-bold text-white">
                     {index + 1}
                   </span>
                   <div>
                     <h3 className="font-serif text-lg font-bold text-white">{node.title}</h3>
-                    <p className="text-sm font-medium text-blue-200">{node.holder}</p>
+                    <p className="text-sm font-medium text-blue-200">{publishedText(node.holder, 'Awaiting publication')}</p>
                   </div>
                 </div>
                 {node.reportsTo && (
@@ -271,12 +258,12 @@ export default async function AboutPage() {
       </section>
 
       {/* Vidyanagar Campus Profile & Quick Statutory Links (Ice-Blue Band) */}
-      <section className="bg-jain-ice py-16 lg:py-20" aria-labelledby="campus-profile-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-jain-ice jgi-interior-section" aria-labelledby="campus-profile-heading">
+        <div className="jgi-wrap">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <div className="rounded-2xl border border-jain-blue/15 bg-white p-8 shadow-sm">
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold text-jain-blue">
+              <div className="border border-jain-blue/15 bg-white p-8 ">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
                   <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{institution.campusName}</span>
                 </p>
@@ -309,9 +296,9 @@ export default async function AboutPage() {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="flex h-full flex-col justify-between rounded-2xl bg-jain-navy p-8 text-white shadow-md">
+              <div className="flex h-full flex-col justify-between bg-jain-navy p-8 text-white ">
                 <div>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-jain-cta">
+                  <div className="inline-flex h-10 w-10 items-center justify-center bg-white/10 text-jain-ice">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-serif text-2xl font-bold text-white">
@@ -326,14 +313,14 @@ export default async function AboutPage() {
                 <div className="mt-6 flex flex-col gap-3">
                   <Link
                     href="/mandatory-disclosure"
-                    className="inline-flex items-center justify-between rounded-lg bg-jain-cta px-4 py-3 text-sm font-bold text-jain-navy transition hover:bg-amber-400"
+                    className="inline-flex items-center justify-between bg-jain-blue px-4 py-3 text-sm font-bold text-white transition hover:bg-jain-royal"
                   >
                     <span>AICTE Mandatory Disclosure</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/committees"
-                    className="inline-flex items-center justify-between rounded-lg border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                    className="inline-flex items-center justify-between border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
                   >
                     <span>Statutory Committees</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

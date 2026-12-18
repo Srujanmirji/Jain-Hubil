@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Save } from 'lucide-react';
-import { SEED_DATA } from '@/data/seed';
+import { annexureTopics } from '@/data/annexure-18';
 import {
   createBrowserSupabaseClient,
   isSupabaseConfigured,
@@ -51,66 +51,69 @@ const TABS: Array<{ key: SiteSettingsKey; label: string; revalidatePaths: string
   { key: 'placements_content', label: 'Placements', revalidatePaths: ['/placements', '/'] },
 ];
 
+
+const EMPTY_SETTINGS: SiteSettingsMap = {
+  institution: {
+    name: '', shortName: '', trustName: '', affiliation: '', recognition: '', aictePermanentId: '', aisheCode: '',
+    campusName: '', address: '', city: '', state: '', pincode: '', landline: '', admissionsPhones: [], emails: [],
+    visitingHours: '', website: '', mapEmbedUrl: '', aicteFeedbackUrl: '', antiRaggingHelpline: '',
+    antiRaggingPortalUrl: '', brochureUrl: '',
+  },
+  hero: { badge: '', headline: '', highlightText: '', subheadline: '', primaryCtaLabel: '', primaryCtaHref: '',
+    secondaryCtaLabel: '', secondaryCtaHref: '', heroImageUrl: '' },
+  stats: [],
+  fees: { academicYear: '', sanctionedIntake: '', rows: [], refundPolicyTitle: '', refundPolicySummary: '', refundSlabs: [], note: '' },
+  infrastructure: { campusArea: '', builtUpArea: '', metrics: [], barrierFreeNote: '' },
+  admissions: { academicYear: '', eligibility: '', duration: '', mediumOfInstruction: '', partILanguages: [],
+    requiredDocuments: [], steps: [], academicCalendarNote: '' },
+  disclosure_meta: { lastUpdated: '', aicteApprovalStatus: '', eoaYear: '', kudAffiliationStatus: '',
+    sections: annexureTopics.map((title, index) => ({ sectionNumber: index + 1, title, summary: '', details: [], status: 'pending_upload' })) },
+  about_content: { overview: '', jgiLegacy: '', vision: '', mission: [], campusProfile: '', leadershipMessages: [], orgChart: [] },
+  bba_content: { programName: '', degreeAwarded: '', duration: '', affiliatingUniversity: '', overview: '', hodVideoUrl: '',
+    objectives: [], outcomes: [], valueEnhancementPrograms: [], pedagogy: [], assessmentStructure: '' },
+  placements_content: { cellOverview: '', internshipSupport: '', connectToCareersHighlight: '', testimonials: [] },
+};
+
 export default function AdminSettingsPage() {
-  const [settings, setSettings] = useState<SiteSettingsMap>(SEED_DATA.siteSettings);
+  const [settings, setSettings] = useState<Partial<SiteSettingsMap>>({});
   const [activeTab, setActiveTab] = useState<SiteSettingsKey>('institution');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  const [loadVersion, retryLoad] = useState(0);
+  const tab = TABS.find((item) => item.key === activeTab);
   useEffect(() => {
+    let active = true;
     async function loadSettings() {
       setLoading(true);
       setLoadError(false);
-      if (!isSupabaseConfigured()) {
-        setLoading(false);
-        return;
-      }
-
+      setFeedback(null);
       try {
-        const supabase = createBrowserSupabaseClient();
-        const { data, error } = await supabase
-          .from('site_settings')
-          .select('key, value');
-
-        if (error) {
-          setLoadError(true);
-          setFeedback({
-            type: 'error',
-            text: `Could not load live settings from Supabase (${error.message}). Showing fallback values. Saving is disabled to prevent overwriting live data.`,
-          });
-          return;
+        if (!isSupabaseConfigured()) throw new Error('The settings store is unavailable.');
+        const { data, error } = await createBrowserSupabaseClient().from('site_settings').select('key, value');
+        if (error) throw error;
+        if (!active) return;
+        const rows: Record<string, unknown> = {};
+        for (const row of data ?? []) {
+          if (TABS.some((item) => item.key === row.key) && row.value != null) rows[row.key] = row.value;
         }
-
-        if (data) {
-          const merged: SiteSettingsMap = { ...SEED_DATA.siteSettings };
-          for (const row of data as Array<{ key: SiteSettingsKey; value: unknown }>) {
-            if (row.key in merged && row.value !== null && row.value !== undefined) {
-              (merged as unknown as Record<string, unknown>)[row.key] = row.value;
-            }
-          }
-          setSettings(merged);
-        }
-      } catch (err) {
+        setSettings(rows as Partial<SiteSettingsMap>);
+      } catch {
+        if (!active) return;
         setLoadError(true);
-        setFeedback({
-          type: 'error',
-          text:
-            err instanceof Error
-              ? `Could not load live settings (${err.message}). Showing fallback values. Saving is disabled to prevent overwriting live data.`
-              : 'Could not load live settings from Supabase. Showing fallback values. Saving is disabled to prevent overwriting live data.',
-        });
+        setFeedback({ type: 'error', text: 'Could not load published settings. Try again.' });
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
-
     void loadSettings();
-  }, []);
+    return () => { active = false; };
+  }, [loadVersion]);
 
   async function handleSave() {
-    if (loadError) return;
+    if (loadError || settings[activeTab] == null) return;
     setSaving(true);
     setFeedback(null);
 
@@ -155,18 +158,13 @@ export default function AdminSettingsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#00559A]">
-            Site Configuration & AICTE Metadata
-          </p>
-          <h1 className="font-serif text-3xl font-bold text-[#001C54]">
-            Site & AICTE Settings
-          </h1>
+          <h1 className="font-serif text-3xl font-bold text-jain-navy">Site & AICTE settings</h1>
         </div>
         <button
           type="button"
           onClick={handleSave}
-          disabled={saving || loading || loadError}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#001C54] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#094183] disabled:opacity-60"
+          disabled={saving || loading || loadError || settings[activeTab] == null}
+          className="inline-flex items-center gap-2 bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-jain-royal disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           <span>{saving ? 'Saving…' : 'Save & Publish Tab'}</span>
@@ -176,7 +174,7 @@ export default function AdminSettingsPage() {
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm ${
+          className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
               : 'border-red-200 bg-red-50 text-red-800'
@@ -186,93 +184,80 @@ export default function AdminSettingsPage() {
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
-        {TABS.map((tab) => {
-          const active = tab.key === activeTab;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => {
-                setActiveTab(tab.key);
-                setFeedback(null);
-              }}
-              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                active
-                  ? 'bg-[#001C54] text-white shadow-xs'
-                  : 'bg-white text-slate-700 hover:bg-[#EEF4FB] hover:text-[#001C54]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Editor Surface */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        {loading ? (
-          <p className="text-sm text-slate-500">Loading settings…</p>
-        ) : (
+      <div className="jgi-settings-workspace">
+        <div className="jgi-settings-index" role="group" aria-label="Settings sections">
+          {TABS.map((item) => (
+            <button key={item.key} type="button" disabled={saving} aria-pressed={item.key === activeTab}
+              onClick={() => { setActiveTab(item.key); setFeedback(null); }}>{item.label}</button>
+          ))}
+        </div>
+        <section className="jgi-settings-editor" aria-label={tab?.label}>
+          <h2>{tab?.label}</h2>
+          {loading ? <p role="status">Loading settings…</p> : loadError ? (
+            <button type="button" className="jgi-admin-secondary" onClick={() => retryLoad((v) => v + 1)}>Retry load</button>
+          ) : settings[activeTab] == null ? (
+            <div className="jgi-admin-empty">
+              <p>No settings have been saved in this section.</p>
+              <button type="button" className="jgi-admin-secondary"
+                onClick={() => setSettings({ ...settings, [activeTab]: EMPTY_SETTINGS[activeTab] })}>Start an empty draft</button>
+            </div>
+          ) : (
           <>
-            {activeTab === 'institution' && (
+            {activeTab === 'institution' && settings.institution && (
               <InstitutionEditor
                 value={settings.institution}
                 onChange={(institution) => setSettings({ ...settings, institution })}
               />
             )}
-            {activeTab === 'hero' && (
+            {activeTab === 'hero' && settings.hero && (
               <HeroEditor
                 value={settings.hero}
                 onChange={(hero) => setSettings({ ...settings, hero })}
               />
             )}
-            {activeTab === 'stats' && (
+            {activeTab === 'stats' && settings.stats && (
               <StatsEditor
                 value={settings.stats}
                 onChange={(stats) => setSettings({ ...settings, stats })}
               />
             )}
-            {activeTab === 'fees' && (
+            {activeTab === 'fees' && settings.fees && (
               <FeesEditor
                 value={settings.fees}
                 onChange={(fees) => setSettings({ ...settings, fees })}
               />
             )}
-            {activeTab === 'infrastructure' && (
+            {activeTab === 'infrastructure' && settings.infrastructure && (
               <InfrastructureEditor
                 value={settings.infrastructure}
                 onChange={(infrastructure) => setSettings({ ...settings, infrastructure })}
               />
             )}
-            {activeTab === 'admissions' && (
+            {activeTab === 'admissions' && settings.admissions && (
               <AdmissionsEditor
                 value={settings.admissions}
                 onChange={(admissions) => setSettings({ ...settings, admissions })}
               />
             )}
-            {activeTab === 'disclosure_meta' && (
+            {activeTab === 'disclosure_meta' && settings.disclosure_meta && (
               <DisclosureMetaEditor
                 value={settings.disclosure_meta}
                 onChange={(disclosure_meta) => setSettings({ ...settings, disclosure_meta })}
               />
             )}
-            {activeTab === 'about_content' && (
+            {activeTab === 'about_content' && settings.about_content && (
               <AboutContentEditor
                 value={settings.about_content}
                 onChange={(about_content) => setSettings({ ...settings, about_content })}
               />
             )}
-            {activeTab === 'bba_content' && (
+            {activeTab === 'bba_content' && settings.bba_content && (
               <BbaContentEditor
                 value={settings.bba_content}
                 onChange={(bba_content) => setSettings({ ...settings, bba_content })}
               />
             )}
-            {activeTab === 'placements_content' && (
+            {activeTab === 'placements_content' && settings.placements_content && (
               <PlacementsContentEditor
                 value={settings.placements_content}
                 onChange={(placements_content) =>
@@ -282,6 +267,7 @@ export default function AdminSettingsPage() {
             )}
           </>
         )}
+        </section>
       </div>
     </div>
   );

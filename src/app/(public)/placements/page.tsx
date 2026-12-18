@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { publishedText } from '@/lib/published-text';
+import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
   Briefcase,
-  Building2,
   ExternalLink,
   GraduationCap,
   Quote,
@@ -12,172 +13,145 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { getPlacements, getSiteSettings } from '@/lib/data';
-import { InfiniteMarquee } from '@/components/motion/InfiniteMarquee';
+import { SEED_DATA } from '@/data/seed';
 import { Reveal } from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 
 export const metadata: Metadata = {
   title: 'BBA Placements, Recruiters & Connect to Careers',
   description:
-    'Explore BBA career readiness, Connect to Careers campus drives, verified recruiters (Wipro WASE, IBM, Federal Bank), internship support, and alumni stories at JAIN College, Hubli.',
+    'Explore BBA career readiness, Connect to Careers campus drives, published recruiter information, internship support, and alumni stories at JAIN College, Hubli.',
 };
 
 export default async function PlacementsPage() {
-  const [settings, placements] = await Promise.all([getSiteSettings(), getPlacements()]);
+  const [settings, placements] = await Promise.all([
+    getSiteSettings(),
+    getPlacements(),
+  ]);
   const { institution, placements_content: content } = settings;
-  const { recruiters } = placements;
-  const stats = placements.stats.filter(({ value }) => value !== '100% Students');
+  const stats = placements.stats.filter(
+    (record) =>
+      !SEED_DATA.placementStats.some(
+        (example) => example.id === record.id && example.value === record.value,
+      ),
+  );
+  const recruiters = placements.recruiters.filter(
+    (record) =>
+      !SEED_DATA.recruiters.some(
+        (example) => example.id === record.id && example.name === record.name,
+      ),
+  );
   const testimonials = content.testimonials.filter(
-    ({ id }) => !['test-rushali', 'test-1', 'test-2'].includes(id),
+    (record) =>
+      !SEED_DATA.siteSettings.placements_content.testimonials.some(
+        (example) => example.id === record.id && example.quote === record.quote,
+      ),
   );
 
   return (
     <>
-      {/* Deep Navy Editorial Header */}
-      <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal direction="down" distance={14}>
-            <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
-              BBA placements and internships
-            </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
-              {content.cellOverview}
-            </p>
-          </Reveal>
-        </div>
+      <PublicPageHeader id="placement-cell" title="Placements & career development" shortTitle="Placements" actions={<a href="#placement-records" className="jgi-text-link">Placement records <ArrowRight size={17} aria-hidden="true" /></a>} />
+      <section className="jgi-wrap jgi-interior-intro jgi-split items-center">
+        <div><h2 className="jgi-section-title">Placement and Career Guidance Cell</h2><p className="mt-4 text-jain-muted">{content.cellOverview}</p>
+        <a href="#internships" className="jgi-text-link">Internship support <ArrowRight size={17} aria-hidden="true" /></a></div>
+        <div className="jgi-editorial-photo"><Image src="/images/client/albums/connect-to-career-2024-25/photo-1.jpg" alt="Connect to Career at JAIN College" fill sizes="(min-width: 768px) 48vw, 100vw" className="object-cover" /></div>
       </section>
 
-      {/* Animated KPI Strip (Ice-Blue Band) */}
-      <section className="border-b border-jain-blue/15 bg-jain-ice py-12" aria-label="Placement KPIs">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-            <div className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-2xs">
-              <p className="text-xs font-bold text-jain-blue">
-                Career preparation
-              </p>
-              <p className="mt-2 font-serif text-4xl font-bold text-jain-navy">
-                Interview practice
-              </p>
-              <p className="mt-1 text-xs text-slate-600">
-                Aptitude, GD, resume clinics &amp; mock interviews across Semesters I–VI
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-2xs">
-              <p className="text-xs font-bold text-jain-blue">
-                Value-Added Skill Certifications
-              </p>
-              <p className="mt-2 font-serif text-4xl font-bold text-jain-navy">
-                5 programmes
-              </p>
-              <p className="mt-1 text-xs text-slate-600">
-                Stock Market, Digital Marketing, Event Mgmt, EDI &amp; Branding
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-2xs">
-              <p className="text-xs font-bold text-jain-blue">
-                Structured Semesters of Readiness
-              </p>
-              <p className="mt-2 font-serif text-4xl font-bold text-jain-navy">
-                6 semesters
-              </p>
-              <p className="mt-1 text-xs text-slate-600">
-                Culminating in Industry Internship &amp; Capstone Project Viva
-              </p>
-            </div>
-          </div>
-
-          {/* Year-wise Placement Stats from Data Layer */}
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section
+        id="placement-records"
+        className="jgi-interior-section bg-jain-ice"
+        aria-labelledby="placement-records-heading"
+      >
+        <div className="jgi-wrap">
+          <h2 id="placement-records-heading" className="jgi-section-title">
+            Placement records
+          </h2>
+          {!stats.length && (
+            <p className="mt-4 text-jain-muted">
+              No placement records have been published.
+            </p>
+          )}
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {stats.map((stat) => (
               <div
                 key={stat.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+                className="border-t border-jain-border py-4 "
               >
-                <p className="text-[11px] font-bold text-jain-royal">
-                  {stat.label} ({stat.academic_year})
+                <p className="text-xs font-bold uppercase tracking-wider text-jain-royal">
+                  {stat.academic_year} · {stat.label}
                 </p>
-                <p className="mt-2 font-serif text-xl font-bold text-jain-navy">{stat.value}</p>
-                {stat.note && <p className="mt-1 text-xs text-slate-600">{stat.note}</p>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* InfiniteMarquee of Verified Recruiters (White Band) */}
-      <section className="bg-white py-16 lg:py-20" aria-labelledby="recruiters-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2
-              id="recruiters-heading"
-              className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
-            >
-              Verified Past Recruiters
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600">
-              Recruiters who have engaged with JAIN College, Hubli BBA students across IT services,
-              banking, and corporate roles.
-            </p>
-          </Reveal>
-
-          <div className="mt-8 rounded-2xl border border-jain-blue/15 bg-jain-ice/50 py-6">
-            <InfiniteMarquee speedSeconds={26}>
-              {recruiters.map((recruiter) => (
-                <div
-                  key={recruiter.id}
-                  className="flex min-w-[230px] items-center gap-3 rounded-xl border border-jain-blue/15 bg-white px-5 py-4 shadow-2xs"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-jain-navy text-jain-cta">
-                    <Building2 className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-serif text-base font-bold text-jain-navy">
-                      {recruiter.name}
-                    </p>
-                    {recruiter.sector && (
-                      <p className="truncate text-xs text-slate-500">{recruiter.sector}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </InfiniteMarquee>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {recruiters.map((recruiter) => (
-              <div
-                key={`card-${recruiter.id}`}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-5 py-4"
-              >
-                <div>
-                  <h3 className="font-serif text-base font-bold text-jain-navy">
-                    {recruiter.name}
-                  </h3>
-                  {recruiter.sector && (
-                    <p className="text-xs text-slate-600">{recruiter.sector}</p>
-                  )}
-                </div>
-                {recruiter.website_url && (
-                  <a
-                    href={recruiter.website_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${recruiter.name} website`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-jain-royal transition hover:bg-jain-navy hover:text-white"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                <p className="mt-2 font-serif text-xl font-bold text-jain-navy">
+                  {publishedText(stat.value, 'Awaiting publication')}
+                </p>
+                {stat.note && (
+                  <p className="mt-1 text-xs text-slate-600">{publishedText(stat.note, '')}</p>
                 )}
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section
+        className="bg-white jgi-interior-section"
+        aria-labelledby="recruiters-heading"
+      >
+        <div className="jgi-wrap">
+          <Reveal>
+            <h2 id="recruiters-heading" className="jgi-section-title">
+              Recruiters and campus drives
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-slate-600">
+              Recruiters who have engaged with JAIN College, Hubli BBA students
+              across IT services, banking, and corporate roles.
+            </p>
+          </Reveal>
+
+          {recruiters.length === 0 && (
+            <p className="mt-4 text-sm text-jain-muted">
+              A recruiter list is awaiting publication.
+            </p>
+          )}
+          {recruiters.length > 0 && (
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {recruiters.map((recruiter) => (
+                <div
+                  key={`card-${recruiter.id}`}
+                  className="flex items-center justify-between border border-slate-200 bg-slate-50/70 px-5 py-4"
+                >
+                  <div>
+                    <h3 className="font-serif text-base font-bold text-jain-navy">
+                      {recruiter.name}
+                    </h3>
+                    {recruiter.sector && (
+                      <p className="text-xs text-slate-600">
+                        {recruiter.sector}
+                      </p>
+                    )}
+                  </div>
+                  {recruiter.website_url && (
+                    <a
+                      href={recruiter.website_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${recruiter.name} website`}
+                      className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-jain-royal transition hover:bg-jain-navy hover:text-white"
+                    >
+                      <ExternalLink
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Visual Highlights: Recruiters on Campus & Alumni Pride */}
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Reveal>
-              <figure className="overflow-hidden rounded-2xl border border-jain-blue/15 bg-jain-ice/40 shadow-xs">
+              <figure className="overflow-hidden border border-jain-blue/15 bg-jain-ice/40 ">
                 <div className="relative aspect-[16/10] w-full bg-jain-navy">
                   <Image
                     src="/images/client/highlights/recruiters-placements.jpeg"
@@ -188,22 +162,23 @@ export default async function PlacementsPage() {
                   />
                 </div>
                 <figcaption className="p-5">
-                  <p className="text-xs font-bold text-jain-blue">
+                  <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
                     Campus Recruitment Drives
                   </p>
                   <h3 className="mt-1 font-serif text-lg font-bold text-jain-navy">
                     Recruiters at Vidyanagar Campus — Connect to Career
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Corporate hiring panels and industry experts (including Motilal Oswal investment
-                    workshops) regularly visit the Hubli BBA campus for drives and career mentoring.
+                    Corporate hiring panels and industry experts (including
+                    Motilal Oswal investment workshops) regularly visit the
+                    Hubli BBA campus for drives and career mentoring.
                   </p>
                 </figcaption>
               </figure>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <figure className="overflow-hidden rounded-2xl border border-jain-blue/15 bg-jain-ice/40 shadow-xs">
+              <figure className="overflow-hidden border border-jain-blue/15 bg-jain-ice/40 ">
                 <div className="relative aspect-[16/10] w-full bg-jain-navy">
                   <Image
                     src="/images/client/highlights/alumni-rushali-doshi.jpg"
@@ -214,14 +189,17 @@ export default async function PlacementsPage() {
                   />
                 </div>
                 <figcaption className="p-5">
-                  <p className="text-xs font-bold text-jain-blue">
+                  <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
                     Alumni news
                   </p>
                   <h3 className="mt-1 font-serif text-lg font-bold text-jain-navy">
-                    Rushali Doshi — Honoured by Hon. Home Minister Shri Amit Shah
+                    Rushali Doshi — Honoured by Hon. Home Minister Shri Amit
+                    Shah
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    JAIN College, Hubli alumna Rushali Doshi at the award ceremony.
+                    Proud JAIN College, Hubli alumna Rushali Doshi receiving a
+                    prestigious national award, exemplifying the leadership
+                    nurtured on our Vidyanagar campus.
                   </p>
                 </figcaption>
               </figure>
@@ -231,15 +209,21 @@ export default async function PlacementsPage() {
       </section>
 
       {/* Connect to Careers & Internship Support (Deep Navy Band) */}
-      <section className="bg-jain-navy py-16 text-white lg:py-20" aria-labelledby="c2c-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section
+        className="bg-jain-navy py-16 text-white lg:py-20"
+        aria-labelledby="c2c-heading"
+      >
+        <div className="jgi-wrap">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <Reveal>
-              <div className="flex h-full flex-col rounded-2xl border border-white/15 bg-white/10 p-8 backdrop-blur-sm">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-jain-cta text-jain-navy">
+              <div className="flex h-full flex-col border-t border-white/35 py-5">
+                <div className="inline-flex h-11 w-11 items-center justify-center bg-jain-blue text-white">
                   <Sparkles className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h2 id="c2c-heading" className="mt-5 font-serif text-2xl font-bold text-white">
+                <h2
+                  id="c2c-heading"
+                  className="mt-5 font-serif text-2xl font-bold text-white"
+                >
                   Connect to Careers campus drive
                 </h2>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-blue-100/90">
@@ -248,7 +232,7 @@ export default async function PlacementsPage() {
                 <div className="mt-6">
                   <Link
                     href="/campus-life"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-jain-cta hover:underline"
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-ice hover:underline"
                   >
                     <span>View Connect to Careers Photo Gallery</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -258,11 +242,14 @@ export default async function PlacementsPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col rounded-2xl border border-white/15 bg-white/10 p-8 backdrop-blur-sm">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-jain-cta">
+              <div className="flex h-full flex-col border-t border-white/35 py-5">
+                <div className="inline-flex h-11 w-11 items-center justify-center bg-white/15 text-jain-ice">
                   <Briefcase className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 font-serif text-2xl font-bold text-white">
+                <h3
+                  id="internships"
+                  className="mt-5 font-serif text-2xl font-bold text-white"
+                >
                   Summer Internships &amp; Higher Studies Guidance
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-blue-100/90">
@@ -270,11 +257,17 @@ export default async function PlacementsPage() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-100">
-                    <TrendingUp className="h-3.5 w-3.5 text-jain-cta" aria-hidden="true" />
+                    <TrendingUp
+                      className="h-3.5 w-3.5 text-jain-ice"
+                      aria-hidden="true"
+                    />
                     <span>Resume &amp; Interview Clinics</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-100">
-                    <GraduationCap className="h-3.5 w-3.5 text-jain-cta" aria-hidden="true" />
+                    <GraduationCap
+                      className="h-3.5 w-3.5 text-jain-ice"
+                      aria-hidden="true"
+                    />
                     <span>CAT / MAT / PGCET Mentoring</span>
                   </span>
                 </div>
@@ -284,18 +277,16 @@ export default async function PlacementsPage() {
         </div>
       </section>
 
+      {/* Alumni Testimonials (Ice-Blue Band) */}
       <section
-        className="bg-jain-ice py-16 lg:py-20"
-        aria-labelledby={testimonials.length > 0 ? 'testimonials-heading' : 'placement-contact-heading'}
+        className="bg-jain-ice jgi-interior-section"
+        aria-label="Placement contacts and alumni stories"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="jgi-wrap">
           {testimonials.length > 0 && (
             <>
               <Reveal>
-                <h2
-                  id="testimonials-heading"
-                  className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
-                >
+                <h2 id="testimonials-heading" className="jgi-section-title">
                   BBA Alumni Testimonials
                 </h2>
               </Reveal>
@@ -303,17 +294,24 @@ export default async function PlacementsPage() {
               <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
                 {testimonials.map((item) => (
                   <StaggerItem key={item.id} className="h-full">
-                    <article className="flex h-full flex-col rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-xs sm:p-8">
-                      <Quote className="h-6 w-6 text-jain-cta" aria-hidden="true" />
+                    <article className="flex h-full flex-col border border-jain-blue/15 bg-white p-6 sm:p-8">
+                      <Quote
+                        className="h-6 w-6 text-jain-ice"
+                        aria-hidden="true"
+                      />
                       <blockquote className="mt-4 flex-1 text-base leading-relaxed text-slate-700">
                         &ldquo;{item.quote}&rdquo;
                       </blockquote>
                       <div className="mt-6 border-t border-slate-100 pt-4">
-                        <p className="font-serif text-base font-bold text-jain-navy">{item.name}</p>
-                        <p className="text-xs font-semibold text-jain-royal">
-                          {[item.role, item.company].filter(Boolean).join(', ')}
+                        <p className="font-serif text-base font-bold text-jain-navy">
+                          {item.name}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-500">{item.batch}</p>
+                        <p className="text-xs font-semibold text-jain-royal">
+                          {item.role} · {item.company}
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {item.batch}
+                        </p>
                       </div>
                     </article>
                   </StaggerItem>
@@ -322,19 +320,20 @@ export default async function PlacementsPage() {
             </>
           )}
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-jain-navy px-6 py-6 text-white sm:px-8">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 bg-jain-navy px-6 py-6 text-white sm:px-8">
             <div>
-              <h2 id="placement-contact-heading" className="font-serif text-xl font-bold text-white">
+              <h3 className="font-serif text-xl font-bold text-white">
                 Recruiting from {institution.name}?
-              </h2>
+              </h3>
               <p className="mt-1 text-xs text-blue-100">
-                Connect with our Placement Cell at {institution.emails[0]} or call{' '}
+                Connect with our Placement Cell at {institution.emails[0]} or
+                call{' '}
                 <span className="font-tabular">{institution.landline}</span>.
               </p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-jain-cta px-5 py-2.5 text-sm font-bold text-jain-navy transition hover:bg-amber-400"
+              className="inline-flex items-center gap-2 bg-jain-blue px-5 py-2.5 text-sm font-bold text-white transition hover:bg-jain-royal"
             >
               <span>Contact Placement Cell</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

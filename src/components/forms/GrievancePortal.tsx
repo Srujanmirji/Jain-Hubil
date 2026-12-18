@@ -72,7 +72,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
   const [trackResult, setTrackResult] = useState<TicketStatusResponse | null>(null);
 
   const inputClass =
-    'mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1';
+    'mt-1.5 block w-full border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1';
 
   const handleLodgeSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -135,7 +135,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
         | null;
 
       if (!res.ok || !data?.ticket_id) {
-        throw new Error(data?.error || 'Could not submit grievance right now.');
+        throw new Error(res.status >= 500 ? 'Online grievance submission is temporarily unavailable. Please contact the college office.' : data?.error || 'Could not submit your grievance right now.');
       }
 
       setCreatedTicket({
@@ -172,7 +172,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
         | null;
 
       if (!res.ok || !data?.ticket_id) {
-        throw new Error(data?.error || 'No grievance found matching that Ticket ID.');
+        throw new Error(res.status >= 500 ? 'Ticket tracking is temporarily unavailable. Please try again later.' : data?.error || 'No grievance found matching that Ticket ID.');
       }
 
       setTrackResult(data);
@@ -199,18 +199,30 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
       <div
         role="tablist"
         aria-label="Grievance Portal Actions"
-        className="inline-flex rounded-2xl border border-jain-blue/15 bg-white p-1.5 shadow-xs"
+        onKeyDown={(event) => {
+          const other = activeTab === 'lodge' ? 'track' : 'lodge';
+          const destinations: Partial<Record<string, 'lodge' | 'track'>> = {
+            ArrowLeft: other, ArrowRight: other, Home: 'lodge', End: 'track',
+          };
+          const next = destinations[event.key];
+          if (!next) return;
+          event.preventDefault();
+          setActiveTab(next);
+          event.currentTarget.querySelector<HTMLButtonElement>(next === 'lodge' ? '#tab-lodge' : '#tab-track')?.focus();
+        }}
+        className="inline-flex border border-jain-blue/15 bg-white p-1.5 "
       >
         <button
           id="tab-lodge"
           role="tab"
           type="button"
           aria-selected={activeTab === 'lodge'}
+          tabIndex={activeTab === 'lodge' ? 0 : -1}
           aria-controls="panel-lodge"
           onClick={() => setActiveTab('lodge')}
-          className={`rounded-xl px-5 py-2.5 text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta ${
+          className={`px-5 py-2.5 text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta ${
             activeTab === 'lodge'
-              ? 'bg-jain-navy text-white shadow-xs'
+              ? 'bg-jain-navy text-white '
               : 'text-jain-navy hover:bg-jain-ice'
           }`}
         >
@@ -221,11 +233,12 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
           role="tab"
           type="button"
           aria-selected={activeTab === 'track'}
+          tabIndex={activeTab === 'track' ? 0 : -1}
           aria-controls="panel-track"
           onClick={() => setActiveTab('track')}
-          className={`rounded-xl px-5 py-2.5 text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta ${
+          className={`px-5 py-2.5 text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta ${
             activeTab === 'track'
-              ? 'bg-jain-navy text-white shadow-xs'
+              ? 'bg-jain-navy text-white '
               : 'text-jain-navy hover:bg-jain-ice'
           }`}
         >
@@ -239,12 +252,12 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
           id="panel-lodge"
           role="tabpanel"
           aria-labelledby="tab-lodge"
-          className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-sm sm:p-8"
+          className="border border-jain-blue/15 bg-white p-6 sm:p-8"
         >
           {createdTicket ? (
             <div
               role="status"
-              className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-8"
+              className="border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-8"
             >
               <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
               <h2 className="mt-3 font-serif text-2xl font-bold text-jain-navy">
@@ -255,14 +268,14 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                 Redressal Committee (SGRC).
               </p>
 
-              <div className="mx-auto mt-5 inline-flex items-center gap-3 rounded-xl border border-jain-navy/20 bg-white px-5 py-3 shadow-xs">
+              <div className="mx-auto mt-5 inline-flex items-center gap-3 border border-jain-navy/20 bg-white px-5 py-3 ">
                 <span className="font-tabular text-lg font-extrabold tracking-wider text-jain-navy">
                   {createdTicket.ticket_id}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleCopyTicket(createdTicket.ticket_id)}
-                  className="inline-flex items-center gap-1 rounded-lg bg-jain-ice px-2.5 py-1.5 text-xs font-semibold text-jain-navy hover:bg-jain-navy hover:text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 bg-jain-ice px-2.5 py-1.5 text-xs font-semibold text-jain-navy hover:bg-jain-navy hover:text-white cursor-pointer"
                 >
                   <ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -276,7 +289,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                     setTicketQuery(createdTicket.ticket_id);
                     setActiveTab('track');
                   }}
-                  className="rounded-lg bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal cursor-pointer"
+                  className="bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal cursor-pointer"
                 >
                   Track This Ticket
                 </button>
@@ -286,7 +299,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                     setCreatedTicket(null);
                     setFormError(null);
                   }}
-                  className="rounded-lg border border-jain-navy/20 bg-white px-5 py-2.5 text-sm font-semibold text-jain-navy transition hover:bg-jain-ice cursor-pointer"
+                  className="border border-jain-navy/20 bg-white px-5 py-2.5 text-sm font-semibold text-jain-navy transition hover:bg-jain-ice cursor-pointer"
                 >
                   Submit Another Grievance
                 </button>
@@ -312,7 +325,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
               {formError && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+                  className="border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
                 >
                   {formError}
                 </div>
@@ -375,7 +388,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
               </div>
 
               {/* Anonymous Toggle */}
-              <div className="rounded-xl border border-jain-blue/15 bg-jain-ice/40 p-4">
+              <div className="border border-jain-blue/15 bg-jain-ice/40 p-4">
                 <label className="flex cursor-pointer items-start gap-3">
                   <input
                     type="checkbox"
@@ -515,7 +528,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                 >
                   Supporting Document (Optional — PDF, JPG, or PNG, max 5 MB)
                 </label>
-                <div className="mt-1.5 flex items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3.5">
+                <div className="mt-1.5 flex items-center gap-3 border border-dashed border-slate-300 bg-slate-50 p-3.5">
                   <FileUp className="h-5 w-5 shrink-0 text-jain-blue" aria-hidden="true" />
                   <input
                     id="grievance-attachment"
@@ -523,7 +536,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                     type="file"
                     accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
                     onChange={(e) => setAttachment(e.target.files?.[0] ?? null)}
-                    className="block w-full text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-jain-navy file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-jain-royal"
+                    className="block w-full text-xs text-slate-700 file:mr-3 file:border-0 file:bg-jain-navy file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-jain-royal"
                   />
                 </div>
               </div>
@@ -531,7 +544,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-jain-cta px-5 py-3 text-sm font-bold text-jain-navy shadow-sm transition hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-jain-navy focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-2 bg-jain-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -564,7 +577,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
           id="panel-track"
           role="tabpanel"
           aria-labelledby="tab-track"
-          className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-sm sm:p-8"
+          className="border border-jain-blue/15 bg-white p-6 sm:p-8"
         >
           <h2 className="font-serif text-2xl font-bold text-jain-navy">
             Track Grievance Status
@@ -585,12 +598,12 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
               value={ticketQuery}
               onChange={(e) => setTicketQuery(e.target.value)}
               placeholder="JCH-GRV-2026-XXXX"
-              className="block flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 font-tabular text-sm uppercase text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta"
+              className="block flex-1 border border-slate-300 bg-white px-4 py-2.5 font-tabular text-sm uppercase text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta"
             />
             <button
               type="submit"
               disabled={tracking}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-jain-navy px-6 py-2.5 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-jain-navy px-6 py-2.5 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta disabled:opacity-60 cursor-pointer"
             >
               {tracking ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -604,7 +617,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
           {trackError && (
             <div
               role="alert"
-              className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+              className="mt-4 border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
             >
               {trackError}
             </div>
@@ -613,7 +626,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
           {trackResult && (
             <div
               role="status"
-              className="mt-6 rounded-2xl border border-jain-blue/20 bg-jain-ice/50 p-6"
+              className="mt-6 border border-jain-blue/20 bg-jain-ice/50 p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>

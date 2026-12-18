@@ -1,5 +1,7 @@
 'use client';
 
+import { RecordPagination, RecordSearch, useRecordPage } from './RecordPagination';
+
 import { useEffect, useState } from 'react';
 import {
   Briefcase,
@@ -29,7 +31,7 @@ import {
 } from '@/components/admin/admin-utils';
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#00559A] focus:outline-none focus:ring-2 focus:ring-[#00559A]/20';
+  'w-full border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus:outline-none focus:ring-2 focus:ring-jain-blue/20';
 const LABEL_CLASS =
   'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
 
@@ -44,22 +46,27 @@ export function GalleryManager({
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Campus Events');
   const [eventDate, setEventDate] = useState('');
+  const [albumSearch, setAlbumSearch] = useState('');
+  const [albumLoading, setAlbumLoading] = useState(true);
   const [coverFile, setCoverFile] = useState<File | null>(null);
   const [photoCaption, setPhotoCaption] = useState('');
   const [saving, setSaving] = useState(false);
 
   async function loadAlbums(selectId?: string) {
-    if (!isSupabaseConfigured()) return;
+    setAlbumLoading(true);
     const supabase = createBrowserSupabaseClient();
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('gallery_albums')
       .select('*')
       .order('sort_order', { ascending: true });
+    setAlbumLoading(false);
+    if (error) { onMessage({ type: 'error', text: 'Could not load gallery albums.' }); return; }
     const list = (data as GalleryAlbum[]) ?? [];
     setAlbums(list);
-    const target = selectId ?? selectedAlbumId ?? list[0]?.id ?? null;
+    const target = selectId ?? list.find((album) => album.id === selectedAlbumId)?.id ?? list[0]?.id ?? null;
     setSelectedAlbumId(target);
     if (target) await loadPhotos(target);
+    else setPhotos([]);
   }
 
   async function loadPhotos(albumId: string) {
@@ -169,59 +176,71 @@ export function GalleryManager({
     await loadPhotos(selectedAlbumId);
   }
 
+  const albumQuery = albumSearch.trim().toLowerCase();
+  const albumPage = useRecordPage(albums.filter((album) => album.title.toLowerCase().includes(albumQuery)), albumQuery, 8);
+  const photoPage = useRecordPage(photos, selectedAlbumId ?? '', 12);
+
   return (
     <div className="space-y-6">
+      <details className="jgi-admin-create"><summary>Create gallery album</summary>
       <form
         onSubmit={handleCreateAlbum}
-        className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 md:grid-cols-5"
+        className="grid gap-3 border border-slate-200 bg-slate-50/70 p-4 md:grid-cols-5"
       >
         <div className="md:col-span-2">
-          <label className={LABEL_CLASS}>New Album Title *</label>
-          <input
-            required
-            className={INPUT_CLASS}
-            placeholder="e.g., BBA Orientation 2025"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
+          <label className={LABEL_CLASS}>New Album Title *
+            <input
+              required
+              className={INPUT_CLASS}
+              placeholder="e.g., BBA Orientation 2025"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </label>
         </div>
         <div>
-          <label className={LABEL_CLASS}>Category</label>
-          <input
-            className={INPUT_CLASS}
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          />
+          <label className={LABEL_CLASS}>Category
+            <input
+              className={INPUT_CLASS}
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            />
+          </label>
         </div>
         <div>
-          <label className={LABEL_CLASS}>Cover Image</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => setCoverFile(e.target.files?.[0] ?? null)}
-            className="block w-full text-xs text-slate-600"
-          />
+          <label className={LABEL_CLASS}>Cover Image
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setCoverFile(e.target.files?.[0] ?? null)}
+              className="block w-full text-xs text-slate-600"
+            />
+          </label>
         </div>
         <div className="flex items-end">
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#001C54] px-3 py-2 text-xs font-semibold text-white hover:bg-[#094183] disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-1.5 bg-jain-navy px-3 py-2 text-xs font-semibold text-white hover:bg-jain-royal disabled:opacity-60"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{saving ? 'Creating…' : 'Create Album'}</span>
           </button>
         </div>
       </form>
+      </details>
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-2 lg:col-span-4">
-          {albums.map((album) => (
+          <RecordSearch label="Search albums" value={albumSearch} onChange={setAlbumSearch} />
+          {albumLoading && <p role="status">Loading albums…</p>}
+          {!albumLoading && !albumPage.total && <p className="jgi-admin-empty">{albumQuery ? 'No matching albums.' : 'No gallery albums yet.'}</p>}
+          {albumPage.rows.map((album) => (
             <div
               key={album.id}
-              className={`flex items-center justify-between rounded-xl border p-3 transition ${
+              className={`flex items-center justify-between border p-3 transition ${
                 album.id === selectedAlbumId
-                  ? 'border-[#001C54] bg-[#EEF4FB]'
+                  ? 'border-jain-navy bg-jain-ice'
                   : 'border-slate-200 bg-white'
               }`}
             >
@@ -233,35 +252,37 @@ export function GalleryManager({
                 }}
                 className="flex-1 text-left"
               >
-                <p className="text-sm font-bold text-[#001C54]">{album.title}</p>
+                <p className="text-sm font-bold text-jain-navy">{album.title}</p>
                 <p className="text-xs text-slate-500">{album.category}</p>
               </button>
               <button
                 type="button"
                 onClick={() => void handleDeleteAlbum(album.id)}
-                className="rounded-lg p-1.5 text-red-600 hover:bg-red-50"
+                className="p-1.5 text-red-600 hover:bg-red-50"
                 aria-label={`Delete ${album.title}`}
               >
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>
           ))}
+          <RecordPagination pagination={albumPage} label="Albums" />
         </div>
 
         <div className="space-y-4 lg:col-span-8">
           {selectedAlbumId ? (
             <>
-              <div className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div className="flex flex-wrap items-end gap-3 border border-slate-200 bg-slate-50 p-4">
                 <div className="flex-1">
-                  <label className={LABEL_CLASS}>Photo Caption (optional)</label>
-                  <input
-                    className={INPUT_CLASS}
-                    placeholder="Caption for uploaded photo"
-                    value={photoCaption}
-                    onChange={(e) => setPhotoCaption(e.target.value)}
-                  />
+                  <label className={LABEL_CLASS}>Photo Caption (optional)
+                    <input
+                      className={INPUT_CLASS}
+                      placeholder="Caption for uploaded photo"
+                      value={photoCaption}
+                      onChange={(e) => setPhotoCaption(e.target.value)}
+                    />
+                  </label>
                 </div>
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#00559A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#094183]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 bg-jain-blue px-4 py-2 text-xs font-semibold text-white hover:bg-jain-royal">
                   <ImagePlus className="h-4 w-4" />
                   <span>Upload Photo</span>
                   <input
@@ -274,10 +295,10 @@ export function GalleryManager({
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-                {photos.map((photo) => (
+                {photoPage.rows.map((photo) => (
                   <div
                     key={photo.id}
-                    className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                    className="overflow-hidden border border-slate-200 bg-white"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -301,6 +322,7 @@ export function GalleryManager({
                   </div>
                 ))}
               </div>
+              <RecordPagination pagination={photoPage} label="Photos" />
             </>
           ) : (
             <p className="text-sm text-slate-500">
@@ -319,6 +341,8 @@ export function NoticesManager({
   onMessage: (msg: { type: 'success' | 'error'; text: string }) => void;
 }) {
   const [items, setItems] = useState<NoticeEvent[]>([]);
+  const [noticeSearch, setNoticeSearch] = useState('');
+  const [noticeLoading, setNoticeLoading] = useState(true);
   const [title, setTitle] = useState('');
   const [type, setType] = useState<NoticeEventType>('notice');
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -329,15 +353,19 @@ export function NoticesManager({
   async function loadNotices() {
     if (!isSupabaseConfigured()) return;
     const supabase = createBrowserSupabaseClient();
-    const { data } = await supabase
+    setNoticeLoading(true);
+    const { data, error } = await supabase
       .from('notices_events')
       .select('*')
       .order('date', { ascending: false });
+    setNoticeLoading(false);
+    if (error) { onMessage({ type: 'error', text: 'Could not load notices and events.' }); return; }
     setItems((data as NoticeEvent[]) ?? []);
   }
 
   useEffect(() => {
     void loadNotices();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function handleAdd(e: React.FormEvent<HTMLFormElement>) {
@@ -377,66 +405,74 @@ export function NoticesManager({
     await loadNotices();
   }
 
+  const noticeQuery = noticeSearch.trim().toLowerCase();
+  const noticePage = useRecordPage(items.filter((item) => item.title.toLowerCase().includes(noticeQuery)), noticeQuery);
   return (
     <div className="space-y-6">
+      <details className="jgi-admin-create"><summary>Create notice or event</summary>
       <form
         onSubmit={handleAdd}
-        className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+        className="space-y-3 border border-slate-200 bg-slate-50/70 p-4"
       >
         <div className="grid gap-3 md:grid-cols-4">
           <div className="md:col-span-2">
-            <label className={LABEL_CLASS}>Title *</label>
-            <input
-              required
-              className={INPUT_CLASS}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g., BBA 2025-26 Admissions Open"
-            />
+            <label className={LABEL_CLASS}>Title *
+              <input
+                required
+                className={INPUT_CLASS}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g., BBA 2025-26 Admissions Open"
+              />
+            </label>
           </div>
           <div>
-            <label className={LABEL_CLASS}>Type</label>
-            <select
-              className={INPUT_CLASS}
-              value={type}
-              onChange={(e) => setType(e.target.value as NoticeEventType)}
-            >
-              <option value="notice">Notice</option>
-              <option value="event">Event</option>
-              <option value="circular">Circular</option>
-              <option value="achievement">Achievement</option>
-            </select>
+            <label className={LABEL_CLASS}>Type
+              <select
+                className={INPUT_CLASS}
+                value={type}
+                onChange={(e) => setType(e.target.value as NoticeEventType)}
+              >
+                <option value="notice">Notice</option>
+                <option value="event">Event</option>
+                <option value="circular">Circular</option>
+                <option value="achievement">Achievement</option>
+              </select>
+            </label>
           </div>
           <div>
-            <label className={LABEL_CLASS}>Date</label>
-            <input
-              type="date"
-              className={INPUT_CLASS}
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
+            <label className={LABEL_CLASS}>Date
+              <input
+                type="date"
+                className={INPUT_CLASS}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
+            </label>
           </div>
         </div>
 
         <div className="grid gap-3 md:grid-cols-3">
           <div className="md:col-span-2">
-            <label className={LABEL_CLASS}>Summary *</label>
-            <input
-              required
-              className={INPUT_CLASS}
-              value={summary}
-              onChange={(e) => setSummary(e.target.value)}
-              placeholder="Short announcement text"
-            />
+            <label className={LABEL_CLASS}>Summary *
+              <input
+                required
+                className={INPUT_CLASS}
+                value={summary}
+                onChange={(e) => setSummary(e.target.value)}
+                placeholder="Short announcement text"
+              />
+            </label>
           </div>
           <div>
-            <label className={LABEL_CLASS}>Optional Link URL</label>
-            <input
-              className={INPUT_CLASS}
-              value={linkUrl}
-              onChange={(e) => setLinkUrl(e.target.value)}
-              placeholder="/admissions or https://…"
-            />
+            <label className={LABEL_CLASS}>Optional Link URL
+              <input
+                className={INPUT_CLASS}
+                value={linkUrl}
+                onChange={(e) => setLinkUrl(e.target.value)}
+                placeholder="/admissions or https://…"
+              />
+            </label>
           </div>
         </div>
 
@@ -452,40 +488,44 @@ export function NoticesManager({
           </label>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#001C54] px-4 py-2 text-xs font-semibold text-white hover:bg-[#094183]"
+            className="inline-flex items-center gap-1.5 bg-jain-navy px-4 py-2 text-xs font-semibold text-white hover:bg-jain-royal"
           >
             <Calendar className="h-3.5 w-3.5" />
             <span>Publish Notice / Event</span>
           </button>
         </div>
       </form>
+      </details>
+      <RecordSearch label="Search notices and events" value={noticeSearch} onChange={setNoticeSearch} />
+      {noticeLoading && <p role="status">Loading notices…</p>}
+      {!noticeLoading && !noticePage.total && <p className="jgi-admin-empty">{noticeQuery ? 'No matching notices.' : 'No notices or events yet.'}</p>}
 
-      <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-        {items.map((item) => (
+      <div className="divide-y divide-slate-100 border border-slate-200 bg-white">
+        {noticePage.rows.map((item) => (
           <div
             key={item.id}
             className="flex items-start justify-between gap-3 px-4 py-3 text-sm"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded bg-[#EEF4FB] px-2 py-0.5 text-[10px] font-bold uppercase text-[#00559A]">
+                <span className="rounded bg-jain-ice px-2 py-0.5 text-xs font-bold uppercase text-jain-blue">
                   {item.type}
                 </span>
                 {item.is_pinned && (
-                  <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-900">
+                  <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase text-amber-900">
                     <Pin className="h-2.5 w-2.5" />
                     Pinned
                   </span>
                 )}
                 <span className="text-xs text-slate-500">{item.date}</span>
               </div>
-              <p className="mt-1 font-semibold text-[#001C54]">{item.title}</p>
+              <p className="mt-1 font-semibold text-jain-navy">{item.title}</p>
               <p className="text-xs text-slate-600">{item.summary}</p>
             </div>
             <button
               type="button"
               onClick={() => void handleDelete(item.id)}
-              className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+              className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
               aria-label={`Delete ${item.title}`}
             >
               <Trash2 className="h-4 w-4" />
@@ -493,6 +533,7 @@ export function NoticesManager({
           </div>
         ))}
       </div>
+      <RecordPagination pagination={noticePage} label="Notices and events" />
     </div>
   );
 }
@@ -509,7 +550,7 @@ export function PlacementsManager({
   const [recSector, setRecSector] = useState('');
   const [recLogoFile, setRecLogoFile] = useState<File | null>(null);
 
-  const [statYear, setStatYear] = useState('2024-25');
+  const [statYear, setStatYear] = useState('');
   const [statLabel, setStatLabel] = useState('');
   const [statValue, setStatValue] = useState('');
   const [statNote, setStatNote] = useState('');
@@ -524,12 +565,14 @@ export function PlacementsManager({
         .select('*')
         .order('sort_order', { ascending: true }),
     ]);
+    if (recRes.error || statRes.error) onMessage({ type: 'error', text: 'Could not load all placement records.' });
     setRecruiters((recRes.data as Recruiter[]) ?? []);
     setStats((statRes.data as PlacementStat[]) ?? []);
   }
 
   useEffect(() => {
     void loadAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function handleAddRecruiter(e: React.FormEvent<HTMLFormElement>) {
@@ -614,14 +657,14 @@ export function PlacementsManager({
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Recruiters */}
       <div className="space-y-4">
-        <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[#001C54]">
-          <Briefcase className="h-5 w-5 text-[#00559A]" />
+        <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-jain-navy">
+          <Briefcase className="h-5 w-5 text-jain-blue" />
           <span>Recruiters ({recruiters.length})</span>
         </h2>
 
         <form
           onSubmit={handleAddRecruiter}
-          className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
+          className="space-y-3 border border-slate-200 bg-slate-50 p-4"
         >
           <div className="grid gap-2 sm:grid-cols-2">
             <input
@@ -639,7 +682,7 @@ export function PlacementsManager({
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#00559A]">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-jain-blue">
               <Upload className="h-3.5 w-3.5" />
               <span>{recLogoFile ? recLogoFile.name : 'Optional Logo Image'}</span>
               <input
@@ -651,18 +694,18 @@ export function PlacementsManager({
             </label>
             <button
               type="submit"
-              className="rounded-lg bg-[#001C54] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#094183]"
+              className="bg-jain-navy px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-jain-royal"
             >
               Add Recruiter
             </button>
           </div>
         </form>
 
-        <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+        <div className="divide-y divide-slate-100 border border-slate-200 bg-white">
           {recruiters.map((r) => (
             <div key={r.id} className="flex items-center justify-between px-3.5 py-2.5 text-sm">
               <div>
-                <p className="font-semibold text-[#001C54]">{r.name}</p>
+                <p className="font-semibold text-jain-navy">{r.name}</p>
                 <p className="text-xs text-slate-500">{r.sector || 'Corporate Partner'}</p>
               </div>
               <button
@@ -680,13 +723,13 @@ export function PlacementsManager({
 
       {/* Placement Stats */}
       <div className="space-y-4">
-        <h2 className="font-serif text-lg font-bold text-[#001C54]">
+        <h2 className="font-serif text-lg font-bold text-jain-navy">
           Placement Highlights ({stats.length})
         </h2>
 
         <form
           onSubmit={handleAddStat}
-          className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4"
+          className="space-y-2 border border-slate-200 bg-slate-50 p-4"
         >
           <div className="grid gap-2 sm:grid-cols-3">
             <input
@@ -719,18 +762,18 @@ export function PlacementsManager({
             />
             <button
               type="submit"
-              className="shrink-0 rounded-lg bg-[#001C54] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#094183]"
+              className="shrink-0 bg-jain-navy px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-jain-royal"
             >
               Add Stat
             </button>
           </div>
         </form>
 
-        <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+        <div className="divide-y divide-slate-100 border border-slate-200 bg-white">
           {stats.map((s) => (
             <div key={s.id} className="flex items-center justify-between px-3.5 py-2.5 text-sm">
               <div>
-                <p className="font-semibold text-[#001C54]">
+                <p className="font-semibold text-jain-navy">
                   {s.value} — {s.label}
                 </p>
                 <p className="text-xs text-slate-500">

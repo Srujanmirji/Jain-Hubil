@@ -1,5 +1,7 @@
 'use client';
 
+import { RecordPagination, RecordSearch, useRecordPage } from '@/components/admin/RecordPagination';
+
 import { useEffect, useState } from 'react';
 import { ExternalLink, FileText, Plus, Trash2, Upload } from 'lucide-react';
 import {
@@ -30,12 +32,14 @@ const CATEGORIES: Array<{ value: DocumentCategory; label: string }> = [
 ];
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#00559A] focus:outline-none focus:ring-2 focus:ring-[#00559A]/20';
+  'w-full border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus:outline-none focus:ring-2 focus:ring-jain-blue/20';
 const LABEL_CLASS =
   'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
 
 export default function AdminDocumentsPage() {
   const [docs, setDocs] = useState<DocumentRecord[]>([]);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [readFailed, setReadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [filterCategory, setFilterCategory] = useState<string>('all');
   const [search, setSearch] = useState('');
@@ -44,7 +48,7 @@ export default function AdminDocumentsPage() {
   // Upload form state
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<DocumentCategory>('eoa');
-  const [academicYear, setAcademicYear] = useState('2025-26');
+  const [academicYear, setAcademicYear] = useState('');
   const [status, setStatus] = useState<DocumentStatus>('published');
   const [notes, setNotes] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -52,7 +56,10 @@ export default function AdminDocumentsPage() {
 
   async function loadDocuments() {
     setLoading(true);
+    setReadFailed(false);
     if (!isSupabaseConfigured()) {
+      setReadFailed(true);
+      setFeedback({ type: 'error', text: 'The documents workspace is temporarily unavailable.' });
       setLoading(false);
       return;
     }
@@ -63,7 +70,8 @@ export default function AdminDocumentsPage() {
       .order('published_at', { ascending: false });
 
     if (error) {
-      setFeedback({ type: 'error', text: error.message });
+      setReadFailed(true);
+      setFeedback({ type: 'error', text: 'Could not load documents. Try again.' });
     } else {
       setDocs((data as DocumentRecord[]) ?? []);
     }
@@ -187,21 +195,22 @@ export default function AdminDocumentsPage() {
     return matchesCat && matchesSearch;
   });
 
+  const pagination = useRecordPage(filtered, `${filterCategory} ${search}`);
+
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#00559A]">
-          AICTE EoA, Affiliation, Audited Accounts & Policies
-        </p>
-        <h1 className="font-serif text-3xl font-bold text-[#001C54]">
-          Compliance Documents Vault
-        </h1>
+      <div className="jgi-admin-heading">
+        <h1>Compliance documents</h1>
+        <button type="button" className="jgi-admin-secondary" aria-expanded={uploadOpen}
+          aria-controls="document-upload" onClick={() => setUploadOpen(!uploadOpen)}>
+          <Plus size={16} aria-hidden="true" /> {uploadOpen ? 'Close upload form' : 'Upload document'}
+        </button>
       </div>
 
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm ${
+          className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
               : 'border-red-200 bg-red-50 text-red-800'
@@ -211,76 +220,82 @@ export default function AdminDocumentsPage() {
         </div>
       )}
 
-      {/* Upload Form */}
+      <div id="document-upload" hidden={!uploadOpen}>
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+        className="space-y-4 border border-slate-200 bg-white p-6 "
       >
-        <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[#001C54]">
-          <Plus className="h-5 w-5 text-[#00559A]" />
+        <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-jain-navy">
+          <Plus className="h-5 w-5 text-jain-blue" />
           <span>Upload New Compliance Document</span>
         </h2>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <label className={LABEL_CLASS}>Document Title *</label>
-            <input
-              required
-              className={INPUT_CLASS}
-              placeholder="e.g., AICTE Extension of Approval (EoA) 2025-26"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
+            <label className={LABEL_CLASS}>Document Title *
+              <input
+                required
+                className={INPUT_CLASS}
+                placeholder="e.g., AICTE Extension of Approval (EoA) 2025-26"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
+            </label>
           </div>
           <div>
-            <label className={LABEL_CLASS}>Category</label>
-            <select
-              className={INPUT_CLASS}
-              value={category}
-              onChange={(e) => setCategory(e.target.value as DocumentCategory)}
-            >
-              {CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
+            <label className={LABEL_CLASS}>Category
+              <select
+                className={INPUT_CLASS}
+                value={category}
+                onChange={(e) => setCategory(e.target.value as DocumentCategory)}
+              >
+                {CATEGORIES.map((c) => (
+                  <option key={c.value} value={c.value}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
           <div>
-            <label className={LABEL_CLASS}>Academic Year</label>
-            <input
-              className={INPUT_CLASS}
-              value={academicYear}
-              onChange={(e) => setAcademicYear(e.target.value)}
-            />
+            <label className={LABEL_CLASS}>Academic Year
+              <input
+                className={INPUT_CLASS}
+                value={academicYear}
+                onChange={(e) => setAcademicYear(e.target.value)}
+              />
+            </label>
           </div>
           <div className="lg:col-span-2">
-            <label className={LABEL_CLASS}>PDF File (documents bucket)</label>
-            <input
-              type="file"
-              accept="application/pdf"
-              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#EEF4FB] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#001C54] hover:file:bg-blue-100"
-            />
+            <label className={LABEL_CLASS}>PDF File (documents bucket)
+              <input
+                type="file"
+                accept="application/pdf"
+                onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                className="block w-full text-sm text-slate-600 file:mr-3 file:border-0 file:bg-jain-ice file:px-3 file:py-2 file:text-xs file:font-semibold file:text-jain-navy hover:file:bg-jain-ice"
+              />
+            </label>
           </div>
           <div>
-            <label className={LABEL_CLASS}>Status (if no file yet)</label>
-            <select
-              className={INPUT_CLASS}
-              value={status}
-              onChange={(e) => setStatus(e.target.value as DocumentStatus)}
-            >
-              <option value="published">Published</option>
-              <option value="pending_upload">Pending Official Upload</option>
-            </select>
+            <label className={LABEL_CLASS}>Status (if no file yet)
+              <select
+                className={INPUT_CLASS}
+                value={status}
+                onChange={(e) => setStatus(e.target.value as DocumentStatus)}
+              >
+                <option value="published">Published</option>
+                <option value="pending_upload">Pending Official Upload</option>
+              </select>
+            </label>
           </div>
           <div>
-            <label className={LABEL_CLASS}>Notes (optional)</label>
-            <input
-              className={INPUT_CLASS}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
+            <label className={LABEL_CLASS}>Notes (optional)
+              <input
+                className={INPUT_CLASS}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </label>
           </div>
         </div>
 
@@ -288,56 +303,30 @@ export default function AdminDocumentsPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#001C54] px-5 py-2 text-sm font-semibold text-white hover:bg-[#094183] disabled:opacity-60"
+            className="inline-flex items-center gap-2 bg-jain-navy px-5 py-2 text-sm font-semibold text-white hover:bg-jain-royal disabled:opacity-60"
           >
             <Upload className="h-4 w-4" />
             <span>{submitting ? 'Uploading…' : 'Save Document'}</span>
           </button>
         </div>
       </form>
-
-      {/* Filter & List */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => setFilterCategory('all')}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-              filterCategory === 'all'
-                ? 'bg-[#001C54] text-white'
-                : 'bg-white text-slate-700 hover:bg-[#EEF4FB]'
-            }`}
-          >
-            All ({docs.length})
-          </button>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.value}
-              type="button"
-              onClick={() => setFilterCategory(cat.value)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                filterCategory === cat.value
-                  ? 'bg-[#001C54] text-white'
-                  : 'bg-white text-slate-700 hover:bg-[#EEF4FB]'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-        <input
-          type="search"
-          placeholder="Search documents…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm sm:w-64"
-        />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="overflow-x-auto">
+      <div className="jgi-record-tools">
+        <RecordSearch label="Search documents" value={search} onChange={setSearch} />
+        <label className="jgi-record-search">
+          <span>Category</span>
+          <select value={filterCategory} onChange={(event) => setFilterCategory(event.target.value)}>
+            <option value="all">All categories</option>
+            {CATEGORIES.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div className="overflow-hidden border border-slate-200 bg-white ">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-[#EEF4FB] text-xs font-semibold uppercase tracking-wider text-[#001C54]">
+            <thead className="bg-jain-ice text-xs font-semibold uppercase tracking-wider text-jain-navy">
               <tr>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Category</th>
@@ -354,6 +343,10 @@ export default function AdminDocumentsPage() {
                     Loading documents…
                   </td>
                 </tr>
+              ) : readFailed ? (
+                <tr><td colSpan={6} className="px-4 py-5 text-center">
+                  <button type="button" className="jgi-admin-secondary" onClick={() => void loadDocuments()}>Retry load</button>
+                </td></tr>
               ) : filtered.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
@@ -361,13 +354,13 @@ export default function AdminDocumentsPage() {
                   </td>
                 </tr>
               ) : (
-                filtered.map((doc) => (
+                pagination.rows.map((doc) => (
                   <tr key={doc.id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-2">
-                        <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#00559A]" />
+                        <FileText className="mt-0.5 h-4 w-4 shrink-0 text-jain-blue" />
                         <div>
-                          <p className="font-semibold text-[#001C54]">{doc.title}</p>
+                          <p className="font-semibold text-jain-navy">{doc.title}</p>
                           {doc.notes && (
                             <p className="text-xs text-slate-500">{doc.notes}</p>
                           )}
@@ -401,13 +394,13 @@ export default function AdminDocumentsPage() {
                             href={doc.file_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-[#00559A] hover:bg-[#EEF4FB]"
+                            className="inline-flex items-center gap-1 border border-slate-200 px-2.5 py-1 text-xs font-semibold text-jain-blue hover:bg-jain-ice"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                             <span>Open</span>
                           </a>
                         )}
-                        <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                        <label className="inline-flex cursor-pointer items-center gap-1 border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                           <Upload className="h-3.5 w-3.5" />
                           <span>{doc.file_url ? 'Replace' : 'Upload PDF'}</span>
                           <input
@@ -423,7 +416,7 @@ export default function AdminDocumentsPage() {
                         <button
                           type="button"
                           onClick={() => void handleDelete(doc)}
-                          className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                          className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                           aria-label={`Delete ${doc.title}`}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -437,6 +430,7 @@ export default function AdminDocumentsPage() {
           </table>
         </div>
       </div>
+      {!loading && !readFailed && <RecordPagination pagination={pagination} label="Documents" />}
     </div>
   );
 }

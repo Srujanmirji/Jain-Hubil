@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { RecordPagination, RecordSearch, useRecordPage } from '@/components/admin/RecordPagination';
+
+import { useEffect, useRef, useState } from 'react';
 import {
   FileText,
   Plus,
@@ -25,7 +27,7 @@ import {
 } from '@/components/admin/admin-utils';
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#00559A] focus:outline-none focus:ring-2 focus:ring-[#00559A]/20';
+  'w-full border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus:outline-none focus:ring-2 focus:ring-jain-blue/20';
 const LABEL_CLASS =
   'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
 
@@ -35,6 +37,12 @@ export default function AdminCommitteesPage() {
   const [form, setForm] = useState<CommitteeRecord | null>(null);
   const [members, setMembers] = useState<CommitteeMember[]>([]);
   const [docs, setDocs] = useState<DocumentRecord[]>([]);
+  const [search, setSearch] = useState('');
+  const [newName, setNewName] = useState('');
+  const [createOpen, setCreateOpen] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const childRequest = useRef(0);
+  const [readFailed, setReadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -50,12 +58,15 @@ export default function AdminCommitteesPage() {
 
   // New linked PDF draft
   const [newPdfTitle, setNewPdfTitle] = useState('');
-  const [newPdfYear, setNewPdfYear] = useState('2025-26');
+  const [newPdfYear, setNewPdfYear] = useState('');
   const [uploadingPdf, setUploadingPdf] = useState(false);
 
   async function loadCommittees(selectId?: string) {
     setLoading(true);
+    setReadFailed(false);
     if (!isSupabaseConfigured()) {
+      setReadFailed(true);
+      setFeedback({ type: 'error', text: 'The committees workspace is temporarily unavailable.' });
       setLoading(false);
       return;
     }
@@ -66,14 +77,15 @@ export default function AdminCommitteesPage() {
       .order('sort_order', { ascending: true });
 
     if (error) {
-      setFeedback({ type: 'error', text: error.message });
+      setReadFailed(true);
+      setFeedback({ type: 'error', text: 'Could not load committees. Try again.' });
       setLoading(false);
       return;
     }
 
     const list = (data as CommitteeRecord[]) ?? [];
     setCommittees(list);
-    const targetId = selectId ?? selectedId ?? list[0]?.id ?? null;
+    const targetId = selectId ?? list.find((item) => item.id === selectedId)?.id ?? list[0]?.id ?? null;
     setSelectedId(targetId);
     const found = list.find((c) => c.id === targetId) ?? null;
     setForm(found);
@@ -82,6 +94,7 @@ export default function AdminCommitteesPage() {
     if (targetId) {
       await loadCommitteeChildren(targetId);
     } else {
+      childRequest.current++;
       setMembers([]);
       setDocs([]);
     }
@@ -90,6 +103,9 @@ export default function AdminCommitteesPage() {
   async function loadCommitteeChildren(committeeId: string) {
     if (!isSupabaseConfigured()) return;
     const supabase = createBrowserSupabaseClient();
+    const request = ++childRequest.current;
+    setMembers([]);
+    setDocs([]);
     const [membersRes, docsRes] = await Promise.all([
       supabase
         .from('committee_members')
@@ -103,6 +119,8 @@ export default function AdminCommitteesPage() {
         .order('published_at', { ascending: false }),
     ]);
 
+    if (request !== childRequest.current) return;
+    if (membersRes.error || docsRes.error) setFeedback({ type: 'error', text: 'Could not load all linked committee records.' });
     setMembers((membersRes.data as CommitteeMember[]) ?? []);
     setDocs((docsRes.data as DocumentRecord[]) ?? []);
   }
@@ -119,29 +137,32 @@ export default function AdminCommitteesPage() {
     await loadCommitteeChildren(c.id);
   }
 
-  async function handleCreateCommittee() {
-    const name = window.prompt('Enter new statutory committee name:');
-    if (!name?.trim()) return;
-    const supabase = createBrowserSupabaseClient();
-    const { data, error } = await supabase
-      .from('committees')
-      .insert({
-        name: name.trim(),
-        slug: slugify(name),
-        description: 'Statutory committee constituted as per AICTE / KUD norms.',
-        sort_order: (committees.length + 1) * 10,
-        is_active: true,
-      })
-      .select('*')
-      .single();
-
-    if (error) {
-      setFeedback({ type: 'error', text: error.message });
-      return;
+  async function handleCreateCommittee(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const name = newName.trim();
+    if (!name || creating) return;
+    setCreating(true);
+    setFeedback(null);
+    try {
+      const { data, error } = await createBrowserSupabaseClient()
+        .from('committees')
+        .insert({
+          name, slug: slugify(name), description: '',
+          sort_order: (committees.length + 1) * 10, is_active: false,
+        })
+        .select('*')
+        .single();
+      if (error) throw error;
+      setNewName('');
+      setCreateOpen(false);
+      setSearch('');
+      setFeedback({ type: 'success', text: `Created draft committee “${name}”.` });
+      await loadCommittees((data as CommitteeRecord).id);
+    } catch {
+      setFeedback({ type: 'error', text: 'Could not create the committee. Check that the name is unique and try again.' });
+    } finally {
+      setCreating(false);
     }
-    await triggerRevalidate(['/committees', '/mandatory-disclosure', '/grievance']);
-    setFeedback({ type: 'success', text: `Created committee "${name.trim()}".` });
-    await loadCommittees((data as CommitteeRecord).id);
   }
 
   async function handleSaveCommittee(e: React.FormEvent<HTMLFormElement>) {
@@ -274,31 +295,39 @@ export default function AdminCommitteesPage() {
     await loadCommitteeChildren(selectedId);
   }
 
+  const query = search.trim().toLowerCase();
+  const pagination = useRecordPage(committees.filter((item) => item.name.toLowerCase().includes(query)), query, 8);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#00559A]">
-            AICTE Statutory Cells & Orders
-          </p>
-          <h1 className="font-serif text-3xl font-bold text-[#001C54]">
-            Statutory Committees Manager
-          </h1>
+          <h1 className="font-serif text-3xl font-bold text-jain-navy">Statutory committees</h1>
         </div>
         <button
           type="button"
-          onClick={handleCreateCommittee}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#001C54] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#094183]"
+          onClick={() => setCreateOpen(!createOpen)}
+          aria-expanded={createOpen}
+          aria-controls="committee-create"
+          className="inline-flex items-center gap-2 bg-jain-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-jain-royal"
         >
           <Plus className="h-4 w-4" />
           <span>New Committee</span>
         </button>
       </div>
 
+      <form id="committee-create" hidden={!createOpen} onSubmit={handleCreateCommittee} className="jgi-record-tools">
+        <label className="jgi-record-search">
+          <span>Committee name</span>
+          <input value={newName} required onChange={(event) => setNewName(event.target.value)} />
+        </label>
+        <button type="submit" className="jgi-admin-secondary" disabled={creating}>{creating ? 'Creating…' : 'Create draft'}</button>
+      </form>
+
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm ${
+          className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
               : 'border-red-200 bg-red-50 text-red-800'
@@ -311,22 +340,26 @@ export default function AdminCommitteesPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Committee Selector */}
         <div className="space-y-2 lg:col-span-4">
+          <RecordSearch label="Search committees" value={search} onChange={setSearch} />
           {loading ? (
             <p className="text-sm text-slate-500">Loading committees…</p>
-          ) : committees.length === 0 ? (
-            <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-500">
-              No committees found. Click &ldquo;New Committee&rdquo; to create one.
+          ) : readFailed ? (
+            <button type="button" className="jgi-admin-secondary" onClick={() => void loadCommittees()}>Retry load</button>
+          ) : pagination.total === 0 ? (
+            <p className="border border-slate-200 bg-white p-4 text-sm text-slate-500">
+              {query ? 'No matching committees.' : 'No committees yet.'}
             </p>
           ) : (
-            committees.map((c) => (
+            pagination.rows.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => void selectCommittee(c)}
-                className={`w-full rounded-xl border p-4 text-left transition ${
+                aria-pressed={c.id === selectedId}
+                className={`w-full border p-4 text-left transition ${
                   c.id === selectedId
-                    ? 'border-[#001C54] bg-[#001C54] text-white shadow-sm'
-                    : 'border-slate-200 bg-white text-slate-800 hover:border-[#00559A]'
+                    ? 'border-jain-navy bg-jain-navy text-white '
+                    : 'border-slate-200 bg-white text-slate-800 hover:border-jain-blue'
                 }`}
               >
                 <p className="text-sm font-bold">{c.name}</p>
@@ -340,6 +373,7 @@ export default function AdminCommitteesPage() {
               </button>
             ))
           )}
+          {!loading && !readFailed && <RecordPagination pagination={pagination} label="Committees" />}
         </div>
 
         {/* Selected Committee Details, Members & Linked PDFs */}
@@ -348,16 +382,16 @@ export default function AdminCommitteesPage() {
             <>
               <form
                 onSubmit={handleSaveCommittee}
-                className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+                className="space-y-4 border border-slate-200 bg-white p-6 "
               >
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <h2 className="font-serif text-xl font-bold text-[#001C54]">
+                  <h2 className="font-serif text-xl font-bold text-jain-navy">
                     Committee Details
                   </h2>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#001C54] px-4 py-2 text-xs font-semibold text-white hover:bg-[#094183] disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 bg-jain-navy px-4 py-2 text-xs font-semibold text-white hover:bg-jain-royal disabled:opacity-60"
                   >
                     <Save className="h-3.5 w-3.5" />
                     <span>{saving ? 'Saving…' : 'Save Details'}</span>
@@ -366,94 +400,102 @@ export default function AdminCommitteesPage() {
 
                 <div className="grid gap-4 md:grid-cols-2">
                   <div>
-                    <label className={LABEL_CLASS}>Committee Name</label>
-                    <input
-                      className={INPUT_CLASS}
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Committee Name
+                      <input
+                        className={INPUT_CLASS}
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      />
+                    </label>
                   </div>
                   <div>
-                    <label className={LABEL_CLASS}>Short Name</label>
-                    <input
-                      className={INPUT_CLASS}
-                      value={form.short_name ?? ''}
-                      onChange={(e) => setForm({ ...form, short_name: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Short Name
+                      <input
+                        className={INPUT_CLASS}
+                        value={form.short_name ?? ''}
+                        onChange={(e) => setForm({ ...form, short_name: e.target.value })}
+                      />
+                    </label>
                   </div>
                   <div className="md:col-span-2">
-                    <label className={LABEL_CLASS}>Description / Mandate</label>
-                    <textarea
-                      rows={3}
-                      className={INPUT_CLASS}
-                      value={form.description}
-                      onChange={(e) => setForm({ ...form, description: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Description / Mandate
+                      <textarea
+                        rows={3}
+                        className={INPUT_CLASS}
+                        value={form.description}
+                        onChange={(e) => setForm({ ...form, description: e.target.value })}
+                      />
+                    </label>
                   </div>
                   <div>
-                    <label className={LABEL_CLASS}>Helpline</label>
-                    <input
-                      className={INPUT_CLASS}
-                      value={form.helpline ?? ''}
-                      onChange={(e) => setForm({ ...form, helpline: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Helpline
+                      <input
+                        className={INPUT_CLASS}
+                        value={form.helpline ?? ''}
+                        onChange={(e) => setForm({ ...form, helpline: e.target.value })}
+                      />
+                    </label>
                   </div>
                   <div>
-                    <label className={LABEL_CLASS}>Nodal Officer</label>
-                    <input
-                      className={INPUT_CLASS}
-                      value={form.nodal_officer ?? ''}
-                      onChange={(e) => setForm({ ...form, nodal_officer: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Nodal Officer
+                      <input
+                        className={INPUT_CLASS}
+                        value={form.nodal_officer ?? ''}
+                        onChange={(e) => setForm({ ...form, nodal_officer: e.target.value })}
+                      />
+                    </label>
                   </div>
                   <div>
-                    <label className={LABEL_CLASS}>Nodal Email</label>
-                    <input
-                      className={INPUT_CLASS}
-                      value={form.nodal_email ?? ''}
-                      onChange={(e) => setForm({ ...form, nodal_email: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Nodal Email
+                      <input
+                        className={INPUT_CLASS}
+                        value={form.nodal_email ?? ''}
+                        onChange={(e) => setForm({ ...form, nodal_email: e.target.value })}
+                      />
+                    </label>
                   </div>
                   <div>
-                    <label className={LABEL_CLASS}>Nodal Phone</label>
-                    <input
-                      className={INPUT_CLASS}
-                      value={form.nodal_phone ?? ''}
-                      onChange={(e) => setForm({ ...form, nodal_phone: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Nodal Phone
+                      <input
+                        className={INPUT_CLASS}
+                        value={form.nodal_phone ?? ''}
+                        onChange={(e) => setForm({ ...form, nodal_phone: e.target.value })}
+                      />
+                    </label>
                   </div>
                   <div className="md:col-span-2">
-                    <label className={LABEL_CLASS}>Ombudsman / Escalation Info</label>
-                    <textarea
-                      rows={2}
-                      className={INPUT_CLASS}
-                      value={form.ombudsman_info ?? ''}
-                      onChange={(e) => setForm({ ...form, ombudsman_info: e.target.value })}
-                    />
+                    <label className={LABEL_CLASS}>Ombudsman / Escalation Info
+                      <textarea
+                        rows={2}
+                        className={INPUT_CLASS}
+                        value={form.ombudsman_info ?? ''}
+                        onChange={(e) => setForm({ ...form, ombudsman_info: e.target.value })}
+                      />
+                    </label>
                   </div>
                 </div>
               </form>
 
               {/* Committee Members */}
-              <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <div className="space-y-4 border border-slate-200 bg-white p-6 ">
                 <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-[#00559A]" />
-                  <h2 className="font-serif text-xl font-bold text-[#001C54]">
+                  <Users className="h-5 w-5 text-jain-blue" />
+                  <h2 className="font-serif text-xl font-bold text-jain-navy">
                     Committee Members ({members.length})
                   </h2>
                 </div>
 
                 {members.length > 0 && (
-                  <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+                  <div className="divide-y divide-slate-100 border border-slate-200">
                     {members.map((m) => (
                       <div
                         key={m.id}
                         className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
                       >
                         <div>
-                          <p className="font-semibold text-[#001C54]">
+                          <p className="font-semibold text-jain-navy">
                             {m.name}{' '}
-                            <span className="ml-1 rounded bg-[#EEF4FB] px-2 py-0.5 text-xs font-medium text-[#00559A]">
+                            <span className="ml-1 rounded bg-jain-ice px-2 py-0.5 text-xs font-medium text-jain-blue">
                               {m.role}
                             </span>
                           </p>
@@ -466,7 +508,7 @@ export default function AdminCommitteesPage() {
                         <button
                           type="button"
                           onClick={() => void handleDeleteMember(m.id)}
-                          className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                          className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                           aria-label={`Remove ${m.name}`}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -506,7 +548,7 @@ export default function AdminCommitteesPage() {
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#00559A] px-3 py-2 text-xs font-semibold text-white hover:bg-[#094183]"
+                    className="inline-flex items-center justify-center gap-1.5 bg-jain-blue px-3 py-2 text-xs font-semibold text-white hover:bg-jain-royal"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Member</span>
@@ -515,23 +557,23 @@ export default function AdminCommitteesPage() {
               </div>
 
               {/* Linked Committee PDFs */}
-              <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <div className="space-y-4 border border-slate-200 bg-white p-6 ">
                 <div className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-[#00559A]" />
-                  <h2 className="font-serif text-xl font-bold text-[#001C54]">
+                  <FileText className="h-5 w-5 text-jain-blue" />
+                  <h2 className="font-serif text-xl font-bold text-jain-navy">
                     Linked Committee Orders & Minutes PDFs ({docs.length})
                   </h2>
                 </div>
 
                 {docs.length > 0 && (
-                  <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+                  <div className="divide-y divide-slate-100 border border-slate-200">
                     {docs.map((doc) => (
                       <div
                         key={doc.id}
                         className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
                       >
                         <div>
-                          <p className="font-semibold text-[#001C54]">{doc.title}</p>
+                          <p className="font-semibold text-jain-navy">{doc.title}</p>
                           <p className="text-xs text-slate-500">
                             AY {doc.academic_year} · {doc.status}
                           </p>
@@ -542,7 +584,7 @@ export default function AdminCommitteesPage() {
                               href={doc.file_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-xs font-semibold text-[#00559A] hover:underline"
+                              className="text-xs font-semibold text-jain-blue hover:underline"
                             >
                               Open PDF
                             </a>
@@ -550,7 +592,7 @@ export default function AdminCommitteesPage() {
                           <button
                             type="button"
                             onClick={() => void handleDeleteLinkedDoc(doc.id)}
-                            className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                            className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                             aria-label={`Delete ${doc.title}`}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -574,7 +616,7 @@ export default function AdminCommitteesPage() {
                     value={newPdfYear}
                     onChange={(e) => setNewPdfYear(e.target.value)}
                   />
-                  <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#001C54] px-4 py-2 text-xs font-semibold text-white hover:bg-[#094183]">
+                  <label className="inline-flex cursor-pointer items-center justify-center gap-2 bg-jain-navy px-4 py-2 text-xs font-semibold text-white hover:bg-jain-royal">
                     <Upload className="h-4 w-4" />
                     <span>{uploadingPdf ? 'Uploading PDF…' : 'Upload Committee PDF'}</span>
                     <input
@@ -588,7 +630,7 @@ export default function AdminCommitteesPage() {
               </div>
             </>
           ) : (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+            <div className="border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
               Select a committee from the left to edit its details, members, and official PDFs.
             </div>
           )}

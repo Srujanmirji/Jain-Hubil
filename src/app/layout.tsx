@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/noto-sans-kannada';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -23,20 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased">
+      <body suppressHydrationWarning className="flex min-h-screen flex-col bg-jain-bone font-sans text-jain-ink antialiased">
         <a href="#main-content" className="skip-to-content">
           Skip to Main Content
         </a>

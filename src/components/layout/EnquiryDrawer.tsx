@@ -128,7 +128,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
 
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(data?.error || 'Could not submit your enquiry right now.');
+        throw new Error(response.status >= 500 ? 'The enquiry service is temporarily unavailable.' : data?.error || 'Could not submit your enquiry right now.');
       }
 
       setSubmitted(true);
@@ -162,7 +162,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
         role="dialog"
         aria-modal="true"
         aria-label="BBA Admissions Enquiry"
-        className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col bg-white "
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 bg-jain-navy px-6 py-5 text-white">
@@ -188,7 +188,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {submitted ? (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
+            <div className="border border-emerald-200 bg-emerald-50 p-6 text-center">
               <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
               <h3 className="mt-3 font-serif text-lg font-bold text-slate-900">
                 Enquiry Received
@@ -201,14 +201,14 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full rounded-lg bg-jain-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-jain-royal cursor-pointer"
+                  className="w-full bg-jain-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-jain-royal cursor-pointer"
                 >
                   Done
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="w-full rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                  className="w-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                 >
                   Submit Another Enquiry
                 </button>
@@ -219,7 +219,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
               {errorMessage && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
+                  className="border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
                 >
                   {errorMessage}
                 </div>
@@ -237,7 +237,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                   value={form.name}
                   onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="Enter student full name"
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                  className="mt-1 block w-full border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                 />
               </div>
 
@@ -254,7 +254,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     value={form.email}
                     onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="you@example.com"
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                    className="mt-1 block w-full border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   />
                 </div>
 
@@ -270,7 +270,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     value={form.phone}
                     onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
                     placeholder="+91 98765 43210"
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                    className="mt-1 block w-full border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   />
                 </div>
               </div>
@@ -287,7 +287,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     value={form.city}
                     onChange={(e) => setForm((prev) => ({ ...prev, city: e.target.value }))}
                     placeholder="Hubli / Dharwad"
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                    className="mt-1 block w-full border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   />
                 </div>
 
@@ -305,7 +305,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, qualification: e.target.value }))
                     }
-                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                    className="mt-1 block w-full border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   >
                     <option value="10+2 / PUC II">10+2 / PUC II</option>
                     <option value="CBSE / ISC Class XII">CBSE / ISC Class XII</option>
@@ -326,14 +326,14 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                   value={form.message}
                   onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                   placeholder="Ask about BBA curriculum, Value Enhancement Programmes, fees, or campus visit..."
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                  className="mt-1 block w-full border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-jain-cta px-4 py-3 text-sm font-bold text-jain-navy shadow-sm transition-colors hover:bg-amber-400 disabled:opacity-60 cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-2 bg-jain-blue px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-jain-royal disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

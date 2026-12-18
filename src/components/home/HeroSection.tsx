@@ -1,95 +1,146 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Download } from 'lucide-react';
-import type { HeroSettings, NoticeEvent, StatItem } from '@/types/database';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEnquiryDrawer } from '@/components/layout/SiteShell';
+import type { HeroSettings } from '@/types/database';
 
-export interface HeroSectionProps {
-  hero: HeroSettings;
-  stats: StatItem[];
-  pinnedNotice?: NoticeEvent;
-}
+// `focus` is the CSS object-position: where the photo keeps its crop when the hero is wider than the image.
+const DEFAULT_FOCUS = 'center 72%';
 
-export function HeroSection({ hero, stats, pinnedNotice }: HeroSectionProps) {
+const eventSlides = [
+  {
+    src: '/images/client/albums/infinity-fest-2025-26/photo-2.jpg',
+    title: 'Infinity Management Fest, 2025–26',
+    focus: DEFAULT_FOCUS,
+  },
+  {
+    src: '/images/client/highlights/campus-group.jpg',
+    title: 'Students at JAIN College, Hubli',
+    focus: DEFAULT_FOCUS,
+  },
+  {
+    // Faces sit in the upper third of this photo; the default crop cuts the heads off.
+    src: '/images/client/highlights/cavalcade-valedictory.jpg',
+    title: 'Cavalcade valedictory at JAIN College',
+    focus: 'center 35%',
+  },
+];
+
+// Seed-data defaults the carousel replaces: only a banner the college uploads itself becomes an extra slide.
+const DEFAULT_BANNERS = [
+  '/images/brand/jain-college-banner.jpg',
+  '/images/gallery/bba-freshers-meet-prarambh/1.jpg',
+];
+const DEFAULT_APPLY_LABELS = ['apply for bba', 'ask about admissions'];
+
+export function HeroSection({ hero }: { hero: HeroSettings }) {
   const { openEnquiryDrawer } = useEnquiryDrawer();
-  const imageSrc = hero.heroImageUrl || '/images/gallery/bba-freshers-meet-prarambh/1.jpg';
-  const headline = hero.headline === 'Shape Your Management Career with the'
-    ? hero.highlightText
-    : [hero.headline, hero.highlightText].filter(Boolean).join(' ');
+  const slides =
+    hero.heroImageUrl && !DEFAULT_BANNERS.includes(hero.heroImageUrl)
+      ? [
+          { src: hero.heroImageUrl, title: 'JAIN College banner', focus: DEFAULT_FOCUS },
+          ...eventSlides,
+        ]
+      : eventSlides;
+  const [index, setIndex] = useState(0);
+  const slide = slides[index] ?? slides[0];
+  const isDefaultHeadline =
+    hero.headline === 'Shape Your Management Career with the';
+  const headline = [isDefaultHeadline ? '' : hero.headline, hero.highlightText]
+    .filter(Boolean)
+    .join(' ');
+  const defaultApply =
+    hero.primaryCtaHref === '/admissions#enquiry-form' || !hero.primaryCtaHref;
+  const applyLabel =
+    !hero.primaryCtaLabel ||
+    DEFAULT_APPLY_LABELS.includes(hero.primaryCtaLabel.toLowerCase())
+      ? 'Apply Now'
+      : hero.primaryCtaLabel;
+  const customSecondary =
+    hero.secondaryCtaHref &&
+    hero.secondaryCtaLabel.toLowerCase() !== 'download brochure';
+
+  function step(delta: number) {
+    setIndex((index + delta + slides.length) % slides.length);
+  }
 
   return (
-    <section aria-labelledby="home-heading" className="bg-jain-navy text-white">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid items-center gap-8 py-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-14">
-          <div className="min-w-0">
-            <h1 id="home-heading" className="wrap-break-word font-serif text-4xl leading-tight sm:text-5xl">
-              {headline}
-            </h1>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-blue-100">
-              {hero.subheadline}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a
-                href={hero.primaryCtaHref}
-                onClick={(event) => {
-                  if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-                    event.preventDefault();
-                    openEnquiryDrawer();
-                  }
-                }}
-                className="inline-flex min-h-11 items-center rounded-md bg-jain-cta px-4 py-2 text-sm font-bold text-jain-navy hover:brightness-110"
+    <section className="jgi-hero" aria-label="BBA at JAIN College">
+      <figure className="jgi-hero-photo">
+        <Image
+          key={slide.src}
+          src={slide.src}
+          alt={slide.title}
+          fill
+          sizes="100vw"
+          style={{ objectPosition: slide.focus }}
+          priority={index === 0}
+        />
+        <figcaption className="sr-only" aria-live="polite">
+          {slide.title}
+        </figcaption>
+      </figure>
+      <div className="jgi-wrap jgi-hero-wrap">
+        <div className="jgi-hero-plate">
+          <p className="jgi-eyebrow">01 · Semester one</p>
+          <h1>{headline || 'BBA at JAIN College, Hubli'}</h1>
+          <p className="jgi-hero-sub">
+            {hero.subheadline.startsWith('A rigorous 3-Year (6-Semester)')
+              ? 'Business education. Practical experience.'
+              : hero.subheadline}
+          </p>
+          <div className="jgi-hero-actions">
+            {defaultApply ? (
+              <button
+                type="button"
+                className="jgi-button"
+                onClick={openEnquiryDrawer}
               >
-                {hero.primaryCtaLabel}
-              </a>
-              <a
-                href={hero.secondaryCtaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4 hover:text-jain-cta"
-              >
-                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {hero.secondaryCtaLabel}
-              </a>
-            </div>
-          </div>
-          <div className="relative aspect-[3/2] min-w-0 bg-jain-royal">
-            <Image
-              src={imageSrc}
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 80rem) 680px, (min-width: 48rem) 54vw, 94vw"
-              className="object-cover"
-            />
+                {applyLabel}
+              </button>
+            ) : (
+              <Link className="jgi-button" href={hero.primaryCtaHref}>
+                {applyLabel}
+              </Link>
+            )}
+            <Link href="/bba">
+              Explore BBA <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+            {customSecondary && (
+              <Link href={hero.secondaryCtaHref}>{hero.secondaryCtaLabel}</Link>
+            )}
           </div>
         </div>
-
-        {stats.length > 0 && (
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/25 py-6 lg:grid-cols-4">
-            {stats.slice(0, 4).map((stat) => (
-              <div key={stat.label} className="min-w-0">
-                <dt className="text-sm text-blue-100">{stat.label}</dt>
-                <dd className="mt-1 font-semibold text-white">{stat.value}</dd>
-                {stat.sublabel && <dd className="mt-1 text-sm text-blue-100">{stat.sublabel}</dd>}
-              </div>
-            ))}
-          </dl>
-        )}
-
-        {pinnedNotice && (
-          <div className="flex flex-wrap items-center gap-x-4 border-t border-white/25 py-2 text-sm">
-            <p>{pinnedNotice.title}</p>
-            <Link
-              href={pinnedNotice.link_url || '/admissions'}
-              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-jain-cta"
-              aria-label={`Read notice: ${pinnedNotice.title}`}
-            >
-              Read notice
-            </Link>
-          </div>
-        )}
+      </div>
+      <div
+        className="jgi-carousel"
+        role="group"
+        aria-label="Campus photo controls"
+      >
+        <button
+          type="button"
+          aria-label="Previous photo"
+          onClick={() => step(-1)}
+        >
+          <ArrowLeft size={17} aria-hidden="true" />
+        </button>
+        {slides.map((item, position) => (
+          <button
+            type="button"
+            key={item.src}
+            aria-label={`Show photo ${position + 1}: ${item.title}`}
+            aria-current={index === position ? 'true' : undefined}
+            onClick={() => setIndex(position)}
+          >
+            <span />
+          </button>
+        ))}
+        <button type="button" aria-label="Next photo" onClick={() => step(1)}>
+          <ArrowRight size={17} aria-hidden="true" />
+        </button>
       </div>
     </section>
   );

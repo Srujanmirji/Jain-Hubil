@@ -81,7 +81,7 @@ export function EnquiryForm({
 
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(data?.error || 'Could not submit your enquiry right now.');
+        throw new Error(response.status >= 500 ? 'The enquiry service is temporarily unavailable.' : data?.error || 'Could not submit your enquiry right now.');
       }
 
       setSubmitted(true);
@@ -98,14 +98,11 @@ export function EnquiryForm({
   };
 
   const inputClass =
-    'mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1';
+    'mt-1.5 block w-full border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1';
 
   return (
-    <div className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-md sm:p-8">
+    <div className="jgi-interior-form bg-white">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-          Vidyanagar Campus · BBA
-        </p>
         <h3 className="mt-1 font-serif text-2xl font-bold text-jain-navy">{heading}</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">{subheading}</p>
       </div>
@@ -113,7 +110,7 @@ export function EnquiryForm({
       {submitted ? (
         <div
           role="status"
-          className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center"
+          className="mt-6 border border-emerald-200 bg-emerald-50 p-6 text-center"
         >
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
           <h4 className="mt-3 font-serif text-lg font-bold text-slate-900">
@@ -129,7 +126,7 @@ export function EnquiryForm({
               setSubmitted(false);
               setErrorMessage(null);
             }}
-            className="mt-5 inline-flex items-center justify-center rounded-lg bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2 cursor-pointer"
+            className="mt-5 inline-flex items-center justify-center bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2 cursor-pointer"
           >
             Submit Another Enquiry
           </button>
@@ -139,7 +136,7 @@ export function EnquiryForm({
           {errorMessage && (
             <div
               role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+              className="border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
             >
               {errorMessage}
             </div>
@@ -263,7 +260,7 @@ export function EnquiryForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-jain-cta px-5 py-3 text-sm font-bold text-jain-navy shadow-sm transition hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-jain-navy focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 bg-jain-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
           >
             {isSubmitting ? (
               <>

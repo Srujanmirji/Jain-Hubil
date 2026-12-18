@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
+import { publishedText } from '@/lib/published-text';
+import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
+import Image from 'next/image';
 import {
+  ArrowRight,
   Accessibility,
   BookOpen,
   Building2,
@@ -66,57 +70,44 @@ function getInfraIcon(category: string) {
 
 export default async function CampusLifePage() {
   const [settings, albums] = await Promise.all([getSiteSettings(), getGalleryAlbums()]);
-  const { institution, infrastructure } = settings;
+  const { infrastructure } = settings;
 
   return (
     <>
-      {/* Deep Navy Editorial Header */}
-      <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal direction="down" distance={14}>
-            <p className="text-xs font-bold text-jain-cta">
-              {institution.campusName}
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
-              Campus Life, Infrastructure &amp; Gallery
-            </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
-              Modern ICT-enabled learning spaces, barrier-free campus facilities, vibrant BBA
-              management fests, and community outreach at JAIN College, Hubli.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PublicPageHeader title="Campus life" description="Facilities, student activities and photographs from the Vidyanagar campus." actions={<a className="jgi-text-link" href="#gallery">Browse the gallery <ArrowRight size={17} aria-hidden="true" /></a>} />
 
-      {/* AICTE Quantitative Infrastructure Grid (White Band) */}
+      <div className="jgi-wrap jgi-interior-intro jgi-split items-center">
+        <figure className="jgi-editorial-photo"><Image src="/images/client/albums/sports-2026-27/photo-1.jpg" alt="Students at the JAIN College, Hubli annual sports meet" fill sizes="(min-width: 768px) 48vw, 100vw" /></figure>
+        <div><h2 className="jgi-section-title">Around the Vidyanagar campus</h2><div className="jgi-help-row"><a className="jgi-text-link" href="#infrastructure">Campus facilities</a><a className="jgi-text-link" href="#clubs-heading">Clubs and events</a><a className="jgi-text-link" href="#gallery">Photo gallery</a></div></div>
+      </div>
       <section
         id="infrastructure"
-        className="scroll-mt-24 bg-white py-16 lg:py-20"
+        className="scroll-mt-24 bg-white jgi-interior-section"
         aria-labelledby="infra-heading"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="jgi-wrap">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <h2
                   id="infra-heading"
-                  className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
+                  className="jgi-section-title"
                 >
                   Academic, Computing, Library &amp; Barrier-Free Facilities
                 </h2>
               </div>
 
               <div className="flex flex-wrap gap-3 text-xs">
-                <div className="rounded-xl border border-jain-blue/15 bg-jain-ice px-4 py-2">
-                  <span className="text-slate-500">Campus Area: </span>
+                <div className="border border-jain-blue/15 bg-jain-ice px-4 py-2">
+                  <span className="text-jain-muted">Campus Area: </span>
                   <strong className="font-tabular text-jain-navy">
-                    {infrastructure.campusArea}
+                    {publishedText(infrastructure.campusArea, 'Awaiting publication')}
                   </strong>
                 </div>
-                <div className="rounded-xl border border-jain-blue/15 bg-jain-ice px-4 py-2">
-                  <span className="text-slate-500">Built-up Area: </span>
+                <div className="border border-jain-blue/15 bg-jain-ice px-4 py-2">
+                  <span className="text-jain-muted">Built-up Area: </span>
                   <strong className="font-tabular text-jain-navy">
-                    {infrastructure.builtUpArea}
+                    {publishedText(infrastructure.builtUpArea, 'Awaiting publication')}
                   </strong>
                 </div>
               </div>
@@ -128,23 +119,21 @@ export default async function CampusLifePage() {
               const Icon = getInfraIcon(metric.category);
               return (
                 <StaggerItem key={metric.label} className="h-full">
-                  <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
+                  <div className="flex h-full flex-col border-t border-jain-border py-4">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-jain-navy text-jain-cta">
+                      <span className="inline-flex h-10 w-10 items-center justify-center bg-jain-navy text-jain-ice">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full bg-jain-ice px-2.5 py-0.5 text-[11px] font-bold text-jain-royal">
-                        {metric.category}
-                      </span>
+
                     </div>
                     <h3 className="mt-4 font-serif text-lg font-bold text-jain-navy">
                       {metric.label}
                     </h3>
                     <p className="mt-1 font-tabular text-base font-bold text-jain-royal">
-                      {metric.value}
+                      {publishedText(metric.value, 'Awaiting publication')}
                     </p>
                     <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600">
-                      {metric.detail}
+                      {publishedText(metric.detail, '')}
                     </p>
                   </div>
                 </StaggerItem>
@@ -152,21 +141,21 @@ export default async function CampusLifePage() {
             })}
           </StaggerGrid>
 
-          <div className="mt-6 rounded-xl border border-jain-blue/15 bg-jain-ice/60 px-5 py-4 text-xs leading-relaxed text-slate-700">
+          <div className="mt-6 border border-jain-blue/15 bg-jain-ice/60 px-5 py-4 text-xs leading-relaxed text-slate-700">
             <strong className="text-jain-navy">Sports, Medical &amp; Compliance Note:</strong>{' '}
             First-aid medical support, indoor/outdoor student recreation, and barrier-free
-            (Divyangjan) access are maintained on campus. {infrastructure.barrierFreeNote}
+            (Divyangjan) access are maintained on campus. {publishedText(infrastructure.barrierFreeNote, '')}
           </div>
         </div>
       </section>
 
       {/* Student Clubs & Flagship Fests (Ice-Blue Band) */}
-      <section className="bg-jain-ice py-16 lg:py-20" aria-labelledby="clubs-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-jain-ice jgi-interior-section" aria-labelledby="clubs-heading">
+        <div className="jgi-wrap">
           <Reveal>
             <h2
               id="clubs-heading"
-              className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
+              className="jgi-section-title"
             >
               Student Clubs, Management Fests &amp; NSS
             </h2>
@@ -177,12 +166,12 @@ export default async function CampusLifePage() {
               const Icon = club.icon;
               return (
                 <StaggerItem key={club.name} className="h-full">
-                  <article className="flex h-full flex-col rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-xs">
+                  <article className="flex h-full flex-col border border-jain-blue/15 bg-white p-6 ">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-jain-ice text-jain-royal">
+                      <span className="inline-flex h-10 w-10 items-center justify-center bg-jain-ice text-jain-royal">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full bg-jain-cta/20 px-2.5 py-0.5 text-[10px] font-bold text-jain-navy">
+                      <span className="rounded-full bg-jain-blue/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-jain-navy">
                         {club.badge}
                       </span>
                     </div>
@@ -203,14 +192,14 @@ export default async function CampusLifePage() {
       {/* Filterable Campus Photo Gallery with Lightbox (White Band) */}
       <section
         id="gallery"
-        className="scroll-mt-24 bg-slate-50 py-16 lg:py-20"
+        className="scroll-mt-24 bg-jain-ice jgi-interior-section"
         aria-labelledby="gallery-heading"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="jgi-wrap">
           <Reveal>
             <h2
               id="gallery-heading"
-              className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
+              className="jgi-section-title"
             >
               Curated Campus Photo Gallery
             </h2>
