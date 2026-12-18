@@ -7,18 +7,25 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEnquiryDrawer } from '@/components/layout/SiteShell';
 import type { HeroSettings } from '@/types/database';
 
+// `focus` is the CSS object-position: where the photo keeps its crop when the hero is wider than the image.
+const DEFAULT_FOCUS = 'center 72%';
+
 const eventSlides = [
   {
     src: '/images/client/albums/infinity-fest-2025-26/photo-2.jpg',
     title: 'Infinity Management Fest, 2025–26',
+    focus: DEFAULT_FOCUS,
   },
   {
     src: '/images/client/highlights/campus-group.jpg',
     title: 'Students at JAIN College, Hubli',
+    focus: DEFAULT_FOCUS,
   },
   {
+    // Faces sit in the upper third of this photo; the default crop cuts the heads off.
     src: '/images/client/highlights/cavalcade-valedictory.jpg',
     title: 'Cavalcade valedictory at JAIN College',
+    focus: 'center 35%',
   },
 ];
 
@@ -28,7 +35,7 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
     hero.heroImageUrl &&
     hero.heroImageUrl !== '/images/brand/jain-college-banner.jpg'
       ? [
-          { src: hero.heroImageUrl, title: 'JAIN College banner' },
+          { src: hero.heroImageUrl, title: 'JAIN College banner', focus: DEFAULT_FOCUS },
           ...eventSlides,
         ]
       : eventSlides;
@@ -61,6 +68,7 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
           alt={slide.title}
           fill
           sizes="100vw"
+          style={{ objectPosition: slide.focus }}
           priority={index === 0}
         />
         <figcaption className="sr-only" aria-live="polite">

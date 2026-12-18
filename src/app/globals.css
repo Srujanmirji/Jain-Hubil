@@ -340,22 +340,21 @@ html.focus-highlight *:focus-visible {
   filter: saturate(.94) contrast(1.02);
   animation: jgi-settle 1600ms var(--ease-out) both, jgi-appear 600ms ease both;
 }
+.jgi-hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Night pooled in the lower-left, easing out to the untouched photo above and to the right. */
+  background: radial-gradient(ellipse 95% 115% at 0% 100%,
+    rgba(7, 30, 66, .94) 0%, rgba(7, 30, 66, .85) 35%, rgba(7, 30, 66, .62) 55%,
+    rgba(7, 30, 66, .26) 76%, rgba(7, 30, 66, 0) 100%);
+}
 .jgi-hero-plate {
   position: relative;
-  width: min(35rem, 100%);
-  margin-bottom: -1.5rem;
-  padding: clamp(1.5rem, 2.6vw, 2.25rem);
-  background: var(--jain-navy);
+  width: min(40rem, 100%);
+  margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
   color: white;
-}
-/* Desktop: solid Night plate attached to the screen's left edge, floating inside the photo. */
-@media (min-width: 45.0625rem) {
-  .jgi-hero-wrap { width: 100%; max-width: none; padding-inline: 0; }
-  .jgi-hero-plate {
-    width: min(37.5rem, 100%);
-    margin-bottom: 2.5rem;
-    padding: 2.5rem;
-  }
 }
 .jgi-hero-plate > * { animation: jgi-rise 800ms var(--ease-out) both; }
 .jgi-hero-plate > :nth-child(2) { animation-delay: 90ms; }
@@ -368,9 +367,7 @@ html.focus-highlight *:focus-visible {
   text-wrap: balance;
 }
 .jgi-hero .jgi-hero-plate h1 { font-family: var(--font-sans); font-weight: 700; font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem); }
-.jgi-hero p.jgi-hero-sub { margin-top: 1rem; font-size: clamp(1.0625rem, .95rem + .5vw, 1.375rem); line-height: 1.45; color: rgba(255,255,255,.86); }
-.jgi-hero-plate .jgi-button { background: white; border-color: white; color: var(--jain-navy); }
-.jgi-hero-plate .jgi-button:hover { background: var(--jain-ice); border-color: var(--jain-ice); color: var(--jain-navy); }
+.jgi-hero p.jgi-hero-sub { margin-top: 1rem; font-size: clamp(1.0625rem, .95rem + .5vw, 1.375rem); line-height: 1.45; color: rgba(255,255,255,.88); }
 .jgi-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin-top: 1.5rem; }
 .jgi-hero-actions a:not(.jgi-button) { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; font-weight: 650; }
 .jgi-hero-actions a:not(.jgi-button):hover { text-decoration: underline; text-underline-offset: .2em; }
@@ -388,7 +385,7 @@ html.focus-highlight *:focus-visible {
 .jgi-carousel button[aria-current="true"] span { background: currentColor; }
 
 .jgi-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--jain-royal); }
-.jgi-hero-plate .jgi-eyebrow, .jgi-chapter-night .jgi-eyebrow { color: rgba(255,255,255,.78); }
+.jgi-hero-plate .jgi-eyebrow, .jgi-chapter-night .jgi-eyebrow { color: rgba(255,255,255,.88); }
 
 
 /* Intake strip sits under the plate's overhang. */
@@ -502,11 +499,12 @@ html.focus-highlight *:focus-visible {
   .jgi-mosaic .jgi-editorial-photo { aspect-ratio: 3 / 2; flex: none; }
 }
 @media (max-width: 45rem) {
-  .jgi-hero { display: flex; flex-direction: column; min-height: 0; }
-  .jgi-hero-photo { position: relative; width: 100%; aspect-ratio: 1.45; z-index: 0; }
-  .jgi-hero-wrap { margin-top: -2rem; position: relative; }
-  .jgi-hero-plate { margin-bottom: 0; padding-bottom: 4.5rem; }
-  .jgi-carousel { bottom: 0; right: 1rem; }
+  .jgi-hero { min-height: clamp(34rem, 90svh, 42rem); }
+  .jgi-hero-photo::after {
+    background: linear-gradient(to top, rgba(7, 30, 66, .94) 0%, rgba(7, 30, 66, .84) 36%, rgba(7, 30, 66, .45) 60%, rgba(7, 30, 66, 0) 85%);
+  }
+  .jgi-hero-plate { margin-bottom: 4.5rem; }
+  .jgi-carousel { bottom: 1rem; right: 1rem; }
   .jgi-quick { padding-top: 1.5rem; }
   .jgi-split { grid-template-columns: 1fr; }
 }
