@@ -69,7 +69,7 @@ export function HeroSection({ hero, stats, pinnedNotice }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={openEnquiryDrawer}
-                className="inline-flex items-center gap-2 rounded-lg bg-jain-cta px-6 py-3.5 text-sm font-bold text-jain-navy shadow-lg shadow-black/20 transition hover:bg-amber-400 focus-visible:outline-none sm:text-base"
+                className="inline-flex items-center gap-2 rounded-lg bg-jain-cta px-6 py-3.5 text-sm font-bold text-jain-navy shadow-lg shadow-black/20 transition hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-jain-navy sm:text-base"
               >
                 <span>{hero.primaryCtaLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
