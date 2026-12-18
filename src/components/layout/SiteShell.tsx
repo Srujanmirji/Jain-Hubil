@@ -1,12 +1,17 @@
 'use client';
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  type ReactNode,
+} from 'react';
 import type { SiteSettingsMap } from '@/types/database';
 import { TopUtilityBar } from './TopUtilityBar';
 import { MainNavbar } from './MainNavbar';
-import { MegaMenuOverlay } from './MegaMenuOverlay';
 import { Footer } from './Footer';
-import { AccessibilityToolbar } from './AccessibilityToolbar';
 import { EnquiryDrawer } from './EnquiryDrawer';
 
 interface EnquiryDrawerContextValue {
@@ -26,15 +31,13 @@ export function useEnquiryDrawer(): EnquiryDrawerContextValue {
 export interface SiteShellProps {
   settings: SiteSettingsMap;
   children: ReactNode;
-  transparentOnHero?: boolean;
 }
 
-export function SiteShell({ settings, children, transparentOnHero }: SiteShellProps) {
-  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+export function SiteShell({ settings, children }: SiteShellProps) {
+  const isInterior = usePathname() !== '/';
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
 
   const openEnquiryDrawer = useCallback(() => {
-    setIsMegaMenuOpen(false);
     setIsEnquiryOpen(true);
   }, []);
 
@@ -42,30 +45,18 @@ export function SiteShell({ settings, children, transparentOnHero }: SiteShellPr
     setIsEnquiryOpen(false);
   }, []);
 
-  const openMegaMenu = useCallback(() => {
-    setIsEnquiryOpen(false);
-    setIsMegaMenuOpen(true);
-  }, []);
-
-  const closeMegaMenu = useCallback(() => {
-    setIsMegaMenuOpen(false);
-  }, []);
-
   return (
-    <EnquiryDrawerContext.Provider value={{ openEnquiryDrawer, closeEnquiryDrawer }}>
-      <div className="flex min-h-screen flex-col">
-        <TopUtilityBar
-          institution={settings.institution}
-          onApplyClick={openEnquiryDrawer}
-        />
-
+    <EnquiryDrawerContext.Provider
+      value={{ openEnquiryDrawer, closeEnquiryDrawer }}
+    >
+      <div className="jgi-site flex min-h-screen flex-col" data-interior={isInterior || undefined}>
+        <TopUtilityBar institution={settings.institution} />
         <MainNavbar
-          transparentOnHero={transparentOnHero}
-          isMegaMenuOpen={isMegaMenuOpen}
-          onOpenMenu={openMegaMenu}
+          onApplyClick={openEnquiryDrawer}
+          brochureUrl={settings.institution.brochureUrl}
         />
 
-        <main id="main-content" className="flex-1">
+        <main id="main-content" tabIndex={-1} className="jgi-public flex-1">
           {children}
         </main>
 
@@ -74,20 +65,11 @@ export function SiteShell({ settings, children, transparentOnHero }: SiteShellPr
           onApplyClick={openEnquiryDrawer}
         />
 
-        <MegaMenuOverlay
-          isOpen={isMegaMenuOpen}
-          onClose={closeMegaMenu}
-          onApplyClick={openEnquiryDrawer}
-          institution={settings.institution}
-        />
-
         <EnquiryDrawer
           isOpen={isEnquiryOpen}
           onClose={closeEnquiryDrawer}
           institution={settings.institution}
         />
-
-        <AccessibilityToolbar />
       </div>
     </EnquiryDrawerContext.Provider>
   );

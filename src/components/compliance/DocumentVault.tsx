@@ -35,12 +35,21 @@ const CATEGORY_ORDER: Array<DocumentCategory | 'all'> = [
 ];
 
 export function DocumentVault({ documents }: DocumentVaultProps) {
-  const [selectedCategory, setSelectedCategory] = useState<DocumentCategory | 'all'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<
+    DocumentCategory | 'all'
+  >('all');
   const [query, setQuery] = useState('');
+  const [year, setYear] = useState('');
+  const years = [
+    ...new Set(documents.map((doc) => doc.academic_year).filter(Boolean)),
+  ]
+    .sort()
+    .reverse();
 
   const filteredDocs = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     return documents.filter((doc) => {
+      if (year && doc.academic_year !== year) return false;
       if (selectedCategory !== 'all' && doc.category !== selectedCategory) {
         return false;
       }
@@ -52,25 +61,54 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
         (doc.notes?.toLowerCase().includes(normalizedQuery) ?? false)
       );
     });
-  }, [documents, selectedCategory, query]);
+  }, [documents, selectedCategory, query, year]);
 
   return (
     <div className="space-y-6">
       {/* Search + Category Controls */}
       <div className="flex flex-col gap-4 rounded-2xl border border-jain-blue/15 bg-white p-5 shadow-xs">
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search official documents"
-            placeholder="Search by document title, academic year, or category..."
-            className="block w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta"
-          />
+        <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
+          <div>
+            <label
+              htmlFor="document-search"
+              className="mb-1 block text-sm font-semibold"
+            >
+              Search official documents
+            </label>
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                id="document-search"
+                placeholder="Search by document title, academic year, or category..."
+                className="block w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta"
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              htmlFor="document-year"
+              className="mb-1 block text-sm font-semibold"
+            >
+              Academic year
+            </label>
+            <select
+              id="document-year"
+              className="w-full border border-jain-muted bg-white px-3 text-sm"
+              value={year}
+              onChange={(event) => setYear(event.target.value)}
+            >
+              <option value="">All academic years</option>
+              {years.map((entry) => (
+                <option key={entry}>{entry}</option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div
@@ -98,8 +136,10 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
               >
                 <span>{CATEGORY_LABELS[category]}</span>
                 <span
-                  className={`font-tabular rounded-full px-1.5 py-0.5 text-[10px] ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-white text-jain-royal'
+                  className={`font-tabular rounded-full px-1.5 py-0.5 text-xs ${
+                    isActive
+                      ? 'bg-white/20 text-white'
+                      : 'bg-white text-jain-royal'
                   }`}
                 >
                   {count}
@@ -113,24 +153,31 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
       {/* Document Cards / Rows */}
       {filteredDocs.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-          <FileText className="mx-auto h-8 w-8 text-slate-400" aria-hidden="true" />
-          <p className="mt-2 text-sm font-semibold text-jain-navy">No matching documents found</p>
+          <FileText
+            className="mx-auto h-8 w-8 text-slate-400"
+            aria-hidden="true"
+          />
+          <p className="mt-2 text-sm font-semibold text-jain-navy">
+            No matching documents found
+          </p>
           <p className="mt-1 text-xs text-slate-500">
-            Try clearing your search filter or selecting &ldquo;All Documents&rdquo;.
+            Try clearing your search filter or selecting &ldquo;All
+            Documents&rdquo;.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="divide-y divide-jain-border border-y border-jain-border">
           {filteredDocs.map((doc) => {
-            const isPublished = doc.status === 'published' && Boolean(doc.file_url);
+            const isPublished =
+              doc.status === 'published' && Boolean(doc.file_url);
             return (
               <article
                 key={doc.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-jain-blue/35"
+                className="flex flex-col justify-between gap-3 bg-white px-4 py-4 sm:flex-row sm:items-center"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex rounded-full bg-jain-ice px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-jain-royal">
+                    <span className="inline-flex rounded-full bg-jain-ice px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-jain-royal">
                       {CATEGORY_LABELS[doc.category]}
                     </span>
                     <span className="font-tabular text-xs font-semibold text-slate-500">
@@ -142,15 +189,17 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
                     {doc.title}
                   </h3>
 
-                  {doc.notes && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{doc.notes}</p>
+                  {doc.notes && isPublished && (
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {doc.notes}
+                    </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+                <div className="flex flex-wrap items-center gap-3 sm:shrink-0">
                   {isPublished && doc.file_url ? (
                     <>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
                         Published PDF
                       </span>
                       <a
@@ -159,14 +208,17 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg bg-jain-navy px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta"
                       >
-                        <Download className="h-3.5 w-3.5 text-jain-cta" aria-hidden="true" />
+                        <Download
+                          className="h-3.5 w-3.5 text-jain-cta"
+                          aria-hidden="true"
+                        />
                         <span>Download PDF</span>
                       </a>
                     </>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">
                       <FileClock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>[Pending Official Upload]</span>
+                      <span>Awaiting publication</span>
                     </span>
                   )}
                 </div>

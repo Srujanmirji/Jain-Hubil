@@ -4,7 +4,6 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import { SEED_DATA } from '@/data/seed';
 import { TopUtilityBar } from '@/components/layout/TopUtilityBar';
 import { MainNavbar } from '@/components/layout/MainNavbar';
-import { MegaMenuOverlay } from '@/components/layout/MegaMenuOverlay';
 import { Footer } from '@/components/layout/Footer';
 import { AccessibilityToolbar } from '@/components/layout/AccessibilityToolbar';
 import { EnquiryDrawer } from '@/components/layout/EnquiryDrawer';
@@ -26,152 +25,45 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
     window.localStorage.clear();
   });
 
-  describe('TopUtilityBar', () => {
-    it('renders all required AICTE and statutory 1-click links', () => {
-      const onApplyClick = vi.fn();
-      render(<TopUtilityBar institution={institution} onApplyClick={onApplyClick} />);
-
-      const disclosureLink = screen.getByRole('link', { name: /AICTE Mandatory Disclosure/i });
-      expect(disclosureLink).toHaveAttribute('href', '/mandatory-disclosure');
-
-      const grievanceLink = screen.getByRole('link', { name: /Online Grievance/i });
-      expect(grievanceLink).toHaveAttribute('href', '/grievance');
-
-      const helplineLink = screen.getByRole('link', { name: /1800-180-5522/i });
-      expect(helplineLink).toHaveAttribute('href', 'tel:18001805522');
-
-      const feedbackLink = screen.getByRole('link', { name: /AICTE Feedback/i });
-      expect(feedbackLink).toHaveAttribute('href', 'https://www.aicte-india.org/feedback/');
-      expect(feedbackLink).toHaveAttribute('target', '_blank');
-      expect(feedbackLink).toHaveAttribute('rel', expect.stringContaining('noopener'));
-
-      const applyBtn = screen.getByRole('button', { name: /Apply Now/i });
-      fireEvent.click(applyBtn);
-      expect(onApplyClick).toHaveBeenCalledTimes(1);
+  describe('Institutional navigation', () => {
+    it('links to disclosure, grievance, anti-ragging, feedback and contact', () => {
+      render(<TopUtilityBar institution={institution} />);
+      const expected = [
+        ['AICTE Mandatory Disclosure', '/mandatory-disclosure'],
+        ['Online Grievance', '/grievance'],
+        ['Anti-Ragging', '/committees#anti-ragging'],
+        ['AICTE Feedback', institution.aicteFeedbackUrl],
+        ['Contact Us', '/contact'],
+      ];
+      for (const [name, href] of expected) {
+        expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+      }
     });
-  });
 
-  describe('MainNavbar & MegaMenuOverlay', () => {
-    it('renders exactly 6 top-level navigation links in order', () => {
-      const onOpenMenu = vi.fn();
-      render(<MainNavbar isMegaMenuOpen={false} onOpenMenu={onOpenMenu} />);
-
-      const primaryNav = screen.getByRole('navigation', { name: /Primary navigation/i });
-      const links = within(primaryNav).getAllByRole('link');
-
-      expect(links).toHaveLength(6);
-      expect(links.map((el) => el.textContent?.trim())).toEqual([
-        'About',
-        'BBA Programme',
-        'Faculty',
-        'Placements',
-        'Campus Life',
-        'Admissions',
+    it('opens the BBA mega menu and restores focus on Escape', () => {
+      render(<MainNavbar onApplyClick={vi.fn()} brochureUrl={institution.brochureUrl} />);
+      const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
+      expect(within(nav).getAllByRole('button').map((button) => button.textContent?.trim())).toEqual([
+        'About', 'BBA Programme', 'Academics', 'Admissions', 'Campus Life', 'Placements',
       ]);
-      expect(links.map((el) => el.getAttribute('href'))).toEqual([
-        '/about',
-        '/bba',
-        '/faculty',
-        '/placements',
-        '/campus-life',
-        '/admissions',
-      ]);
-
-      const menuBtn = screen.getByRole('button', { name: /Menu/i });
-      fireEvent.click(menuBtn);
-      expect(onOpenMenu).toHaveBeenCalledTimes(1);
+      const bba = within(nav).getByRole('button', { name: 'BBA Programme' });
+      fireEvent.click(bba);
+      expect(bba).toHaveAttribute('aria-expanded', 'true');
+      expect(screen.getByRole('link', { name: 'Semester-wise Curriculum' })).toHaveAttribute('href', '/bba#curriculum');
+      fireEvent.keyDown(bba, { key: 'Escape' });
+      expect(bba).toHaveAttribute('aria-expanded', 'false');
+      expect(bba).toHaveFocus();
     });
 
-    it('opens MegaMenuOverlay on Menu click and closes on Escape', () => {
-      render(
-        <SiteShell settings={SEED_DATA.siteSettings}>
-          <div>Page Body</div>
-        </SiteShell>,
-      );
-
-      expect(screen.queryByRole('dialog', { name: /Site navigation menu/i })).not.toBeInTheDocument();
-
-      fireEvent.click(screen.getByRole('button', { name: /Menu/i }));
-      const dialog = screen.getByRole('dialog', { name: /Site navigation menu/i });
-      expect(dialog).toBeInTheDocument();
-      const disclosureLinks = within(dialog).getAllByRole('link', { name: /Mandatory Disclosure/i });
-      expect(disclosureLinks.length).toBeGreaterThanOrEqual(1);
-      expect(disclosureLinks[0]).toHaveAttribute('href', '/mandatory-disclosure');
-
-      fireEvent.keyDown(document, { key: 'Escape' });
-      expect(screen.queryByRole('dialog', { name: /Site navigation menu/i })).not.toBeInTheDocument();
-    });
-
-    it('renders MegaMenuOverlay quick-access compliance tiles when open', () => {
-      const onClose = vi.fn();
-      render(
-        <MegaMenuOverlay
-          isOpen={true}
-          onClose={onClose}
-          institution={institution}
-        />,
-      );
-
-      const dialog = screen.getByRole('dialog', { name: /Site navigation menu/i });
-      expect(within(dialog).getByRole('link', { name: /Online Grievance/i })).toHaveAttribute(
-        'href',
-        '/grievance',
-      );
-      expect(within(dialog).getByRole('link', { name: /AICTE Feedback/i })).toHaveAttribute(
-        'href',
-        'https://www.aicte-india.org/feedback/',
-      );
-
-      const hrefs = within(dialog)
-        .getAllByRole('link')
-        .map((el) => el.getAttribute('href'));
-      expect(hrefs).toContain('/committees');
-      expect(hrefs).toContain('/committees#anti-ragging');
-      expect(hrefs).toContain('/committees#sgrc');
-      expect(hrefs).toContain('/committees#icc');
-      expect(hrefs).toContain('/committees#sc-st-cell');
-      expect(hrefs).toContain('/committees#iqac');
-      expect(hrefs).toContain('/mandatory-disclosure');
-      expect(hrefs).toContain('/mandatory-disclosure#document-vault');
-      expect(hrefs).toContain('/grievance');
-      expect(hrefs).toContain('/bba#veps');
-      expect(hrefs).toContain('/campus-life#infrastructure');
-      expect(hrefs).toContain('/campus-life#gallery');
-      expect(hrefs).toContain('/#notices');
-      expect(hrefs).toContain('/admissions#fees');
-    });
-
-    it('focuses the single visible close button on open and traps Tab/Shift+Tab', () => {
-      const onClose = vi.fn();
-      render(
-        <MegaMenuOverlay
-          isOpen={true}
-          onClose={onClose}
-          institution={institution}
-        />,
-      );
-
-      const dialog = screen.getByRole('dialog', { name: /Site navigation menu/i });
-      const closeButtons = within(dialog).getAllByRole('button', {
-        name: /Close navigation menu/i,
-      });
-      expect(closeButtons).toHaveLength(1);
-
-      const closeBtn = closeButtons[0];
-      expect(document.activeElement).toBe(closeBtn);
-
-      // Shift+Tab from first focusable element wraps to last focusable element
-      const focusables = dialog.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
-      );
-      const lastFocusable = focusables[focusables.length - 1];
-
-      fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
-      expect(document.activeElement).toBe(lastFocusable);
-
-      // Tab from last focusable element wraps back to first focusable element (close button)
-      fireEvent.keyDown(document, { key: 'Tab', shiftKey: false });
-      expect(document.activeElement).toBe(closeBtn);
+    it('expands and closes the mobile navigation', () => {
+      render(<MainNavbar onApplyClick={vi.fn()} brochureUrl={institution.brochureUrl} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+      const mobile = screen.getByRole('navigation', { name: 'Mobile navigation' });
+      fireEvent.click(within(mobile).getByRole('button', { name: 'Academics' }));
+      expect(within(mobile).getByRole('link', { name: 'Faculty Directory' })).toHaveAttribute('href', '/faculty');
+      fireEvent.keyDown(mobile, { key: 'Escape' });
+      expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
     });
   });
 

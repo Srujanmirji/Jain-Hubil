@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { SEED_DATA } from '@/data/seed';
 import HomePage from '@/app/(public)/page';
 import AboutPage from '@/app/(public)/about/page';
@@ -26,78 +26,20 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
   });
 
   describe('Homepage (/)', () => {
-    it('renders hero, 4-stat bar, trust strip, 5 VEPs, recruiters, faculty, campus bento, 5-step admissions, and notices with zero PUC/B.Com mentions', async () => {
-      const ui = await HomePage();
-      const { container } = render(ui);
+    it('renders the college hero, resource links, academic previews and gallery', async () => {
+      const { container } = render(await HomePage());
 
-      // No blocking modal on load
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-
-      // Hero headline & dual CTAs
-      expect(
-        screen.getByRole('heading', {
-          level: 1,
-          name: /Shape Your Management Career.*BBA at JAIN College, Hubli/i,
-        }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Apply for BBA/i })).toBeInTheDocument();
-      const brochureLink = screen.getByRole('link', { name: /Download Brochure/i });
-      expect(brochureLink).toHaveAttribute(
-        'href',
-        '/documents/3550-Jain-college-hubli-brochure-2023-V1.pdf',
+      expect(screen.getByRole('heading', { level: 1, name: 'BBA at JAIN College, Hubli' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Apply Now' })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Download Brochure' })).toHaveAttribute(
+        'href', SEED_DATA.siteSettings.institution.brochureUrl,
       );
-
-      // Above-the-fold 4-stat bar
-      expect(screen.getByText('APH 2024–27')).toBeInTheDocument();
-      expect(screen.getByText('3 Yrs / 6 Sems')).toBeInTheDocument();
-      expect(screen.getAllByText('5 VEPs').length).toBeGreaterThanOrEqual(1);
-      expect(screen.getByText('100% Mentoring')).toBeInTheDocument();
-
-      // Trust strip & 1-click disclosure link
-      const disclosureLinks = screen.getAllByRole('link', { name: /Mandatory Disclosure/i });
-      expect(disclosureLinks.some((a) => a.getAttribute('href') === '/mandatory-disclosure')).toBe(
-        true,
-      );
-
-      // 5 Value Enhancement Programmes
-      expect(screen.getByText('Stock Market Operations')).toBeInTheDocument();
-      expect(screen.getByText('Digital Marketing')).toBeInTheDocument();
-      expect(screen.getByText('Event Management')).toBeInTheDocument();
-      expect(screen.getByText('Entrepreneurship Development (EDI)')).toBeInTheDocument();
-      expect(screen.getByText('Advertising & Branding')).toBeInTheDocument();
-
-      // Recruiter marquee items
-      expect(screen.getAllByText('Wipro WASE').length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText('IBM Global Process Services').length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText('Federal Bank').length).toBeGreaterThanOrEqual(1);
-
-      // Faculty preview (Principal & HOD)
+      expect(within(screen.getByRole('navigation', { name: 'Popular college resources' })).getByRole('link', { name: 'Mandatory Disclosure' })).toHaveAttribute('href', '/mandatory-disclosure');
+      expect(screen.getByRole('heading', { name: 'Discover the BBA programme' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Value Enhancement Programmes' })).toBeInTheDocument();
       expect(screen.getByText(/Maya Kulhalli/i)).toBeInTheDocument();
-      expect(screen.getByText(/Mrs\. Tanuja B/i)).toBeInTheDocument();
-
-      // Campus Bento (2024-2027 curated client albums)
-      expect(
-        screen.getByRole('heading', { name: /BBA Orientation 2026–27/i }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole('heading', { name: /Infinity Management Fest 2025–26/i }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole('heading', { name: /Press & Media Clippings 2026–27/i }),
-      ).toBeInTheDocument();
-      expect(screen.getAllByText(/NSS/i).length).toBeGreaterThanOrEqual(1);
-
-      // 5-step Admissions timeline
-      expect(screen.getByText('Submit Online Enquiry')).toBeInTheDocument();
-      expect(screen.getByText('Application Form')).toBeInTheDocument();
-      expect(screen.getByText('Counselling & Parent Interaction')).toBeInTheDocument();
-      expect(screen.getByText('Document Verification')).toBeInTheDocument();
-      expect(screen.getByText('Fee Payment & Seat Confirmation')).toBeInTheDocument();
-
-      // Notices section
-      expect(
-        screen.getAllByText(/BBA Admissions 2025–26 Open at Vidyanagar Campus, Hubli/i).length,
-      ).toBeGreaterThanOrEqual(1);
+      expect(screen.getByRole('link', { name: 'Browse the photo gallery' })).toHaveAttribute('href', '/campus-life#gallery');
 
       // Strictly 100% BBA only — zero mentions of PUC or B.Com
       const fullText = container.textContent ?? '';

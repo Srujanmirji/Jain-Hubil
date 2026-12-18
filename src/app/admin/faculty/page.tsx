@@ -1,5 +1,7 @@
 'use client';
 
+import { RecordPagination, RecordSearch, useRecordPage } from '@/components/admin/RecordPagination';
+
 import { useEffect, useState } from 'react';
 import {
   FileText,
@@ -40,8 +42,8 @@ type FacultyDraft = {
 
 const EMPTY_DRAFT: FacultyDraft = {
   name: '',
-  designation: 'Assistant Professor',
-  qualification: 'MBA',
+  designation: '',
+  qualification: '',
   specialization: '',
   experience_years: '',
   joining_date: '',
@@ -55,12 +57,14 @@ const EMPTY_DRAFT: FacultyDraft = {
 };
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#00559A] focus:outline-none focus:ring-2 focus:ring-[#00559A]/20';
+  'w-full border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus:outline-none focus:ring-2 focus:ring-jain-blue/20';
 const LABEL_CLASS =
   'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
 
 export default function AdminFacultyPage() {
   const [faculty, setFaculty] = useState<FacultyMember[]>([]);
+  const [search, setSearch] = useState('');
+  const [readFailed, setReadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState<FacultyDraft | null>(null);
   const [saving, setSaving] = useState(false);
@@ -70,7 +74,10 @@ export default function AdminFacultyPage() {
 
   async function loadFaculty() {
     setLoading(true);
+    setReadFailed(false);
     if (!isSupabaseConfigured()) {
+      setReadFailed(true);
+      setFeedback({ type: 'error', text: 'The faculty records workspace is temporarily unavailable.' });
       setLoading(false);
       return;
     }
@@ -81,7 +88,8 @@ export default function AdminFacultyPage() {
       .order('sort_order', { ascending: true });
 
     if (error) {
-      setFeedback({ type: 'error', text: error.message });
+      setReadFailed(true);
+      setFeedback({ type: 'error', text: 'Could not load faculty records. Try again.' });
     } else {
       setFaculty((data as FacultyMember[]) ?? []);
     }
@@ -229,21 +237,22 @@ export default function AdminFacultyPage() {
     }
   }
 
+  const query = search.trim().toLowerCase();
+  const matches = faculty.filter((member) =>
+    [member.name, member.designation, member.specialization, member.aicte_id].some((field) => field?.toLowerCase().includes(query)),
+  );
+  const pagination = useRecordPage(matches, query);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#00559A]">
-            AICTE Faculty Roster & Profiles
-          </p>
-          <h1 className="font-serif text-3xl font-bold text-[#001C54]">
-            BBA Faculty Manager
-          </h1>
+          <h1 className="font-serif text-3xl font-bold text-jain-navy">Faculty management</h1>
         </div>
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#001C54] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#094183]"
+          className="inline-flex items-center gap-2 bg-jain-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-jain-royal"
         >
           <Plus className="h-4 w-4" />
           <span>Add Faculty Member</span>
@@ -253,7 +262,7 @@ export default function AdminFacultyPage() {
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm ${
+          className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
               : 'border-red-200 bg-red-50 text-red-800'
@@ -266,16 +275,16 @@ export default function AdminFacultyPage() {
       {draft && (
         <form
           onSubmit={handleSave}
-          className="space-y-5 rounded-2xl border border-[#00559A]/30 bg-white p-6 shadow-md"
+          className="space-y-5 border border-jain-blue/30 bg-white p-6 "
         >
           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <h2 className="font-serif text-xl font-bold text-[#001C54]">
+            <h2 className="font-serif text-xl font-bold text-jain-navy">
               {draft.id ? 'Edit Faculty Member' : 'Add New Faculty Member'}
             </h2>
             <button
               type="button"
               onClick={() => setDraft(null)}
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+              className="p-1.5 text-slate-500 hover:bg-slate-100"
               aria-label="Close form"
             >
               <X className="h-5 w-5" />
@@ -284,89 +293,98 @@ export default function AdminFacultyPage() {
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <div>
-              <label className={LABEL_CLASS}>Full Name *</label>
-              <input
-                required
-                className={INPUT_CLASS}
-                value={draft.name}
-                onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>Full Name *
+                <input
+                  required
+                  className={INPUT_CLASS}
+                  value={draft.name}
+                  onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Designation *</label>
-              <input
-                required
-                className={INPUT_CLASS}
-                value={draft.designation}
-                onChange={(e) => setDraft({ ...draft, designation: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>Designation *
+                <input
+                  required
+                  className={INPUT_CLASS}
+                  value={draft.designation}
+                  onChange={(e) => setDraft({ ...draft, designation: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Qualification *</label>
-              <input
-                required
-                className={INPUT_CLASS}
-                value={draft.qualification}
-                onChange={(e) => setDraft({ ...draft, qualification: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>Qualification *
+                <input
+                  required
+                  className={INPUT_CLASS}
+                  value={draft.qualification}
+                  onChange={(e) => setDraft({ ...draft, qualification: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Specialization</label>
-              <input
-                className={INPUT_CLASS}
-                value={draft.specialization}
-                onChange={(e) => setDraft({ ...draft, specialization: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>Specialization
+                <input
+                  className={INPUT_CLASS}
+                  value={draft.specialization}
+                  onChange={(e) => setDraft({ ...draft, specialization: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Experience (Years)</label>
-              <input
-                type="number"
-                step="0.5"
-                min="0"
-                className={INPUT_CLASS}
-                value={draft.experience_years}
-                onChange={(e) => setDraft({ ...draft, experience_years: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>Experience (Years)
+                <input
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  className={INPUT_CLASS}
+                  value={draft.experience_years}
+                  onChange={(e) => setDraft({ ...draft, experience_years: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Joining Date</label>
-              <input
-                type="text"
-                placeholder="YYYY-MM-DD"
-                className={INPUT_CLASS}
-                value={draft.joining_date}
-                onChange={(e) => setDraft({ ...draft, joining_date: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>Joining Date
+                <input
+                  type="text"
+                  placeholder="YYYY-MM-DD"
+                  className={INPUT_CLASS}
+                  value={draft.joining_date}
+                  onChange={(e) => setDraft({ ...draft, joining_date: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>AICTE Faculty ID</label>
-              <input
-                className={INPUT_CLASS}
-                placeholder="e.g., 1-1234567890"
-                value={draft.aicte_id}
-                onChange={(e) => setDraft({ ...draft, aicte_id: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>AICTE Faculty ID
+                <input
+                  className={INPUT_CLASS}
+                  placeholder="e.g., 1-1234567890"
+                  value={draft.aicte_id}
+                  onChange={(e) => setDraft({ ...draft, aicte_id: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Official Email</label>
-              <input
-                type="email"
-                className={INPUT_CLASS}
-                value={draft.email}
-                onChange={(e) => setDraft({ ...draft, email: e.target.value })}
-              />
+              <label className={LABEL_CLASS}>Official Email
+                <input
+                  type="email"
+                  className={INPUT_CLASS}
+                  value={draft.email}
+                  onChange={(e) => setDraft({ ...draft, email: e.target.value })}
+                />
+              </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Sort Order</label>
-              <input
-                type="number"
-                className={INPUT_CLASS}
-                value={draft.sort_order}
-                onChange={(e) =>
-                  setDraft({ ...draft, sort_order: Number(e.target.value) || 0 })
-                }
-              />
+              <label className={LABEL_CLASS}>Sort Order
+                <input
+                  type="number"
+                  className={INPUT_CLASS}
+                  value={draft.sort_order}
+                  onChange={(e) =>
+                    setDraft({ ...draft, sort_order: Number(e.target.value) || 0 })
+                  }
+                />
+              </label>
             </div>
           </div>
 
@@ -380,7 +398,7 @@ export default function AdminFacultyPage() {
                   onChange={(e) => setDraft({ ...draft, photo_url: e.target.value })}
                   placeholder="https://… or upload"
                 />
-                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-[#001C54] hover:bg-slate-100">
+                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-jain-navy hover:bg-slate-100">
                   <Upload className="h-3.5 w-3.5" />
                   <span>{uploadingPhoto ? 'Uploading…' : 'Upload'}</span>
                   <input
@@ -402,7 +420,7 @@ export default function AdminFacultyPage() {
                   onChange={(e) => setDraft({ ...draft, cv_pdf_url: e.target.value })}
                   placeholder="https://… or upload PDF"
                 />
-                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-[#001C54] hover:bg-slate-100">
+                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-jain-navy hover:bg-slate-100">
                   <Upload className="h-3.5 w-3.5" />
                   <span>{uploadingCv ? 'Uploading…' : 'Upload PDF'}</span>
                   <input
@@ -422,7 +440,7 @@ export default function AdminFacultyPage() {
                 type="checkbox"
                 checked={draft.is_hod}
                 onChange={(e) => setDraft({ ...draft, is_hod: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 text-[#001C54]"
+                className="h-4 w-4 rounded border-slate-300 text-jain-navy"
               />
               <span>Head of Department (HOD)</span>
             </label>
@@ -431,7 +449,7 @@ export default function AdminFacultyPage() {
                 type="checkbox"
                 checked={draft.is_active}
                 onChange={(e) => setDraft({ ...draft, is_active: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 text-[#001C54]"
+                className="h-4 w-4 rounded border-slate-300 text-jain-navy"
               />
               <span>Active (visible on public site)</span>
             </label>
@@ -441,14 +459,14 @@ export default function AdminFacultyPage() {
             <button
               type="button"
               onClick={() => setDraft(null)}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#001C54] px-5 py-2 text-sm font-semibold text-white hover:bg-[#094183] disabled:opacity-60"
+              className="inline-flex items-center gap-2 bg-jain-navy px-5 py-2 text-sm font-semibold text-white hover:bg-jain-royal disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               <span>{saving ? 'Saving…' : 'Save Faculty'}</span>
@@ -457,10 +475,11 @@ export default function AdminFacultyPage() {
         </form>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="overflow-x-auto">
+      <RecordSearch label="Search faculty" value={search} onChange={setSearch} />
+      <div className="overflow-hidden border border-slate-200 bg-white ">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-[#EEF4FB] text-xs font-semibold uppercase tracking-wider text-[#001C54]">
+            <thead className="bg-jain-ice text-xs font-semibold uppercase tracking-wider text-jain-navy">
               <tr>
                 <th className="px-4 py-3">Faculty Member</th>
                 <th className="px-4 py-3">Qualification & Spec.</th>
@@ -478,14 +497,18 @@ export default function AdminFacultyPage() {
                     Loading faculty roster…
                   </td>
                 </tr>
-              ) : faculty.length === 0 ? (
+              ) : readFailed ? (
+                <tr><td colSpan={7} className="px-4 py-5 text-center">
+                  <button type="button" className="jgi-admin-secondary" onClick={() => void loadFaculty()}>Retry load</button>
+                </td></tr>
+              ) : pagination.total === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
-                    No faculty records yet. Click &ldquo;Add Faculty Member&rdquo; to create one.
+                    {query ? 'No matching faculty.' : 'No faculty records yet.'}
                   </td>
                 </tr>
               ) : (
-                faculty.map((member) => (
+                pagination.rows.map((member) => (
                   <tr key={member.id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
@@ -497,15 +520,15 @@ export default function AdminFacultyPage() {
                             className="h-10 w-10 rounded-full object-cover ring-1 ring-slate-200"
                           />
                         ) : (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF4FB] text-xs font-bold text-[#001C54]">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-jain-ice text-xs font-bold text-jain-navy">
                             {member.name.slice(0, 2).toUpperCase()}
                           </div>
                         )}
                         <div>
-                          <p className="font-semibold text-[#001C54]">
+                          <p className="font-semibold text-jain-navy">
                             {member.name}
                             {member.is_hod && (
-                              <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-900">
+                              <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase text-amber-900">
                                 <UserCheck className="h-3 w-3" />
                                 HOD
                               </span>
@@ -520,7 +543,7 @@ export default function AdminFacultyPage() {
                       <p className="text-xs text-slate-500">{member.specialization || '—'}</p>
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-700">
-                      {member.aicte_id || 'Pending'}
+                      {member.aicte_id || '—'}
                     </td>
                     <td className="px-4 py-3 text-slate-700">
                       {member.experience_years !== null ? `${member.experience_years} yrs` : '—'}
@@ -531,7 +554,7 @@ export default function AdminFacultyPage() {
                           href={member.cv_pdf_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#00559A] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-jain-blue hover:underline"
                         >
                           <FileText className="h-3.5 w-3.5" />
                           <span>PDF</span>
@@ -556,7 +579,7 @@ export default function AdminFacultyPage() {
                         <button
                           type="button"
                           onClick={() => openEdit(member)}
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:border-[#00559A] hover:text-[#00559A]"
+                          className="border border-slate-200 p-1.5 text-slate-600 hover:border-jain-blue hover:text-jain-blue"
                           aria-label={`Edit ${member.name}`}
                         >
                           <Pencil className="h-4 w-4" />
@@ -564,7 +587,7 @@ export default function AdminFacultyPage() {
                         <button
                           type="button"
                           onClick={() => void handleDelete(member)}
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:border-red-300 hover:text-red-600"
+                          className="border border-slate-200 p-1.5 text-slate-600 hover:border-red-300 hover:text-red-600"
                           aria-label={`Delete ${member.name}`}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -578,6 +601,7 @@ export default function AdminFacultyPage() {
           </table>
         </div>
       </div>
+      {!loading && !readFailed && <RecordPagination pagination={pagination} label="Faculty" />}
     </div>
   );
 }

@@ -1,0 +1,157 @@
+export const navigation = [
+  {
+    name: 'About',
+    title: 'JAIN College, Hubli',
+    description:
+      'Meet the people and institutions behind the Centre for Management Studies.',
+    href: '/about',
+    groups: [
+      {
+        name: 'The college',
+        links: [
+          ['Institutional Overview', '/about#overview-heading'],
+          ['JGI Group', '/about#overview-heading'],
+          ['Vision and Mission', '/about#vision-mission-heading'],
+        ],
+      },
+      {
+        name: 'Leadership and governance',
+        links: [
+          ['Director’s Message', '/about#leadership-heading'],
+          ['Governance', '/about#governance'],
+          ['Affiliations and Approvals', '/mandatory-disclosure'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'BBA Programme',
+    title: 'Bachelor of Business Administration',
+    description:
+      'Explore the curriculum, learning outcomes and opportunities beyond the classroom.',
+    href: '/bba',
+    groups: [
+      {
+        name: 'Academic information',
+        links: [
+          ['Programme Overview', '/bba#about-bba'],
+          ['Course Structure', '/bba#course-structure'],
+          ['Semester-wise Curriculum', '/bba#curriculum'],
+          ['Learning Outcomes', '/bba#objectives-outcomes'],
+        ],
+      },
+      {
+        name: 'Beyond the classroom',
+        links: [
+          ['Value Enhancement Programmes', '/bba#veps'],
+          ['Career Opportunities', '/placements'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Academics',
+    title: 'Academics',
+    description: 'Find faculty, semester information and learning resources.',
+    href: '/faculty',
+    groups: [
+      {
+        name: 'Teaching and curriculum',
+        links: [
+          ['Faculty Directory', '/faculty'],
+          ['Academic Calendar', '/admissions#brochure-calendar'],
+          ['Curriculum and Syllabus', '/bba#curriculum'],
+        ],
+      },
+      {
+        name: 'Resources',
+        links: [
+          ['Library', '/campus-life#infrastructure'],
+          ['Learning Resources', '/bba#pedagogy'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Admissions',
+    title: 'BBA Admissions',
+    description:
+      'Check entry requirements and contact the admissions team about your application.',
+    href: '/admissions',
+    groups: [
+      {
+        name: 'Application',
+        links: [
+          ['Admission Process', '/admissions#timeline-heading'],
+          ['Eligibility', '/admissions#eligibility-heading'],
+          ['Apply Online', '/admissions#enquiry-form'],
+        ],
+      },
+      {
+        name: 'Fees and documents',
+        links: [
+          ['Fee Structure', '/admissions#fees'],
+          ['Scholarships', '/admissions#scholarships'],
+          ['Refund Policy', '/admissions#refund-policy'],
+          ['Download Brochure', '/admissions#brochure-calendar'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Campus Life',
+    title: 'Life at JAIN College',
+    description:
+      'Explore the Vidyanagar campus through its facilities, student activities and events.',
+    href: '/campus-life',
+    groups: [
+      {
+        name: 'On campus',
+        links: [
+          ['Campus Infrastructure', '/campus-life#infrastructure'],
+          ['Student Clubs', '/campus-life#clubs-heading'],
+          ['Student Support', '/committees'],
+        ],
+      },
+      {
+        name: 'Activities',
+        links: [
+          ['Events and Fests', '/#notices'],
+          ['Sports and Activities', '/campus-life#clubs-heading'],
+          ['Photo Gallery', '/campus-life#gallery'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Placements',
+    title: 'Placements and Career Development',
+    description:
+      'Learn about placement support, internships and industry engagement.',
+    href: '/placements',
+    groups: [
+      {
+        name: 'Career support',
+        links: [
+          ['Placement Cell', '/placements#placement-cell'],
+          ['Career Development', '/placements#c2c-heading'],
+          ['Internships', '/placements#internships'],
+        ],
+      },
+      {
+        name: 'Placement information',
+        links: [
+          ['Recruiters', '/placements#recruiters-heading'],
+          ['Placement Statistics', '/placements#placement-records'],
+        ],
+      },
+    ],
+  },
+] as const;
+
+export const utilityLinks = [
+  ['AICTE Mandatory Disclosure', '/mandatory-disclosure'],
+  ['Online Grievance', '/grievance'],
+  ['Anti-Ragging', '/committees#anti-ragging'],
+  ['Contact Us', '/contact'],
+] as const;

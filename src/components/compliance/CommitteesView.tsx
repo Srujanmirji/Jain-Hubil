@@ -13,6 +13,7 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
+import { publishedText } from '@/lib/published-text';
 import type { CommitteeWithMembers } from '@/types/database';
 
 export interface CommitteesViewProps {
@@ -82,22 +83,37 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
       <div
         role="tablist"
         aria-label="Statutory Committees and Cells"
-        className="flex flex-wrap gap-2 rounded-2xl border border-jain-blue/15 bg-white p-2.5 shadow-xs"
+        onKeyDown={(event) => {
+          const last = committees.length - 1;
+          const destinations: Partial<Record<string, number>> = {
+            ArrowLeft: activeIndex === 0 ? last : activeIndex - 1,
+            ArrowRight: activeIndex === last ? 0 : activeIndex + 1,
+            Home: 0,
+            End: last,
+          };
+          const next = destinations[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          setActiveIndex(next);
+          event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+        }}
+        className="flex flex-wrap gap-2 border border-jain-blue/15 bg-white p-2.5 "
       >
         {committees.map((committee, index) => {
           const isSelected = index === activeIndex;
           return (
             <button
               key={committee.id}
-              id={`tab-${committee.slug}`}
+              id={committee.slug}
               role="tab"
               type="button"
               aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
               aria-controls={`panel-${committee.slug}`}
               onClick={() => setActiveIndex(index)}
-              className={`rounded-xl px-4 py-2.5 text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 sm:text-sm ${
+              className={`px-4 py-2.5 text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 sm:text-sm ${
                 isSelected
-                  ? 'bg-jain-navy text-white shadow-xs'
+                  ? 'bg-jain-navy text-white '
                   : 'text-jain-navy hover:bg-jain-ice'
               }`}
             >
@@ -111,14 +127,11 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
       <div
         id={`panel-${activeCommittee.slug}`}
         role="tabpanel"
-        aria-labelledby={`tab-${activeCommittee.slug}`}
-        className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-sm sm:p-8"
+        aria-labelledby={activeCommittee.slug}
+        className="border border-jain-blue/15 bg-white p-6 sm:p-8"
       >
         <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 lg:flex-row lg:items-start">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-jain-blue">
-              AICTE APH 2024–27 Statutory Cell
-            </p>
             <h2 className="mt-1.5 font-serif text-2xl font-bold text-jain-navy sm:text-3xl">
               {activeCommittee.name}
             </h2>
@@ -134,7 +147,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                   href={activeCommittee.external_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-jain-cta px-4 py-2.5 text-xs font-bold text-jain-navy shadow-xs transition hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-jain-navy"
+                  className="inline-flex items-center gap-2 bg-jain-blue px-4 py-2.5 text-xs font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy"
                 >
                   <span>Visit Official Portal</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -142,7 +155,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
               ) : (
                 <Link
                   href={activeCommittee.external_url}
-                  className="inline-flex items-center gap-2 rounded-lg bg-jain-cta px-4 py-2.5 text-xs font-bold text-jain-navy shadow-xs transition hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-jain-navy"
+                  className="inline-flex items-center gap-2 bg-jain-blue px-4 py-2.5 text-xs font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy"
                 >
                   <span>Lodge Online Grievance</span>
                 </Link>
@@ -153,13 +166,13 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
 
         {/* Nodal Officer + Helpline / Ombudsman Cards */}
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-jain-blue/15 bg-jain-ice/50 p-4">
+          <div className="border border-jain-blue/15 bg-jain-ice/50 p-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-royal">
               <UserCheck className="h-4 w-4" aria-hidden="true" />
               <span>Nodal Officer / Chairperson</span>
             </div>
             <p className="mt-2 font-serif text-base font-bold text-jain-navy">
-              {activeCommittee.nodal_officer || '[To Be Updated via /admin]'}
+              {publishedText(activeCommittee.nodal_officer)}
             </p>
             <div className="mt-2 space-y-1 text-xs text-slate-700">
               {activeCommittee.nodal_phone && (
@@ -183,7 +196,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
           </div>
 
           {activeCommittee.helpline && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+            <div className="border border-amber-200 bg-amber-50/70 p-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
                 <ShieldAlert className="h-4 w-4" aria-hidden="true" />
                 <span>Helpline &amp; Reporting</span>
@@ -211,13 +224,13 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
 
         {/* KUD Ombudsman Info (for SGRC) */}
         {activeCommittee.ombudsman_info && (
-          <div className="mt-4 rounded-xl border border-jain-navy/15 bg-jain-navy p-4 text-white">
+          <div className="mt-4 border border-jain-navy/15 bg-jain-navy p-4 text-white">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
               <Scale className="h-4 w-4" aria-hidden="true" />
               <span>University Appointed Ombudsman</span>
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-blue-100">
-              {activeCommittee.ombudsman_info}
+              {publishedText(activeCommittee.ombudsman_info)}
             </p>
           </div>
         )}
@@ -231,8 +244,8 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
             </h3>
           </div>
 
-          <div className="mt-3 overflow-hidden rounded-xl border border-slate-200">
-            <div className="overflow-x-auto">
+          <div className="mt-3 overflow-hidden border border-slate-200">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
@@ -253,9 +266,9 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                 <tbody className="divide-y divide-slate-200 bg-white">
                   {activeCommittee.members.map((member) => (
                     <tr key={member.id} className="hover:bg-jain-ice/35">
-                      <td className="px-4 py-3 font-semibold text-jain-navy">{member.name}</td>
+                      <td className="px-4 py-3 font-semibold text-jain-navy">{publishedText(member.name)}</td>
                       <td className="px-4 py-3 text-slate-700">{member.role}</td>
-                      <td className="px-4 py-3 text-slate-600">{member.designation}</td>
+                      <td className="px-4 py-3 text-slate-600">{publishedText(member.designation, '—')}</td>
                       <td className="px-4 py-3 font-tabular text-xs text-slate-600">
                         {member.phone || member.email ? (
                           <div className="space-y-0.5">
@@ -263,7 +276,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                             {member.email && <p>{member.email}</p>}
                           </div>
                         ) : (
-                          <span className="text-slate-400">Via Campus Office</span>
+                          <span className="text-jain-muted">Via Campus Office</span>
                         )}
                       </td>
                     </tr>
@@ -290,13 +303,13 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                 return (
                   <li
                     key={doc.id}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center"
                   >
                     <div>
                       <p className="text-sm font-semibold text-jain-navy">{doc.title}</p>
                       <p className="mt-0.5 text-xs text-slate-600">
                         AY {doc.academic_year}
-                        {doc.notes ? ` · ${doc.notes}` : ''}
+                        {publishedText(doc.notes, '') ? ` · ${publishedText(doc.notes, '')}` : ''}
                       </p>
                     </div>
 
@@ -305,15 +318,15 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                         href={doc.file_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-jain-navy px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta"
+                        className="inline-flex shrink-0 items-center gap-1.5 bg-jain-navy px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta"
                       >
                         <Download className="h-3.5 w-3.5 text-jain-cta" aria-hidden="true" />
                         <span>Download PDF</span>
                       </a>
                     ) : (
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">
+                      <span className="inline-flex shrink-0 items-center gap-1.5 border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">
                         <FileClock className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>[Pending Official Upload]</span>
+                        <span>Awaiting publication</span>
                       </span>
                     )}
                   </li>

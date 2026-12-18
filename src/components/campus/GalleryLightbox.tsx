@@ -90,7 +90,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
               onClick={() => setSelectedCategory(category)}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
                 isActive
-                  ? 'bg-jain-navy text-white shadow-xs'
+                  ? 'bg-jain-navy text-white '
                   : 'border border-jain-blue/20 bg-white text-jain-navy hover:bg-jain-ice'
               }`}
             >
@@ -120,11 +120,11 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
             <article
               key={album.id}
               id={album.slug}
-              className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+              className="scroll-mt-24 border border-slate-200 bg-white p-6 "
             >
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
-                  <span className="inline-flex rounded-full bg-jain-ice px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-jain-royal">
+                  <span className="inline-flex rounded-full bg-jain-ice px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-jain-royal">
                     {album.category}
                   </span>
                   <h3 className="mt-2 font-serif text-xl font-bold text-jain-navy sm:text-2xl">
@@ -156,7 +156,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                       })
                     }
                     aria-label={`Open photo: ${photo.caption || album.title}`}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-jain-ice text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
+                    className="group relative aspect-[4/3] overflow-hidden border border-slate-200 bg-jain-ice text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
                   >
                     <Image
                       src={photo.image_url}
@@ -190,7 +190,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
             if (e.target === e.currentTarget) setLightbox(null);
           }}
         >
-          <div className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-jain-navy text-white shadow-2xl">
+          <div className="relative flex w-full max-w-4xl flex-col overflow-hidden bg-jain-navy text-white ">
             <div className="flex items-center justify-between gap-4 border-b border-white/15 px-5 py-3.5">
               <div className="min-w-0">
                 <p className="truncate font-serif text-base font-bold text-white">

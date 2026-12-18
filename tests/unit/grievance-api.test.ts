@@ -355,9 +355,13 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(feedbackLinks.length).toBeGreaterThan(0);
       expect(feedbackLinks[0]).toHaveAttribute('href', 'https://www.aicte-india.org/feedback/');
 
-      // Check sections 1 and 18 are present
-      expect(screen.getByText(/Name & Address of the Institution/i)).toBeInTheDocument();
-      expect(screen.getByText(/Best Practices, Student Feedback & AICTE Portal/i)).toBeInTheDocument();
+      const summaries = [...document.querySelectorAll('.jgi-annexure-list summary')];
+      expect(summaries.map((summary) => summary.querySelector('span')?.textContent)).toEqual(
+        Array.from({ length: 18 }, (_, index) => `18.${index + 1}`),
+      );
+      expect(summaries[12]).toHaveTextContent('List of applicants');
+      expect(summaries[14]).toHaveTextContent('Infrastructure and other resources');
+      expect(summaries[17]).toHaveTextContent('Industry memoranda of understanding');
     });
 
     it('filters documents by search query and category in DocumentVault', () => {

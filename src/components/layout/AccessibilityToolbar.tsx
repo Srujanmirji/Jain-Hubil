@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Accessibility, Contrast, Focus, RotateCcw, SkipForward, X } from 'lucide-react';
 
 const FONT_SCALES = [
@@ -35,6 +35,7 @@ function applyClasses(
 }
 
 export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolbarProps) {
+  const toggle = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [scaleIndex, setScaleIndex] = useState(1);
   const [highContrast, setHighContrast] = useState(false);
@@ -134,14 +135,32 @@ export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolb
   return (
     <aside
       aria-label="GIGW Accessibility Controls"
-      className="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2"
+      className="relative flex flex-col items-start"
+      onKeyDown={(event) => {
+        if (isOpen && event.key === 'Escape') {
+          setIsOpen(false);
+          toggle.current?.focus();
+        }
+      }}
     >
+      <button
+        ref={toggle}
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        aria-controls="gigw-accessibility-panel"
+        aria-label="Accessibility options"
+        className="jgi-footer-link gap-2 cursor-pointer"
+      >
+        <Accessibility className="h-4 w-4 text-jain-ice" aria-hidden="true" />
+        <span className="inline">Accessibility</span>
+      </button>
       {isOpen && (
         <div
           id="gigw-accessibility-panel"
           role="region"
           aria-label="Accessibility preferences"
-          className="w-72 rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-2xl"
+          className="jgi-accessibility-panel"
         >
           <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
             <div className="flex items-center gap-2">
@@ -152,7 +171,7 @@ export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolb
             </div>
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={() => { setIsOpen(false); toggle.current?.focus(); }}
               aria-label="Close accessibility toolbar"
               className="rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-jain-navy cursor-pointer"
             >
@@ -212,7 +231,7 @@ export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolb
                   <Contrast className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>High Contrast</span>
                 </span>
-                <span className="text-[11px]">{highContrast ? 'ON' : 'OFF'}</span>
+                <span className="text-xs">{highContrast ? 'ON' : 'OFF'}</span>
               </button>
 
               <button
@@ -229,7 +248,7 @@ export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolb
                   <Focus className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Focus Highlight</span>
                 </span>
-                <span className="text-[11px]">{focusHighlight ? 'ON' : 'OFF'}</span>
+                <span className="text-xs">{focusHighlight ? 'ON' : 'OFF'}</span>
               </button>
             </div>
 
@@ -256,17 +275,6 @@ export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolb
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-expanded={isOpen}
-        aria-controls="gigw-accessibility-panel"
-        aria-label="Accessibility options"
-        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-jain-navy px-3.5 py-2.5 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-jain-royal cursor-pointer"
-      >
-        <Accessibility className="h-4 w-4 text-jain-cta" aria-hidden="true" />
-        <span className="hidden sm:inline">Accessibility</span>
-      </button>
     </aside>
   );
 }

@@ -21,7 +21,7 @@ const itemVariants: Variants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.6,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -70,7 +70,7 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
   }
 
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <motion.div data-motion-reveal="" variants={itemVariants} className={className}>
       {children}
     </motion.div>
   );

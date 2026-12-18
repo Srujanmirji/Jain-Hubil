@@ -18,6 +18,7 @@ const PUBLIC_ROUTES: Array<{
   { path: '/committees', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/grievance', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/contact', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

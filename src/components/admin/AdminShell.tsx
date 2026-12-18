@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Building2,
   ExternalLink,
   FileText,
   Images,
@@ -37,7 +37,15 @@ const NAV_ITEMS = [
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const mobileDialog = useRef<HTMLDialogElement>(null);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = mobileDialog.current;
+    if (mobileOpen && dialog && !dialog.open) dialog.showModal();
+    if (!mobileOpen && dialog?.open) dialog.close();
+  }, [mobileOpen]);
   const [signingOut, setSigningOut] = useState(false);
   const [revalidating, setRevalidating] = useState(false);
   const [cacheNotice, setCacheNotice] = useState<string | null>(null);
@@ -69,23 +77,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     setTimeout(() => setCacheNotice(null), 4000);
   }
 
+  const currentLabel = NAV_ITEMS.find((item) => item.href === pathname)?.label;
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#001C54] text-white">
+    <div className="flex h-full flex-col bg-jain-navy text-white">
       <div className="flex items-center justify-between border-b border-white/15 px-5 py-5">
         <Link
           href="/admin"
-          className="flex items-center gap-3 focus-visible:outline-none"
+          className="flex items-center gap-3"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0558A5] text-white shadow-sm">
-            <Building2 className="h-5 w-5" />
-          </span>
+          <Image src="/images/brand/favicon.png" width={40} height={40} alt="" />
           <div>
             <p className="font-serif text-base font-bold leading-tight text-white">
               JAIN Hubli
             </p>
-            <p className="text-[11px] font-medium uppercase tracking-wider text-blue-200">
-              Staff Admin CMS
+            <p className="text-xs font-medium uppercase tracking-wider text-blue-200">
+              Staff administration
             </p>
           </div>
         </Link>
@@ -109,10 +116,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? 'page' : undefined}
               onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
-                  ? 'bg-[#0558A5] text-white shadow-sm'
+                  ? 'bg-jain-blue text-white '
                   : 'text-blue-100/90 hover:bg-white/10 hover:text-white'
               }`}
             >
@@ -125,7 +133,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       <div className="space-y-2 border-t border-white/15 p-3">
         {cacheNotice && (
-          <p className="rounded-md bg-white/10 px-3 py-1.5 text-xs text-blue-100">
+          <p role="status" className="rounded-md bg-white/10 px-3 py-1.5 text-xs text-blue-100">
             {cacheNotice}
           </p>
         )}
@@ -133,7 +141,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={handleRevalidateAll}
           disabled={revalidating}
-          className="flex w-full items-center gap-2.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-blue-100 transition hover:bg-white/10 disabled:opacity-60"
+          className="flex w-full items-center gap-2.5 border border-white/15 px-3 py-2 text-xs font-medium text-blue-100 transition hover:bg-white/10 disabled:opacity-60"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${revalidating ? 'animate-spin' : ''}`} />
           <span>{revalidating ? 'Refreshing Cache…' : 'Refresh Live Site Cache'}</span>
@@ -142,7 +150,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-blue-100 transition hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center gap-2.5 px-3 py-2 text-xs font-medium text-blue-100 transition hover:bg-white/10 hover:text-white"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           <span>View Live Site</span>
@@ -151,7 +159,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={handleSignOut}
           disabled={signingOut}
-          className="flex w-full items-center gap-2.5 rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-amber-300 transition hover:bg-white/15 disabled:opacity-60"
+          className="flex w-full items-center gap-2.5 bg-white/10 px-3 py-2 text-xs font-semibold text-amber-300 transition hover:bg-white/15 disabled:opacity-60"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>{signingOut ? 'Signing Out…' : 'Sign Out'}</span>
@@ -161,50 +169,52 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen jgi-staff bg-white text-jain-ink">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 lg:fixed lg:inset-y-0 lg:flex lg:flex-col">
         {sidebarContent}
       </aside>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-slate-950/60"
-            onClick={() => setMobileOpen(false)}
-            aria-hidden="true"
-          />
-          <aside className="relative z-10 w-64 max-w-[85vw]">{sidebarContent}</aside>
-        </div>
-      )}
+      <dialog ref={mobileDialog} aria-label="Staff navigation"
+        onClose={() => { setMobileOpen(false); mobileTrigger.current?.focus(); }}
+        onClick={(event) => { if (event.target === event.currentTarget) setMobileOpen(false); }}
+        className="m-0 h-dvh max-h-none w-72 max-w-[85vw] bg-jain-navy backdrop:bg-jain-navy/65 lg:hidden">
+        {mobileOpen && sidebarContent}
+      </dialog>
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
           <button
             type="button"
+            ref={mobileTrigger}
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
-            className="inline-flex items-center gap-2 rounded-md border border-slate-200 px-3 py-1.5 text-sm font-medium text-[#001C54]"
+            className="inline-flex items-center gap-2 rounded-md border border-slate-200 px-3 py-1.5 text-sm font-medium text-jain-navy"
             aria-label="Open navigation"
           >
             <Menu className="h-4 w-4" />
             <span>Menu</span>
           </button>
-          <span className="font-serif text-sm font-bold text-[#001C54]">
-            JAIN Hubli — Admin CMS
+          <span className="font-serif text-sm font-bold text-jain-navy">
+            Staff administration
           </span>
           <Link
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#00559A]"
+            className="text-xs font-semibold text-jain-blue"
           >
             Live Site
           </Link>
         </header>
 
-        <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main-content" className="jgi-staff-workspace mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-5 sm:px-6 lg:px-9">
+          <nav aria-label="Staff breadcrumb" className="jgi-staff-breadcrumb">
+            {pathname === '/admin' ? <span aria-current="page">Overview</span> : (
+              <><Link href="/admin">Overview</Link><span aria-hidden="true">/</span><span aria-current="page">{currentLabel}</span></>
+            )}
+          </nav>
           {children}
         </main>
       </div>
