@@ -28,8 +28,8 @@ const revalidateBodySchema = z.object({
         .trim()
         .min(1)
         .max(120)
-        .refine((p) => p.startsWith('/') && !p.includes('..'), {
-          message: 'Each path must start with "/" and not contain "..".',
+        .refine((p) => p.startsWith('/') && !p.startsWith('//') && !p.includes('..'), {
+          message: 'Each path must start with "/" (not "//") and not contain "..".',
         }),
     )
     .min(1)

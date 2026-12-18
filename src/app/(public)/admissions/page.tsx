@@ -203,7 +203,10 @@ export default async function AdmissionsPage() {
                 </ul>
 
                 {/* Academic Calendar & Brochure Downloads */}
-                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
+                <div
+                  id="brochure-calendar"
+                  className="mt-6 flex scroll-mt-24 flex-wrap items-center gap-3 border-t border-slate-100 pt-5"
+                >
                   <a
                     href={institution.brochureUrl}
                     target="_blank"

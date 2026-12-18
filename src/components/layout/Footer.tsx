@@ -30,14 +30,14 @@ const QUICK_LINKS = [
 
 const STATUTORY_LINKS = [
   { label: 'Mandatory Disclosure', href: '/mandatory-disclosure' },
-  { label: 'AICTE Approvals / EoA', href: '/mandatory-disclosure#approvals' },
-  { label: 'Anti-Ragging', href: '/mandatory-disclosure#anti-ragging' },
-  { label: 'SGRC & Ombudsman', href: '/mandatory-disclosure#sgrc' },
-  { label: 'ICC (POSH)', href: '/mandatory-disclosure#icc' },
-  { label: 'SC/ST Cell', href: '/mandatory-disclosure#sc-st-cell' },
-  { label: 'IQAC', href: '/mandatory-disclosure#iqac' },
-  { label: 'Fee Refund Policy', href: '/admissions#fee-refund' },
-  { label: 'Academic Calendar', href: '/bba#academic-calendar' },
+  { label: 'AICTE Approvals / EoA', href: '/mandatory-disclosure#document-vault' },
+  { label: 'Anti-Ragging', href: '/committees#anti-ragging' },
+  { label: 'SGRC & Ombudsman', href: '/committees#sgrc' },
+  { label: 'ICC (POSH)', href: '/committees#icc' },
+  { label: 'SC/ST Cell', href: '/committees#sc-st-cell' },
+  { label: 'IQAC', href: '/committees#iqac' },
+  { label: 'Fee Refund Policy', href: '/admissions#fees' },
+  { label: 'Academic Calendar', href: '/admissions#brochure-calendar' },
   { label: 'Online Grievance Portal', href: '/grievance' },
 ] as const;
 

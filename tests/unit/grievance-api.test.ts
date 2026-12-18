@@ -4,7 +4,9 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { SEED_DATA } from '@/data/seed';
 
 const mockUpload = vi.fn();
+const mockRemove = vi.fn();
 const mockGrievanceInsert = vi.fn();
+const mockGrievanceInsertError = vi.fn<() => { message: string } | null>(() => null);
 const mockGrievanceSelect = vi.fn();
 const mockEnquiryInsert = vi.fn();
 const mockIsAdminConfigured = vi.fn(() => true);
@@ -15,6 +17,7 @@ vi.mock('@/lib/supabase/admin', () => ({
     storage: {
       from: vi.fn((bucket: string) => ({
         upload: (...args: unknown[]) => mockUpload(bucket, ...args),
+        remove: (...args: unknown[]) => mockRemove(bucket, ...args),
       })),
     },
     from: vi.fn((table: string) => {
@@ -22,15 +25,19 @@ vi.mock('@/lib/supabase/admin', () => ({
         return {
           insert: (payload: unknown) => {
             mockGrievanceInsert(payload);
+            const insertErr = mockGrievanceInsertError();
             return {
               select: () => ({
-                single: async () => ({
-                  data: {
-                    ticket_id: (payload as { ticket_id: string }).ticket_id,
-                    status: 'Submitted',
-                  },
-                  error: null,
-                }),
+                single: async () =>
+                  insertErr
+                    ? { data: null, error: insertErr }
+                    : {
+                        data: {
+                          ticket_id: (payload as { ticket_id: string }).ticket_id,
+                          status: 'Submitted',
+                        },
+                        error: null,
+                      },
               }),
             };
           },
@@ -114,6 +121,8 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
     vi.clearAllMocks();
     mockIsAdminConfigured.mockReturnValue(true);
     mockUpload.mockResolvedValue({ data: { path: 'mock/path.pdf' }, error: null });
+    mockRemove.mockResolvedValue({ data: [], error: null });
+    mockGrievanceInsertError.mockReturnValue(null);
     delete process.env.RESEND_API_KEY;
     delete process.env.GRIEVANCE_NOTIFY_EMAIL;
     delete process.env.ENQUIRY_NOTIFY_EMAIL;
@@ -211,6 +220,22 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(inserted.name).toBeNull();
       expect(inserted.email).toBeNull();
       expect(inserted.phone).toBeNull();
+    });
+
+    it('cleans up uploaded attachment if grievances DB insert fails', async () => {
+      mockGrievanceInsertError.mockReturnValue({ message: 'db write failure' });
+      const validPdf = new File(['%PDF-1.4 sample'], 'evidence.pdf', {
+        type: 'application/pdf',
+      });
+      const formData = buildGrievanceFormData({ attachment: validPdf });
+      const request = createFormDataRequest(formData);
+
+      const response = await postGrievance(request);
+      expect(response.status).toBe(500);
+      expect(mockUpload).toHaveBeenCalledTimes(1);
+      expect(mockRemove).toHaveBeenCalledTimes(1);
+      expect(mockRemove.mock.calls[0][0]).toBe('grievance-attachments');
+      expect(mockRemove.mock.calls[0][1]).toEqual([mockUpload.mock.calls[0][1]]);
     });
   });
 
@@ -395,6 +420,23 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(
         screen.getByText(/Anti-Ragging Committee & Squad Constitution Order/i),
       ).toBeInTheDocument();
+    });
+
+    it('pre-selects matching committee tab from URL hash on mount and hashchange', () => {
+      window.location.hash = '#icc';
+      render(React.createElement(CommitteesView, { committees: SEED_DATA.committees }));
+      expect(screen.getByRole('tab', { name: /ICC \(POSH\)/i })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+
+      window.location.hash = '#iqac';
+      fireEvent(window, new HashChangeEvent('hashchange'));
+      expect(screen.getByRole('tab', { name: /IQAC/i })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      window.location.hash = '';
     });
   });
 });

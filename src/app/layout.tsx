@@ -24,6 +24,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://hbl.jaincollege.ac.in'),
   title: {
     default: 'JAIN College, Hubli | Bachelor of Business Administration (BBA)',
     template: '%s | JAIN College, Hubli — BBA',

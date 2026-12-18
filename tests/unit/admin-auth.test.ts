@@ -177,6 +177,24 @@ describe('Admin Auth Middleware, Revalidation & Grievance Attachment API (Review
       expect(body.paths).toContain('/grievance');
       expect(mockRevalidatePath).toHaveBeenCalledTimes(body.paths.length);
     });
+
+    it('rejects protocol-relative paths starting with "//" with HTTP 400', async () => {
+      mockGetUser.mockResolvedValue({
+        data: { user: { id: 'staff-1', email: 'admin@jaincollege.ac.in' } },
+        error: null,
+      });
+
+      const { POST } = await import('@/app/api/revalidate/route');
+      const req = new Request('http://localhost:3000/api/revalidate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paths: ['//evil.example.com'] }),
+      });
+
+      const res = await POST(req);
+      expect(res.status).toBe(400);
+      expect(mockRevalidatePath).not.toHaveBeenCalled();
+    });
   });
 
   describe('GET /api/admin/grievance-attachment', () => {

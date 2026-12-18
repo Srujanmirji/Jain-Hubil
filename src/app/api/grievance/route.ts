@@ -134,6 +134,13 @@ export async function POST(request: Request) {
 
   if (insertError) {
     console.error('[grievance] DB insert failed:', insertError.message);
+    if (attachmentPath) {
+      try {
+        await supabase.storage.from('grievance-attachments').remove([attachmentPath]);
+      } catch (cleanupErr) {
+        console.error('[grievance] Attachment cleanup failed:', cleanupErr);
+      }
+    }
     return NextResponse.json(
       { error: 'Could not record grievance. Please try again later.' },
       { status: 500 },
@@ -150,7 +157,7 @@ export async function POST(request: Request) {
       `Submitter Type: ${data.submitter_type}`,
       `Anonymous: ${data.is_anonymous ? 'Yes' : 'No'}`,
       `Subject: ${data.subject}`,
-      `Review in /admin/grievances.`,
+      `Review in /admin/inbox?tab=grievances.`,
     ].join('\n'),
   });
 

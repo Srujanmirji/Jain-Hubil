@@ -23,7 +23,23 @@ import {
 } from '@/components/admin/SettingsEditors';
 
 const TABS: Array<{ key: SiteSettingsKey; label: string; revalidatePaths: string[] }> = [
-  { key: 'institution', label: 'Institution', revalidatePaths: ['/', '/about', '/contact', '/mandatory-disclosure', '/grievance'] },
+  {
+    key: 'institution',
+    label: 'Institution',
+    revalidatePaths: [
+      '/',
+      '/about',
+      '/bba',
+      '/admissions',
+      '/faculty',
+      '/placements',
+      '/campus-life',
+      '/mandatory-disclosure',
+      '/committees',
+      '/grievance',
+      '/contact',
+    ],
+  },
   { key: 'hero', label: 'Home Hero', revalidatePaths: ['/'] },
   { key: 'stats', label: 'Key Stats', revalidatePaths: ['/', '/about'] },
   { key: 'fees', label: 'Fees & Refund', revalidatePaths: ['/admissions', '/mandatory-disclosure'] },
@@ -39,12 +55,14 @@ export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<SiteSettingsMap>(SEED_DATA.siteSettings);
   const [activeTab, setActiveTab] = useState<SiteSettingsKey>('institution');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   useEffect(() => {
     async function loadSettings() {
       setLoading(true);
+      setLoadError(false);
       if (!isSupabaseConfigured()) {
         setLoading(false);
         return;
@@ -57,9 +75,10 @@ export default function AdminSettingsPage() {
           .select('key, value');
 
         if (error) {
+          setLoadError(true);
           setFeedback({
             type: 'error',
-            text: `Could not load live settings from Supabase (${error.message}). Showing fallback values.`,
+            text: `Could not load live settings from Supabase (${error.message}). Showing fallback values. Saving is disabled to prevent overwriting live data.`,
           });
           return;
         }
@@ -74,12 +93,13 @@ export default function AdminSettingsPage() {
           setSettings(merged);
         }
       } catch (err) {
+        setLoadError(true);
         setFeedback({
           type: 'error',
           text:
             err instanceof Error
-              ? `Could not load live settings (${err.message}). Showing fallback values.`
-              : 'Could not load live settings from Supabase. Showing fallback values.',
+              ? `Could not load live settings (${err.message}). Showing fallback values. Saving is disabled to prevent overwriting live data.`
+              : 'Could not load live settings from Supabase. Showing fallback values. Saving is disabled to prevent overwriting live data.',
         });
       } finally {
         setLoading(false);
@@ -90,6 +110,7 @@ export default function AdminSettingsPage() {
   }, []);
 
   async function handleSave() {
+    if (loadError) return;
     setSaving(true);
     setFeedback(null);
 
@@ -144,7 +165,7 @@ export default function AdminSettingsPage() {
         <button
           type="button"
           onClick={handleSave}
-          disabled={saving || loading}
+          disabled={saving || loading || loadError}
           className="inline-flex items-center gap-2 rounded-lg bg-[#001C54] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#094183] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />

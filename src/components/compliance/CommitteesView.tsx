@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Download,
@@ -19,8 +19,55 @@ export interface CommitteesViewProps {
   committees: CommitteeWithMembers[];
 }
 
+const COMMITTEE_HASH_ALIASES: Record<string, string[]> = {
+  'anti-ragging': ['anti-ragging', 'antiragging'],
+  sgrc: ['sgrc', 'grievance', 'ombudsman'],
+  icc: ['icc', 'posh'],
+  'sc-st-cell': ['sc-st-cell', 'sc-st', 'scst'],
+  iqac: ['iqac'],
+};
+
+function findCommitteeIndexByHash(
+  committees: CommitteeWithMembers[],
+  rawHash: string,
+): number {
+  const hash = rawHash.replace(/^#/, '').trim().toLowerCase();
+  if (!hash) return -1;
+
+  const exactIndex = committees.findIndex(
+    (committee) => committee.slug.toLowerCase() === hash,
+  );
+  if (exactIndex !== -1) return exactIndex;
+
+  for (const [canonicalSlug, aliases] of Object.entries(COMMITTEE_HASH_ALIASES)) {
+    if (aliases.includes(hash)) {
+      const aliasIndex = committees.findIndex((committee) => {
+        const slug = committee.slug.toLowerCase();
+        return slug === canonicalSlug || aliases.includes(slug);
+      });
+      if (aliasIndex !== -1) return aliasIndex;
+    }
+  }
+
+  return -1;
+}
+
 export function CommitteesView({ committees }: CommitteesViewProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    function syncFromHash() {
+      const idx = findCommitteeIndexByHash(committees, window.location.hash);
+      if (idx !== -1) {
+        setActiveIndex(idx);
+      }
+    }
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, [committees]);
+
   const activeCommittee = committees[activeIndex] ?? committees[0];
 
   if (!activeCommittee) {

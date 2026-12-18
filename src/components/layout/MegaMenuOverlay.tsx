@@ -161,7 +161,7 @@ export function MegaMenuOverlay({
               </Link>
 
               <Link
-                href="/mandatory-disclosure#committees"
+                href="/committees"
                 onClick={onClose}
                 className="group flex flex-col gap-2 rounded-xl border border-white/15 bg-white/10 p-4 transition-colors hover:bg-white/20"
               >
@@ -258,7 +258,7 @@ export function MegaMenuOverlay({
                     </Link>
                   </li>
                   <li>
-                    <Link href="/bba#vep" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/bba#veps" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       Value Enhancement Programmes
                     </Link>
                   </li>
@@ -297,12 +297,12 @@ export function MegaMenuOverlay({
                     </Link>
                   </li>
                   <li>
-                    <Link href="/campus-life#notices" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/#notices" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       Notices & Circulars
                     </Link>
                   </li>
                   <li>
-                    <Link href="/about#infrastructure" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/campus-life#infrastructure" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       Infrastructure & Library
                     </Link>
                   </li>
@@ -326,32 +326,37 @@ export function MegaMenuOverlay({
                     </Link>
                   </li>
                   <li>
-                    <Link href="/mandatory-disclosure#approvals" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/mandatory-disclosure#document-vault" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       AICTE Approvals / EoA
                     </Link>
                   </li>
                   <li>
-                    <Link href="/mandatory-disclosure#anti-ragging" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/committees#anti-ragging" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       Anti-Ragging Committee
                     </Link>
                   </li>
                   <li>
-                    <Link href="/mandatory-disclosure#sgrc" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/committees#sgrc" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       SGRC & Ombudsman
                     </Link>
                   </li>
                   <li>
-                    <Link href="/mandatory-disclosure#icc" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/committees#icc" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       Internal Complaints (ICC)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/mandatory-disclosure#sc-st-cell" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
-                      SC/ST Cell & IQAC
+                    <Link href="/committees#sc-st-cell" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                      SC/ST Cell
                     </Link>
                   </li>
                   <li>
-                    <Link href="/admissions#fee-refund" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                    <Link href="/committees#iqac" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
+                      IQAC
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/admissions#fees" onClick={onClose} className="text-slate-700 hover:text-jain-navy hover:underline">
                       Fee Refund Policy
                     </Link>
                   </li>

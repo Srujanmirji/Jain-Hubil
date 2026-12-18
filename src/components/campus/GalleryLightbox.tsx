@@ -119,7 +119,8 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
           return (
             <article
               key={album.id}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+              id={album.slug}
+              className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
             >
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>

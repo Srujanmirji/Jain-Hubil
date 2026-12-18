@@ -211,7 +211,11 @@ export default async function CampusLifePage() {
       </section>
 
       {/* Filterable Campus Photo Gallery with Lightbox (White Band) */}
-      <section className="bg-slate-50 py-16 lg:py-20" aria-labelledby="gallery-heading">
+      <section
+        id="gallery"
+        className="scroll-mt-24 bg-slate-50 py-16 lg:py-20"
+        aria-labelledby="gallery-heading"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">

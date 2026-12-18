@@ -121,6 +121,24 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
         'href',
         'https://www.aicte-india.org/feedback/',
       );
+
+      const hrefs = within(dialog)
+        .getAllByRole('link')
+        .map((el) => el.getAttribute('href'));
+      expect(hrefs).toContain('/committees');
+      expect(hrefs).toContain('/committees#anti-ragging');
+      expect(hrefs).toContain('/committees#sgrc');
+      expect(hrefs).toContain('/committees#icc');
+      expect(hrefs).toContain('/committees#sc-st-cell');
+      expect(hrefs).toContain('/committees#iqac');
+      expect(hrefs).toContain('/mandatory-disclosure');
+      expect(hrefs).toContain('/mandatory-disclosure#document-vault');
+      expect(hrefs).toContain('/grievance');
+      expect(hrefs).toContain('/bba#veps');
+      expect(hrefs).toContain('/campus-life#infrastructure');
+      expect(hrefs).toContain('/campus-life#gallery');
+      expect(hrefs).toContain('/#notices');
+      expect(hrefs).toContain('/admissions#fees');
     });
 
     it('focuses the single visible close button on open and traps Tab/Shift+Tab', () => {
@@ -180,6 +198,20 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
         const matches = within(footer).getAllByRole('link', { name: new RegExp(label, 'i') });
         expect(matches.length).toBeGreaterThanOrEqual(1);
       }
+
+      const footerHrefs = within(footer)
+        .getAllByRole('link')
+        .map((el) => el.getAttribute('href'));
+      expect(footerHrefs).toContain('/mandatory-disclosure');
+      expect(footerHrefs).toContain('/mandatory-disclosure#document-vault');
+      expect(footerHrefs).toContain('/committees#anti-ragging');
+      expect(footerHrefs).toContain('/committees#sgrc');
+      expect(footerHrefs).toContain('/committees#icc');
+      expect(footerHrefs).toContain('/committees#sc-st-cell');
+      expect(footerHrefs).toContain('/committees#iqac');
+      expect(footerHrefs).toContain('/admissions#fees');
+      expect(footerHrefs).toContain('/admissions#brochure-calendar');
+      expect(footerHrefs).toContain('/grievance');
 
       expect(within(footer).getByText(/Vidyanagar BBA Campus/i)).toBeInTheDocument();
       expect(within(footer).getByText(/Suvidha Plaza/i)).toBeInTheDocument();

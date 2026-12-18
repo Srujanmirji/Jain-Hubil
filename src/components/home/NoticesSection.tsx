@@ -31,8 +31,9 @@ export function NoticesSection({ notices }: NoticesSectionProps) {
 
   return (
     <section
+      id="notices"
       aria-labelledby="notices-heading"
-      className="border-t border-slate-200 bg-jain-ice py-16 lg:py-20"
+      className="scroll-mt-24 border-t border-slate-200 bg-jain-ice py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>

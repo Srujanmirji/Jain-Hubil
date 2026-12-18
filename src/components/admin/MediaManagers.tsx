@@ -83,7 +83,7 @@ export function GalleryManager({
     if (!title.trim()) return;
     setSaving(true);
     try {
-      let coverUrl = '/images/campus/campus-hero.jpg';
+      let coverUrl = '/images/facilities/corporate-bba.jpg';
       if (coverFile) {
         const up = await uploadToStorage('media', 'gallery/covers', coverFile);
         coverUrl = up.url;
