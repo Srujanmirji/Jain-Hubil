@@ -4,3 +4,9 @@ node_modules/
 .env.local
 .superpowers/
 .DS_Store
+scraped-data/
+coverage/
+out/
+*.tsbuildinfo
+next-env.d.ts
+

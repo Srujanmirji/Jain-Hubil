@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-jain-navy: #001C54;
+  --color-jain-royal: #094183;
+  --color-jain-blue: #00559A;
+  --color-jain-bright: #0558A5;
+  --color-jain-ice: #EEF4FB;
+  --color-jain-cta: #F59E0B;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --jain-navy: #001C54;
+  --jain-royal: #094183;
+  --jain-blue: #00559A;
+  --jain-blue-bright: #0558A5;
+  --jain-ice: #EEF4FB;
+  --jain-cta: #F59E0B;
+  --jain-ink: #0F172A;
+  --jain-muted: #475569;
+  --jain-border: #D6E3F3;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%;
+}
+
+/* GIGW 3.0 Font Size Scaling Classes */
+html.font-scale-sm {
+  font-size: 90%;
+}
+
+html.font-scale-md {
+  font-size: 100%;
+}
+
+html.font-scale-lg {
+  font-size: 112.5%;
+}
+
+html.font-scale-xl {
+  font-size: 125%;
+}
+
+/* GIGW 3.0 High Contrast Mode */
+html.high-contrast {
+  --jain-navy: #000000;
+  --jain-royal: #000000;
+  --jain-blue: #111111;
+  --jain-blue-bright: #FACC15;
+  --jain-ice: #1A1A1A;
+  --jain-cta: #FACC15;
+  --jain-ink: #FFFFFF;
+  --jain-muted: #E5E7EB;
+  --jain-border: #FACC15;
+}
+
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast a,
+html.high-contrast button {
+  color: #FACC15;
+}
+
+html.high-contrast section,
+html.high-contrast header,
+html.high-contrast footer,
+html.high-contrast main,
+html.high-contrast article,
+html.high-contrast aside {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #FACC15 !important;
+}
+
+/* Accessible focus outlines (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 3px solid var(--jain-cta);
+  outline-offset: 2px;
+}
+
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--jain-navy);
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+
+.skip-to-content:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
