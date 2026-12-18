@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -178,6 +179,61 @@ export default async function PlacementsPage() {
                 )}
               </div>
             ))}
+          </div>
+
+          {/* Visual Highlights: Recruiters on Campus & Alumni Pride */}
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Reveal>
+              <figure className="overflow-hidden rounded-2xl border border-jain-blue/15 bg-jain-ice/40 shadow-xs">
+                <div className="relative aspect-[16/10] w-full bg-jain-navy">
+                  <Image
+                    src="/images/client/highlights/recruiters-placements.jpeg"
+                    alt="Corporate recruiters engaging with BBA students during campus placements at JAIN College, Hubli"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
+                    Campus Recruitment Drives
+                  </p>
+                  <h3 className="mt-1 font-serif text-lg font-bold text-jain-navy">
+                    Recruiters at Vidyanagar Campus — Connect to Career
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    Corporate hiring panels and industry experts (including Motilal Oswal investment
+                    workshops) regularly visit the Hubli BBA campus for drives and career mentoring.
+                  </p>
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <figure className="overflow-hidden rounded-2xl border border-jain-blue/15 bg-jain-ice/40 shadow-xs">
+                <div className="relative aspect-[16/10] w-full bg-jain-navy">
+                  <Image
+                    src="/images/client/highlights/alumni-rushali-doshi.jpg"
+                    alt="JAIN College Hubli alumna Rushali Doshi receiving a national award from Hon. Home Minister Shri Amit Shah"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
+                    Alumni Spotlight · National Honour
+                  </p>
+                  <h3 className="mt-1 font-serif text-lg font-bold text-jain-navy">
+                    Rushali Doshi — Honoured by Hon. Home Minister Shri Amit Shah
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    Proud JAIN College, Hubli alumna Rushali Doshi receiving a prestigious national
+                    award, exemplifying the leadership nurtured on our Vidyanagar campus.
+                  </p>
+                </figcaption>
+              </figure>
+            </Reveal>
           </div>
         </div>
       </section>

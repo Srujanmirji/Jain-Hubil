@@ -5,6 +5,7 @@ node_modules/
 .superpowers/
 .DS_Store
 scraped-data/
+pics/
 coverage/
 out/
 *.tsbuildinfo

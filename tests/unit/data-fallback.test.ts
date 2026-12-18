@@ -48,7 +48,7 @@ describe('resilient data layer fallback', () => {
     expect(semesters).toHaveLength(6);
     expect(placements.recruiters.length).toBeGreaterThanOrEqual(3);
     expect(placements.stats.length).toBeGreaterThan(0);
-    expect(albums).toHaveLength(8);
+    expect(albums).toHaveLength(SEED_DATA.galleryAlbums.length);
     expect(notices.length).toBeGreaterThan(0);
 
     const brochureDocs = await getDocuments('brochure');
@@ -90,7 +90,7 @@ describe('resilient data layer fallback', () => {
     expect(docs).toHaveLength(SEED_DATA.documents.length);
     expect(semesters).toHaveLength(6);
     expect(placements.recruiters).toHaveLength(SEED_DATA.recruiters.length);
-    expect(albums).toHaveLength(8);
+    expect(albums).toHaveLength(SEED_DATA.galleryAlbums.length);
     expect(notices).toHaveLength(SEED_DATA.noticesEvents.length);
   });
 

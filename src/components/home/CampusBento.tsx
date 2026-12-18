@@ -10,36 +10,36 @@ export interface CampusBentoProps {
 
 export function CampusBento({ albums }: CampusBentoProps) {
   const bySlug = new Map(albums.map((a) => [a.slug, a]));
-  const cavalcade = bySlug.get('cavalcade') ?? albums[0];
-  const infinity = bySlug.get('infinity-9') ?? albums[1];
-  const nss = bySlug.get('free-health-camps-by-nss') ?? albums[2];
-  const entrepreneurial = bySlug.get('entrepreneurial-talks') ?? albums[3];
-  const placementDrive = bySlug.get('placement-drive-connect-to-careers-2023') ?? albums[4];
+  const orientation2627 = bySlug.get('bba-orientation-2026-27') ?? albums[0];
+  const bPlan2627 = bySlug.get('b-plan-2026-27') ?? albums[1];
+  const connectToCareer = bySlug.get('connect-to-career-2024-25') ?? albums[2];
+  const infinityFest = bySlug.get('infinity-fest-2025-26') ?? albums[3];
+  const pressClippings = bySlug.get('press-clippings-2026-27') ?? albums[4];
 
   const tiles = [
     {
-      album: cavalcade,
-      badge: 'Flagship Management Fest',
+      album: orientation2627,
+      badge: '2026–27 BBA Cohort',
       spanClass: 'md:col-span-2 md:row-span-2 min-h-[280px] md:min-h-[420px]',
     },
     {
-      album: infinity,
-      badge: 'Inter-Collegiate Innovation',
+      album: bPlan2627,
+      badge: 'Entrepreneurship & B-Plan',
       spanClass: 'min-h-[200px]',
     },
     {
-      album: nss,
-      badge: 'State Award-Winning NSS',
+      album: connectToCareer,
+      badge: 'Campus Placement Drive',
       spanClass: 'min-h-[200px]',
     },
     {
-      album: entrepreneurial,
-      badge: 'Entrepreneurial Talks & Prudence Fest',
+      album: infinityFest,
+      badge: 'Flagship Management Fest',
       spanClass: 'min-h-[200px]',
     },
     {
-      album: placementDrive,
-      badge: 'Vidyanagar Campus Drives',
+      album: pressClippings,
+      badge: 'Press & Media 2026–27',
       spanClass: 'min-h-[200px]',
     },
   ].filter((t): t is { album: GalleryAlbumWithPhotos; badge: string; spanClass: string } =>

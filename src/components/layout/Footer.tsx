@@ -106,6 +106,27 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                 <span>{institution.visitingHours}</span>
               </li>
             </ul>
+
+            {(institution.instagramUrl || institution.facebookName) && (
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
+                {institution.instagramUrl && (
+                  <a
+                    href={institution.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-blue-100 transition-colors hover:border-jain-cta/50 hover:text-jain-cta"
+                  >
+                    <span>Instagram: @jaincollege_hubballi</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+                {institution.facebookName && (
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-blue-100/90">
+                    Facebook: {institution.facebookName}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Column 2: Quick Links */}

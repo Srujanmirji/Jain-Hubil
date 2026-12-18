@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Award, BookOpenCheck, ShieldCheck, Users } from 'lucide-react';
 import { getFaculty, getSiteSettings } from '@/lib/data';
@@ -106,6 +107,35 @@ export default async function FacultyPage() {
       {/* Searchable Card / AICTE Table Directory */}
       <section className="bg-slate-50 py-14 lg:py-20" aria-labelledby="faculty-directory-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Campus Faculty Team Portrait */}
+          <Reveal>
+            <div className="mb-10 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-2xl border border-jain-blue/15 bg-white shadow-xs lg:grid-cols-12">
+              <div className="relative aspect-[16/9] w-full bg-jain-navy lg:col-span-7 lg:aspect-[16/9]">
+                <Image
+                  src="/images/client/highlights/faculty-team.jpeg"
+                  alt="Faculty team of JAIN College, Hubli Vidyanagar Campus"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-6 lg:col-span-5 lg:p-8">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+                  Vidyanagar Academic Mentors
+                </p>
+                <h2 className="mt-2 font-serif text-2xl font-bold text-jain-navy">
+                  Dedicated BBA Faculty Team
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  Our faculty combine academic scholarship with corporate mentoring across Finance,
+                  Marketing, Human Resources, Economics, AI &amp; Business Analytics, and Business
+                  Communication — guiding every BBA cohort from Semester I orientation through
+                  final-year placements.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
           <h2 id="faculty-directory-heading" className="sr-only">
             Faculty Directory and AICTE Table
           </h2>

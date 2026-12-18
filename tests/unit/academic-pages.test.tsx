@@ -129,10 +129,10 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
 
       expect(screen.getByRole('dialog', { name: /Photo lightbox/i })).toBeInTheDocument();
 
-      // Navigate next photo
+      // Navigate next photo (first Placements album is Connect to Career 2024-25 with 4 curated photos)
       const nextBtn = screen.getByRole('button', { name: /Next photo/i });
       fireEvent.click(nextBtn);
-      expect(screen.getByText(/2 \/ 6/)).toBeInTheDocument();
+      expect(screen.getByText(/2 \/ 4/)).toBeInTheDocument();
 
       // Close on Escape
       fireEvent.keyDown(document, { key: 'Escape' });

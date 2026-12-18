@@ -75,12 +75,15 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       expect(screen.getByText(/Maya Kulhalli/i)).toBeInTheDocument();
       expect(screen.getByText(/Mrs\. Tanuja B/i)).toBeInTheDocument();
 
-      // Campus Bento
+      // Campus Bento (2024-2027 curated client albums)
       expect(
-        screen.getByRole('heading', { name: /Cavalcade — National-Level Management Fest/i }),
+        screen.getByRole('heading', { name: /BBA Orientation 2026–27/i }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: /Infinity 9\.0/i }),
+        screen.getByRole('heading', { name: /Infinity Management Fest 2025–26/i }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /Press & Media Clippings 2026–27/i }),
       ).toBeInTheDocument();
       expect(screen.getAllByText(/NSS/i).length).toBeGreaterThanOrEqual(1);
 

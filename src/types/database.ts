@@ -50,6 +50,8 @@ export interface InstitutionSettings {
   antiRaggingHelpline: string;
   antiRaggingPortalUrl: string;
   brochureUrl: string;
+  instagramUrl?: string;
+  facebookName?: string;
 }
 
 export interface HeroSettings {
