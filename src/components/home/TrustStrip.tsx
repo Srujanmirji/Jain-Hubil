@@ -10,8 +10,8 @@ export interface TrustStripProps {
 const TRUST_PILLARS = [
   {
     icon: FileCheck2,
-    title: 'AICTE Approved',
-    detail: 'APH 2024–27 compliant governance & mandatory disclosure',
+    title: 'AICTE records',
+    detail: 'Approval documents and institutional disclosures',
   },
   {
     icon: Landmark,
@@ -25,8 +25,8 @@ const TRUST_PILLARS = [
   },
   {
     icon: Building2,
-    title: 'JGI Group Legacy',
-    detail: 'Backed by Jain Group of Institutions educational excellence',
+    title: 'Jain Group of Institutions',
+    detail: 'JAIN College, Hubli is part of the JGI Group',
   },
 ];
 
@@ -64,7 +64,7 @@ export function TrustStrip({ institution }: TrustStripProps) {
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-jain-blue/15 bg-jain-ice/60 px-5 py-3.5">
             <p className="text-sm text-slate-700">
               <span className="font-semibold text-jain-navy">{institution.name}</span> —{' '}
-              {institution.recognition} · {institution.affiliation}
+              {institution.recognition}. {institution.affiliation}.
             </p>
             <Link
               href="/mandatory-disclosure"

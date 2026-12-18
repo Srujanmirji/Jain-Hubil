@@ -19,15 +19,11 @@ export default async function GrievancePage() {
     <>
       {/* Deep Navy Editorial Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+            <p className="inline-flex items-center gap-2 text-xs font-bold text-jain-cta">
               <Scale className="h-4 w-4" aria-hidden="true" />
-              <span>AICTE Redressal of Grievance Regulations · SGRC</span>
+              <span>Student Grievance Redressal Committee</span>
             </p>
             <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
               Online Grievance Redressal Portal
@@ -41,7 +37,7 @@ export default async function GrievancePage() {
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/15 bg-white/10 p-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
+              <div className="flex items-center gap-2 text-xs font-bold text-jain-cta">
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 <span>Instant Ticket ID</span>
               </div>
@@ -51,9 +47,9 @@ export default async function GrievancePage() {
               </p>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/10 p-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
+              <div className="flex items-center gap-2 text-xs font-bold text-jain-cta">
                 <Lock className="h-4 w-4" aria-hidden="true" />
-                <span>Zero-PII Public Lookup</span>
+                <span>Private status lookup</span>
               </div>
               <p className="mt-1.5 text-xs text-blue-100">
                 Status lookup displays only ticket status and resolution note — never personal
@@ -61,7 +57,7 @@ export default async function GrievancePage() {
               </p>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/10 p-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
+              <div className="flex items-center gap-2 text-xs font-bold text-jain-cta">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>KUD Ombudsman Escalation</span>
               </div>

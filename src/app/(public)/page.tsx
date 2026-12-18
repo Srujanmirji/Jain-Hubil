@@ -30,20 +30,20 @@ export default async function HomePage() {
     getNoticesEvents(),
   ]);
 
-  const pinnedNotice = notices.find((n) => n.is_pinned) ?? notices[0];
+  const pinnedNotice = notices.find((notice) => notice.is_pinned);
 
   return (
     <>
       <HeroSection
         hero={settings.hero}
-        stats={settings.stats}
+        stats={settings.stats.filter(({ value }) => value !== '100% Mentoring' && value !== 'APH 2024–27')}
         pinnedNotice={pinnedNotice}
       />
       <TrustStrip institution={settings.institution} />
       <BbaHighlights bbaContent={settings.bba_content} />
       <PlacementsPreview
         placementsContent={settings.placements_content}
-        stats={placements.stats}
+        stats={placements.stats.filter(({ value }) => value !== '100% Students')}
         recruiters={placements.recruiters}
       />
       <FacultyPreview faculty={faculty} />

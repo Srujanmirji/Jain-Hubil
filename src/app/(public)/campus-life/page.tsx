@@ -72,13 +72,9 @@ export default async function CampusLifePage() {
     <>
       {/* Deep Navy Editorial Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+            <p className="text-xs font-bold text-jain-cta">
               {institution.campusName}
             </p>
             <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
@@ -102,9 +98,6 @@ export default async function CampusLifePage() {
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                  AICTE Annexure-18 Infrastructure Disclosure
-                </p>
                 <h2
                   id="infra-heading"
                   className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -140,7 +133,7 @@ export default async function CampusLifePage() {
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-jain-navy text-jain-cta">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full bg-jain-ice px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-jain-royal">
+                      <span className="rounded-full bg-jain-ice px-2.5 py-0.5 text-[11px] font-bold text-jain-royal">
                         {metric.category}
                       </span>
                     </div>
@@ -171,9 +164,6 @@ export default async function CampusLifePage() {
       <section className="bg-jain-ice py-16 lg:py-20" aria-labelledby="clubs-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-              Beyond the Classroom
-            </p>
             <h2
               id="clubs-heading"
               className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -192,7 +182,7 @@ export default async function CampusLifePage() {
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-jain-ice text-jain-royal">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full bg-jain-cta/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-jain-navy">
+                      <span className="rounded-full bg-jain-cta/20 px-2.5 py-0.5 text-[10px] font-bold text-jain-navy">
                         {club.badge}
                       </span>
                     </div>
@@ -218,9 +208,6 @@ export default async function CampusLifePage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-              Campus Moments
-            </p>
             <h2
               id="gallery-heading"
               className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"

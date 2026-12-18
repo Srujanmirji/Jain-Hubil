@@ -35,13 +35,9 @@ export default async function AdmissionsPage() {
     <>
       {/* Deep Navy Editorial Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+            <p className="text-xs font-bold text-jain-cta">
               Admissions {admissions.academicYear} · Vidyanagar Campus
             </p>
             <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
@@ -76,9 +72,6 @@ export default async function AdmissionsPage() {
       <section className="bg-white py-16 lg:py-20" aria-labelledby="timeline-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-              Step-by-Step Process
-            </p>
             <h2
               id="timeline-heading"
               className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -128,7 +121,7 @@ export default async function AdmissionsPage() {
 
                 <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <dt className="text-xs font-bold text-slate-400">
                       Duration
                     </dt>
                     <dd className="mt-1 text-sm font-semibold text-jain-navy">
@@ -136,7 +129,7 @@ export default async function AdmissionsPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <dt className="text-xs font-bold text-slate-400">
                       Medium of Instruction
                     </dt>
                     <dd className="mt-1 text-sm font-semibold text-jain-navy">
@@ -230,7 +223,7 @@ export default async function AdmissionsPage() {
                   ) : (
                     <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
                       <FileClock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Academic Calendar [Pending Official Upload]</span>
+                      <span>Academic calendar has yet to be published</span>
                     </span>
                   )}
                 </div>
@@ -249,7 +242,7 @@ export default async function AdmissionsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-jain-blue">
                 <IndianRupee className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>AICTE APH 2024–27 Fee Transparency</span>
               </p>
@@ -281,7 +274,7 @@ export default async function AdmissionsPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
+                  <tr className="bg-jain-navy text-xs font-semibold text-white">
                     <th scope="col" className="px-5 py-3.5">
                       Fee Component
                     </th>
@@ -335,7 +328,7 @@ export default async function AdmissionsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                    <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
                       <th scope="col" className="px-5 py-3">
                         Point of Time when Notice of Withdrawal is Received
                       </th>
@@ -370,9 +363,6 @@ export default async function AdmissionsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="text-white lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
-                Start Your Application
-              </p>
               <h2
                 id="admissions-enquiry-heading"
                 className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl"

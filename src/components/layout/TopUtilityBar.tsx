@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ExternalLink, FileCheck2, MessageSquareWarning, PhoneCall, Sparkles } from 'lucide-react';
+import { ExternalLink, FileCheck2, MessageSquareWarning, PhoneCall } from 'lucide-react';
 import type { InstitutionSettings } from '@/types/database';
 
 export interface TopUtilityBarProps {
@@ -79,7 +79,6 @@ export function TopUtilityBar({ institution, onApplyClick }: TopUtilityBarProps)
               onClick={onApplyClick}
               className="inline-flex items-center gap-1.5 rounded-full bg-jain-cta px-3.5 py-1 text-xs font-bold text-jain-navy shadow-sm transition-colors hover:bg-amber-400 cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>Apply Now</span>
             </button>
           ) : (
@@ -87,7 +86,6 @@ export function TopUtilityBar({ institution, onApplyClick }: TopUtilityBarProps)
               href="/admissions"
               className="inline-flex items-center gap-1.5 rounded-full bg-jain-cta px-3.5 py-1 text-xs font-bold text-jain-navy shadow-sm transition-colors hover:bg-amber-400 whitespace-nowrap"
             >
-              <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>Apply Now</span>
             </Link>
           )}

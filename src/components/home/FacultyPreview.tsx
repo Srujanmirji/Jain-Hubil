@@ -30,9 +30,6 @@ export function FacultyPreview({ faculty }: FacultyPreviewProps) {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                Dedicated Mentors &amp; Educators
-              </p>
               <h2
                 id="faculty-preview-heading"
                 className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"

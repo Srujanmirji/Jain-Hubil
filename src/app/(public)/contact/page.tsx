@@ -18,13 +18,9 @@ export default async function ContactPage() {
     <>
       {/* Deep Navy Editorial Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+            <p className="text-xs font-bold text-jain-cta">
               {institution.campusName}
             </p>
             <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
@@ -49,7 +45,7 @@ export default async function ContactPage() {
             {/* Left Contact Cards & Map */}
             <div className="space-y-6 lg:col-span-6">
               <div className="rounded-2xl border border-jain-blue/15 bg-white p-6 shadow-xs sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
+                <p className="text-xs font-bold text-jain-blue">
                   Official Campus Coordinates
                 </p>
                 <h3 className="mt-1 font-serif text-2xl font-bold text-jain-navy">
@@ -62,7 +58,7 @@ export default async function ContactPage() {
                       <MapPin className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold text-slate-400">
                         Campus Address
                       </dt>
                       <dd className="mt-0.5 font-medium text-slate-800">{institution.address}</dd>
@@ -74,7 +70,7 @@ export default async function ContactPage() {
                       <Phone className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold text-slate-400">
                         Office Landline
                       </dt>
                       <dd className="mt-0.5 font-tabular font-semibold text-jain-navy">
@@ -88,7 +84,7 @@ export default async function ContactPage() {
                       <PhoneCall className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold text-slate-400">
                         BBA Admissions Mobile
                       </dt>
                       <dd className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-tabular font-semibold text-jain-navy">
@@ -110,7 +106,7 @@ export default async function ContactPage() {
                       <Mail className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold text-slate-400">
                         Official Emails
                       </dt>
                       <dd className="mt-0.5 flex flex-col gap-1 font-medium text-jain-royal">
@@ -132,7 +128,7 @@ export default async function ContactPage() {
                       <Clock className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold text-slate-400">
                         Visiting Hours
                       </dt>
                       <dd className="mt-0.5 font-medium text-slate-800">
@@ -146,7 +142,7 @@ export default async function ContactPage() {
               {/* Google Maps Embed */}
               <div className="overflow-hidden rounded-2xl border border-jain-blue/15 bg-white shadow-xs">
                 <div className="border-b border-slate-100 px-5 py-3">
-                  <p className="text-xs font-bold uppercase tracking-wider text-jain-navy">
+                  <p className="text-xs font-bold text-jain-navy">
                     Campus Location Map — Vidyanagar, Hubli
                   </p>
                 </div>

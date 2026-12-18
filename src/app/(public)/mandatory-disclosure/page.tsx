@@ -27,11 +27,11 @@ const STATUS_BADGE_MAP = {
     className: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   },
   editable_via_admin: {
-    label: 'Maintained via /admin',
+    label: 'College record',
     className: 'bg-jain-ice text-jain-royal border-jain-blue/20',
   },
   pending_upload: {
-    label: 'Pending Official Upload',
+    label: 'Not published',
     className: 'bg-amber-50 text-amber-900 border-amber-300',
   },
 } as const;
@@ -53,13 +53,9 @@ export default async function MandatoryDisclosurePage() {
     <>
       {/* Deep Navy Editorial Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+            <p className="inline-flex items-center gap-2 text-xs font-bold text-jain-cta">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>AICTE APH 2024–27 · Annexure-18 Compliance Hub</span>
             </p>
@@ -102,7 +98,7 @@ export default async function MandatoryDisclosurePage() {
           {/* Live Compliance Summary Strip */}
           <dl className="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-xs sm:grid-cols-4">
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+              <dt className="text-[11px] font-bold text-blue-200">
                 AICTE Permanent ID
               </dt>
               <dd className="mt-1 font-tabular text-sm font-bold text-white">
@@ -110,13 +106,13 @@ export default async function MandatoryDisclosurePage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+              <dt className="text-[11px] font-bold text-blue-200">
                 Affiliating University
               </dt>
               <dd className="mt-1 text-sm font-bold text-white">{institution.affiliation}</dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+              <dt className="text-[11px] font-bold text-blue-200">
                 Live Roster &amp; Cells
               </dt>
               <dd className="mt-1 font-tabular text-sm font-bold text-white">
@@ -124,7 +120,7 @@ export default async function MandatoryDisclosurePage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+              <dt className="text-[11px] font-bold text-blue-200">
                 Disclosure Updated
               </dt>
               <dd className="mt-1 font-tabular text-sm font-bold text-jain-cta">
@@ -140,9 +136,6 @@ export default async function MandatoryDisclosurePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                Statutory Disclosure · Sections 1 to 18
-              </p>
               <h2
                 id="annexure-18-heading"
                 className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -213,7 +206,7 @@ export default async function MandatoryDisclosurePage() {
                             <tr key={row.label}>
                               <th
                                 scope="row"
-                                className="w-1/3 bg-slate-50/80 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-600"
+                                className="w-1/3 bg-slate-50/80 px-4 py-3 text-xs font-bold text-slate-600"
                               >
                                 {row.label}
                               </th>
@@ -262,9 +255,6 @@ export default async function MandatoryDisclosurePage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-              Downloadable PDFs &amp; Statutory Records
-            </p>
             <h2
               id="vault-heading"
               className="mt-2 font-serif text-3xl font-bold text-jain-navy sm:text-4xl"
@@ -274,8 +264,7 @@ export default async function MandatoryDisclosurePage() {
             <p className="mt-2 max-w-3xl text-sm text-slate-600">
               Search and filter all institutional approvals, KUD affiliation orders, audited
               financials, syllabus, fee circulars, and statutory committee orders. Items marked{' '}
-              <strong className="text-amber-900">[Pending Official Upload]</strong> can be published
-              directly by college administrators via <code className="font-mono">/admin</code>.
+              <strong className="text-amber-900">Not published</strong> are awaiting official documents.
             </p>
           </div>
 
@@ -287,9 +276,6 @@ export default async function MandatoryDisclosurePage() {
       <section className="bg-jain-navy py-14 text-white" aria-labelledby="aicte-feedback-heading">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
-              AICTE Statutory Mandate
-            </p>
             <h2
               id="aicte-feedback-heading"
               className="mt-1.5 font-serif text-2xl font-bold text-white sm:text-3xl"

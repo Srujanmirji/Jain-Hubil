@@ -19,13 +19,9 @@ export default async function CommitteesPage() {
     <>
       {/* Deep Navy Editorial Header */}
       <section className="relative overflow-hidden bg-jain-navy py-16 text-white lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-jain-bright/25 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="down" distance={14}>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-jain-cta">
+            <p className="inline-flex items-center gap-2 text-xs font-bold text-jain-cta">
               <Scale className="h-4 w-4" aria-hidden="true" />
               <span>AICTE APH 2024–27 · Student Welfare &amp; Governance</span>
             </p>
@@ -44,7 +40,7 @@ export default async function CommitteesPage() {
             <div className="flex items-start gap-3">
               <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-jain-cta" aria-hidden="true" />
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-jain-cta">
+                <p className="text-xs font-bold text-jain-cta">
                   Zero-Tolerance Anti-Ragging Helpline (24x7 Toll-Free)
                 </p>
                 <p className="mt-1 font-tabular text-lg font-extrabold text-white">

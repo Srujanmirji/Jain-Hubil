@@ -70,7 +70,7 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
   }
 
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <motion.div data-scroll-reveal variants={itemVariants} className={className}>
       {children}
     </motion.div>
   );

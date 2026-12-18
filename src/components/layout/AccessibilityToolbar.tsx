@@ -146,7 +146,7 @@ export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolb
           <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
             <div className="flex items-center gap-2">
               <Accessibility className="h-4 w-4 text-jain-navy" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-wider text-jain-navy">
+              <span className="text-xs font-bold text-jain-navy">
                 Accessibility (GIGW)
               </span>
             </div>
