@@ -48,7 +48,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${jakarta.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-white font-sans text-slate-900 antialiased">
+      <body className="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased">
         <a href="#main-content" className="skip-to-content">
           Skip to Main Content
         </a>

@@ -87,6 +87,14 @@ html.high-contrast aside {
   outline-offset: 2px;
 }
 
+/* GIGW 3.0 Enhanced Focus Ring Mode */
+html.focus-highlight *:focus,
+html.focus-highlight *:focus-visible {
+  outline: 4px solid #F59E0B !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(0, 28, 84, 0.28) !important;
+}
+
 .skip-to-content {
   position: absolute;
   left: -9999px;
