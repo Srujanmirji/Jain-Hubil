@@ -332,7 +332,7 @@ html.focus-highlight *:focus-visible {
 @keyframes jgi-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* Hero: one graded photo, one Night plate that hangs over its lower edge. */
-.jgi-hero { position: relative; display: grid; align-items: end; min-height: clamp(32rem, 80vh, 52rem); isolation: isolate; }
+.jgi-hero { position: relative; display: grid; align-items: end; min-height: clamp(32rem, calc(100svh - 14rem), 52rem); isolation: isolate; } /* 14rem = header + quick-links strip, so both fit in the first screen */
 .jgi-hero-photo { position: absolute; inset: 0; z-index: -1; background: var(--jain-navy); overflow: hidden; }
 .jgi-hero-photo img {
   object-fit: cover;
@@ -388,21 +388,27 @@ html.focus-highlight *:focus-visible {
 .jgi-hero-plate .jgi-eyebrow, .jgi-chapter-night .jgi-eyebrow { color: rgba(255,255,255,.88); }
 
 
-/* Intake strip sits under the plate's overhang. */
-.jgi-quick { background: var(--jain-bone); padding-top: 2rem; border-bottom: 1px solid var(--jain-border); }
-.jgi-quick ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--jain-border); }
-.jgi-quick li + li { border-inline-start: 1px solid var(--jain-border); }
+/* Intake strip: a Night bar attached to the photo, so hero and strip read as one unit. */
+.jgi-quick { background: var(--jain-navy); color: white; }
+.jgi-quick ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.jgi-quick li + li { border-inline-start: 1px solid rgba(255, 255, 255, .16); }
 .jgi-quick a {
   display: flex;
   align-items: center;
   gap: .85rem;
-  min-height: 64px;
+  min-height: 72px;
   padding: .75rem 1rem;
   font-weight: 650;
-  color: var(--jain-navy);
+  color: white;
+  text-decoration: underline transparent;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 2px;
+  transition: background-color 150ms ease, text-decoration-color 150ms ease;
 }
-.jgi-quick a:hover { background: var(--jain-ice); text-decoration: underline; text-underline-offset: .25em; }
-.jgi-quick svg { flex: none; color: var(--jain-royal); }
+.jgi-quick a:hover { background: rgba(255, 255, 255, .07); text-decoration-color: var(--jain-cta); }
+.jgi-quick svg { flex: none; color: var(--jain-cta); }
+/* The strip already separates the hero from chapter two, so the chapter needs less air above it. */
+.jgi-quick + .jgi-chapter { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
 
 /* Chapters: the home page reads as six numbered semesters. */
 .jgi-chapter { padding-block: clamp(3.5rem, 8vw, 7.5rem); }
@@ -493,7 +499,7 @@ html.focus-highlight *:focus-visible {
   .jgi-c-5, .jgi-c-6, .jgi-c-7 { grid-column: auto; }
   .jgi-quick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jgi-quick li:nth-child(3) { border-inline-start: none; }
-  .jgi-quick li:nth-child(n+3) { border-top: 1px solid var(--jain-border); }
+  .jgi-quick li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .16); }
   .jgi-mosaic { grid-template-columns: 1fr; }
   .jgi-mosaic > div:first-child { grid-row: auto; }
   .jgi-mosaic .jgi-editorial-photo { aspect-ratio: 3 / 2; flex: none; }
@@ -505,7 +511,6 @@ html.focus-highlight *:focus-visible {
   }
   .jgi-hero-plate { margin-bottom: 4.5rem; }
   .jgi-carousel { bottom: 1rem; right: 1rem; }
-  .jgi-quick { padding-top: 1.5rem; }
   .jgi-split { grid-template-columns: 1fr; }
 }
 
@@ -547,7 +552,7 @@ html.high-contrast .jgi-site :where(*):not(svg, svg *) {
   color: white !important;
   border-color: currentColor;
 }
-html.high-contrast .jgi-site :where([class*="bg-"], .jgi-utility, .jgi-menu-panel, .jgi-menu-cta, .jgi-mobile-nav, .jgi-carousel, .jgi-hero-plate, .jgi-chapter-night, .jgi-thread-label, .jgi-accessibility-panel, .jgi-search, .jgi-button) {
+html.high-contrast .jgi-site :where([class*="bg-"], .jgi-utility, .jgi-menu-panel, .jgi-menu-cta, .jgi-mobile-nav, .jgi-carousel, .jgi-hero-plate, .jgi-quick, .jgi-chapter-night, .jgi-thread-label, .jgi-accessibility-panel, .jgi-search, .jgi-button) {
   background-color: black !important;
 }
 html.high-contrast .jgi-site :is(a, button, summary):not([disabled]) {
