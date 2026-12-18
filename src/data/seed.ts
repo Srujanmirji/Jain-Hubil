@@ -1731,13 +1731,13 @@ export const SEED_DATA: SeedData = {
   noticesEvents: [
     {
       id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01',
-      title: 'BBA Admissions 2025–26 Open at Vidyanagar Campus, Hubli',
+      title: '2025–26 BBA admissions notice',
       type: 'notice',
       date: '2025-05-01',
       summary:
-        'Applications are open for the 3-Year (6-Semester) BBA programme affiliated to Karnatak University, Dharwad with 5 Value Enhancement Programmes.',
+        'Archived notice from the 2025–26 intake. See the admissions page for current enquiries.',
       link_url: '/admissions',
-      is_pinned: true,
+      is_pinned: false,
       is_active: true,
     },
     {

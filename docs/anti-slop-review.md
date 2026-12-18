@@ -8,6 +8,7 @@ This pass uses [Hallmark](https://github.com/Nutlope/hallmark) at commit `04977e
 | Decorative glows, tracked capitals and repeated section labels made unrelated pages look alike. | Public pages use plainer labels, simpler headers and the existing JAIN Blue palette. |
 | Career figures implied a measured mentoring rate. Sample testimonials looked like attributed quotes. | The public site removes the old seed claims and sample quotes. Staff can publish placement information and real testimonials through the existing CMS. |
 | Fallback records exposed staff publishing instructions. | Missing documents and figures use public-facing availability labels. |
+| The homepage promoted a past admissions cycle. | The 2025–26 notice is archived and the hero only displays an explicitly pinned notice. |
 | Scroll reveals could hide content when scripts were disabled. | The content remains visible with scripting off or reduced motion requested. |
 
 ## Repeat the check

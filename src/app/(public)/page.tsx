@@ -30,7 +30,7 @@ export default async function HomePage() {
     getNoticesEvents(),
   ]);
 
-  const pinnedNotice = notices.find((n) => n.is_pinned) ?? notices[0];
+  const pinnedNotice = notices.find((notice) => notice.is_pinned);
 
   return (
     <>

@@ -96,8 +96,9 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
 
       // Notices section
       expect(
-        screen.getAllByText(/BBA Admissions 2025–26 Open at Vidyanagar Campus, Hubli/i).length,
+        screen.getAllByText(/2025–26 BBA admissions notice/i).length,
       ).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByText(/2025–26 Open/i)).not.toBeInTheDocument();
 
       // Strictly 100% BBA only — zero mentions of PUC or B.Com
       const fullText = container.textContent ?? '';
