@@ -1,12 +1,55 @@
-export default function HomePage() {
+import type { Metadata } from 'next';
+import {
+  getFaculty,
+  getGalleryAlbums,
+  getNoticesEvents,
+  getPlacements,
+  getSiteSettings,
+} from '@/lib/data';
+import { HeroSection } from '@/components/home/HeroSection';
+import { TrustStrip } from '@/components/home/TrustStrip';
+import { BbaHighlights } from '@/components/home/BbaHighlights';
+import { PlacementsPreview } from '@/components/home/PlacementsPreview';
+import { FacultyPreview } from '@/components/home/FacultyPreview';
+import { CampusBento } from '@/components/home/CampusBento';
+import { AdmissionsFunnel } from '@/components/home/AdmissionsFunnel';
+import { NoticesSection } from '@/components/home/NoticesSection';
+
+export const metadata: Metadata = {
+  title: 'JAIN College, Hubli — BBA Programme | Vidyanagar Campus',
+  description:
+    'Official website of JAIN College, Hubli (Vidyanagar Campus) offering the 3-Year Bachelor of Business Administration (BBA) affiliated to Karnatak University, Dharwad and recognised by Govt. of Karnataka & AICTE.',
+};
+
+export default async function HomePage() {
+  const [settings, faculty, placements, galleryAlbums, notices] = await Promise.all([
+    getSiteSettings(),
+    getFaculty(),
+    getPlacements(),
+    getGalleryAlbums(),
+    getNoticesEvents(),
+  ]);
+
+  const pinnedNotice = notices.find((n) => n.is_pinned) ?? notices[0];
+
   return (
-    <section className="flex min-h-[70vh] flex-col items-center justify-center bg-jain-ice p-8 text-center">
-      <h1 className="font-serif text-4xl font-bold text-jain-navy">
-        JAIN College, Hubli — BBA
-      </h1>
-      <p className="mt-4 max-w-xl text-slate-700">
-        Bachelor of Business Administration (BBA) — Affiliated to Karnatak University, Dharwad.
-      </p>
-    </section>
+    <>
+      <HeroSection
+        hero={settings.hero}
+        stats={settings.stats}
+        pinnedNotice={pinnedNotice}
+      />
+      <TrustStrip institution={settings.institution} />
+      <BbaHighlights bbaContent={settings.bba_content} />
+      <PlacementsPreview
+        placementsContent={settings.placements_content}
+        stats={placements.stats}
+        recruiters={placements.recruiters}
+      />
+      <FacultyPreview faculty={faculty} />
+      <CampusBento albums={galleryAlbums} />
+      <AdmissionsFunnel admissions={settings.admissions} />
+      <NoticesSection notices={notices} />
+    </>
   );
 }
