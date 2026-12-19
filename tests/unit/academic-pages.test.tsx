@@ -114,7 +114,7 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
       expect(screen.queryByText(/Community Health Camps by NSS Unit/i)).not.toBeInTheDocument();
 
       // Open photo in lightbox
-      const photoButtons = screen.getAllByRole('button', { name: /Open photo:/i });
+      const photoButtons = screen.getAllByRole('button', { name: /^View (?:\d+ )?photos?:/i });
       expect(photoButtons.length).toBeGreaterThan(0);
       fireEvent.click(photoButtons[0]);
 

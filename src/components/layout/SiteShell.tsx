@@ -56,9 +56,7 @@ export function SiteShell({ settings, children }: SiteShellProps) {
           brochureUrl={settings.institution.brochureUrl}
         />
 
-        <main id="main-content" tabIndex={-1} className="jgi-public flex-1">
-          {children}
-        </main>
+        {children}
 
         <Footer
           institution={settings.institution}

@@ -131,6 +131,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                     sort_order: 1,
                   },
                 ];
+          const photoAction = photos.length === 1 ? 'View photo' : `View ${photos.length} photos`;
 
           return (
             <article
@@ -168,7 +169,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                       triggerRef.current = event.currentTarget;
                       setLightbox({ albumTitle: album.title, photos, index: idx });
                     }}
-                    aria-label={`Open photo: ${photo.caption || album.title}`}
+                    aria-label={`${photoAction}: ${album.title}`}
                     className="group relative aspect-[4/3] overflow-hidden border border-slate-200 bg-jain-ice text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
                   >
                     <Image
@@ -179,7 +180,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                       className="object-cover transition duration-300 group-hover:scale-105"
                     />
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-jain-navy px-2 py-1 text-xs text-white">
-                      <Expand className="h-3.5 w-3.5" /> {photos.length === 1 ? 'View photo' : `View ${photos.length} photos`}
+                      <Expand className="h-3.5 w-3.5" /> {photoAction}
                     </span>
                   </button>
                 ))}

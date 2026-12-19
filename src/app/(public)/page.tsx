@@ -16,7 +16,6 @@ import {
   getSiteSettings,
 } from '@/lib/data';
 import { HeroSection } from '@/components/home/HeroSection';
-import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
 import { Reveal } from '@/components/motion/Reveal';
 
 export const metadata: Metadata = {
@@ -93,21 +92,15 @@ export default async function HomePage() {
             </p>
             <ul className="jgi-facts">
               <li>
-                <strong>
-                  <AnimatedCounter value={3} />
-                </strong>
+                <strong>3</strong>
                 <span>Years</span>
               </li>
               <li>
-                <strong>
-                  <AnimatedCounter value={6} />
-                </strong>
+                <strong>6</strong>
                 <span>Semesters</span>
               </li>
               <li>
-                <strong>
-                  <AnimatedCounter value={bba.valueEnhancementPrograms.length} />
-                </strong>
+                <strong>{bba.valueEnhancementPrograms.length}</strong>
                 <span>Value Enhancement Programmes</span>
               </li>
             </ul>
