@@ -1,5 +1,7 @@
 'use client';
 
+import { useRecordDeletion } from '@/components/admin/useRecordDeletion';
+
 import { RecordPagination, RecordSearch, useRecordPage } from './RecordPagination';
 
 import { useEffect, useState } from 'react';
@@ -40,6 +42,7 @@ export function GalleryManager({
 }: {
   onMessage: (msg: { type: 'success' | 'error'; text: string }) => void;
 }) {
+  const { confirmation, requestDeletion } = useRecordDeletion();
   const [albums, setAlbums] = useState<GalleryAlbum[]>([]);
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(null);
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
@@ -153,7 +156,6 @@ export function GalleryManager({
   }
 
   async function handleDeleteAlbum(id: string) {
-    if (!window.confirm('Delete this album and all its photos?')) return;
     const supabase = createBrowserSupabaseClient();
     const { error } = await supabase.from('gallery_albums').delete().eq('id', id);
     if (error) {
@@ -162,6 +164,7 @@ export function GalleryManager({
     }
     await triggerRevalidate(['/campus-life', '/']);
     await loadAlbums();
+    onMessage({ type: 'success', text: 'Gallery album removed.' });
   }
 
   async function handleDeletePhoto(id: string) {
@@ -174,6 +177,7 @@ export function GalleryManager({
     }
     await triggerRevalidate(['/campus-life', '/']);
     await loadPhotos(selectedAlbumId);
+    onMessage({ type: 'success', text: 'Photo removed.' });
   }
 
   const albumQuery = albumSearch.trim().toLowerCase();
@@ -182,6 +186,7 @@ export function GalleryManager({
 
   return (
     <div className="space-y-6">
+      {confirmation}
       <details className="jgi-admin-create"><summary>Create gallery album</summary>
       <form
         onSubmit={handleCreateAlbum}
@@ -257,7 +262,7 @@ export function GalleryManager({
               </button>
               <button
                 type="button"
-                onClick={() => void handleDeleteAlbum(album.id)}
+                onClick={(event) => requestDeletion(event, { label: album.title, consequence: 'The album and its photo records will be removed from the campus gallery.', remove: () => handleDeleteAlbum(album.id) })}
                 className="p-1.5 text-red-600 hover:bg-red-50"
                 aria-label={`Delete ${album.title}`}
               >
@@ -312,7 +317,7 @@ export function GalleryManager({
                       </p>
                       <button
                         type="button"
-                        onClick={() => void handleDeletePhoto(photo.id)}
+                        onClick={(event) => requestDeletion(event, { label: photo.caption || 'this photo', consequence: 'The photo will be removed from its album.', remove: () => handleDeletePhoto(photo.id) })}
                         className="text-red-600 hover:text-red-700"
                         aria-label="Delete photo"
                       >
@@ -340,6 +345,7 @@ export function NoticesManager({
 }: {
   onMessage: (msg: { type: 'success' | 'error'; text: string }) => void;
 }) {
+  const { confirmation, requestDeletion } = useRecordDeletion();
   const [items, setItems] = useState<NoticeEvent[]>([]);
   const [noticeSearch, setNoticeSearch] = useState('');
   const [noticeLoading, setNoticeLoading] = useState(true);
@@ -403,12 +409,14 @@ export function NoticesManager({
     }
     await triggerRevalidate(['/', '/campus-life', '/admissions']);
     await loadNotices();
+    onMessage({ type: 'success', text: 'Notice or event removed.' });
   }
 
   const noticeQuery = noticeSearch.trim().toLowerCase();
   const noticePage = useRecordPage(items.filter((item) => item.title.toLowerCase().includes(noticeQuery)), noticeQuery);
   return (
     <div className="space-y-6">
+      {confirmation}
       <details className="jgi-admin-create"><summary>Create notice or event</summary>
       <form
         onSubmit={handleAdd}
@@ -524,7 +532,7 @@ export function NoticesManager({
             </div>
             <button
               type="button"
-              onClick={() => void handleDelete(item.id)}
+              onClick={(event) => requestDeletion(event, { label: item.title, consequence: 'The notice or event will be removed from the public website.', remove: () => handleDelete(item.id) })}
               className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
               aria-label={`Delete ${item.title}`}
             >
@@ -543,6 +551,7 @@ export function PlacementsManager({
 }: {
   onMessage: (msg: { type: 'success' | 'error'; text: string }) => void;
 }) {
+  const { confirmation, requestDeletion } = useRecordDeletion();
   const [recruiters, setRecruiters] = useState<Recruiter[]>([]);
   const [stats, setStats] = useState<PlacementStat[]>([]);
 
@@ -616,6 +625,7 @@ export function PlacementsManager({
     }
     await triggerRevalidate(['/placements', '/']);
     await loadAll();
+    onMessage({ type: 'success', text: 'Recruiter removed.' });
   }
 
   async function handleAddStat(e: React.FormEvent<HTMLFormElement>) {
@@ -651,10 +661,12 @@ export function PlacementsManager({
     }
     await triggerRevalidate(['/placements', '/']);
     await loadAll();
+    onMessage({ type: 'success', text: 'Placement statistic removed.' });
   }
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
+      {confirmation}
       {/* Recruiters */}
       <div className="space-y-4">
         <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-jain-navy">
@@ -710,7 +722,7 @@ export function PlacementsManager({
               </div>
               <button
                 type="button"
-                onClick={() => void handleDeleteRecruiter(r.id)}
+                onClick={(event) => requestDeletion(event, { label: r.name, consequence: 'The recruiter record will be removed from the placements page.', remove: () => handleDeleteRecruiter(r.id) })}
                 className="rounded p-1 text-red-600 hover:bg-red-50"
                 aria-label={`Delete ${r.name}`}
               >
@@ -783,7 +795,7 @@ export function PlacementsManager({
               </div>
               <button
                 type="button"
-                onClick={() => void handleDeleteStat(s.id)}
+                onClick={(event) => requestDeletion(event, { label: s.label, consequence: 'The statistic will be removed from the placements page.', remove: () => handleDeleteStat(s.id) })}
                 className="rounded p-1 text-red-600 hover:bg-red-50"
                 aria-label={`Delete ${s.label}`}
               >

@@ -61,12 +61,12 @@ export function SemesterCurriculum({
             className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-jain-navy px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
           >
             <Download className="h-4 w-4 text-white" aria-hidden="true" />
-            <span>Download Official Syllabus PDF</span>
+            <span>Official syllabus{syllabusDoc.academic_year ? ` (${syllabusDoc.academic_year})` : ''} (PDF)</span>
           </a>
         ) : (
           <span className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900">
             <FileClock className="h-4 w-4 text-amber-700" aria-hidden="true" />
-            <span>KUD syllabus PDF awaiting publication</span>
+            <span>Official syllabus awaiting publication. <a href="/admissions#enquiry-form" className="underline">Ask admissions</a>.</span>
           </span>
         )}
       </div>

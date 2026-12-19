@@ -1,5 +1,7 @@
 'use client';
 
+import { useRecordDeletion } from '@/components/admin/useRecordDeletion';
+
 import { RecordPagination, RecordSearch, useRecordPage } from '@/components/admin/RecordPagination';
 
 import { useEffect, useState } from 'react';
@@ -62,6 +64,7 @@ const LABEL_CLASS =
   'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
 
 export default function AdminFacultyPage() {
+  const { confirmation, requestDeletion } = useRecordDeletion();
   const [faculty, setFaculty] = useState<FacultyMember[]>([]);
   const [search, setSearch] = useState('');
   const [readFailed, setReadFailed] = useState(false);
@@ -218,7 +221,6 @@ export default function AdminFacultyPage() {
   }
 
   async function handleDelete(member: FacultyMember) {
-    if (!window.confirm(`Delete faculty profile for "${member.name}"?`)) return;
     try {
       const supabase = createBrowserSupabaseClient();
       const { error } = await supabase
@@ -245,6 +247,7 @@ export default function AdminFacultyPage() {
 
   return (
     <div className="space-y-6">
+      {confirmation}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-serif text-3xl font-bold text-jain-navy">Faculty management</h1>
@@ -261,7 +264,7 @@ export default function AdminFacultyPage() {
 
       {feedback && (
         <div
-          role="status"
+          role={feedback.type === 'error' ? 'alert' : 'status'}
           className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
@@ -477,7 +480,7 @@ export default function AdminFacultyPage() {
 
       <RecordSearch label="Search faculty" value={search} onChange={setSearch} />
       <div className="overflow-hidden border border-slate-200 bg-white ">
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Faculty records table">
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
             <thead className="bg-jain-ice text-xs font-semibold uppercase tracking-wider text-jain-navy">
               <tr>
@@ -586,7 +589,7 @@ export default function AdminFacultyPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => void handleDelete(member)}
+                          onClick={(event) => requestDeletion(event, { label: member.name, consequence: 'The faculty profile will be removed from the public directory.', remove: () => handleDelete(member) })}
                           className="border border-slate-200 p-1.5 text-slate-600 hover:border-red-300 hover:text-red-600"
                           aria-label={`Delete ${member.name}`}
                         >

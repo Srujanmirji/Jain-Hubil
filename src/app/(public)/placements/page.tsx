@@ -68,7 +68,7 @@ export default async function PlacementsPage() {
           </h2>
           {!stats.length && (
             <p className="mt-4 text-jain-muted">
-              No placement records have been published.
+              Placement figures are awaiting publication. <Link className="underline" href="/contact">Contact the placement team</Link> for current information.
             </p>
           )}
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -109,7 +109,7 @@ export default async function PlacementsPage() {
 
           {recruiters.length === 0 && (
             <p className="mt-4 text-sm text-jain-muted">
-              A recruiter list is awaiting publication.
+              The recruiter list is awaiting publication. <Link className="underline" href="/contact">Ask about recent recruitment drives</Link>.
             </p>
           )}
           {recruiters.length > 0 && (

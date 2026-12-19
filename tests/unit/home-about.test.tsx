@@ -31,9 +31,9 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       expect(screen.getByRole('heading', { level: 1, name: 'BBA at JAIN College, Hubli' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Apply Now' })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Download Brochure' })).toHaveAttribute(
-        'href', SEED_DATA.siteSettings.institution.brochureUrl,
+      expect(screen.getByRole('link', { name: 'Ask about admissions' })).toHaveAttribute('href', '/admissions#enquiry-form');
+      expect(screen.getByRole('link', { name: 'Brochure and calendar' })).toHaveAttribute(
+        'href', '/admissions#brochure-calendar',
       );
       expect(within(screen.getByRole('navigation', { name: 'Popular college resources' })).getByRole('link', { name: 'Mandatory Disclosure' })).toHaveAttribute('href', '/mandatory-disclosure');
       expect(screen.getByRole('heading', { name: 'Discover the BBA programme' })).toBeInTheDocument();
@@ -41,6 +41,9 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       expect(screen.queryByText(/100% Mentoring/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/2025–26 Open/i)).not.toBeInTheDocument();
       expect(screen.getByRole('heading', { name: 'Value Enhancement Programmes' })).toBeInTheDocument();
+      expect([...container.querySelectorAll('.jgi-vep-list li')].map((item) => item.textContent)).toEqual([
+        'Business Analytics', 'AI', 'Advanced Excel',
+      ]);
       expect(screen.getByText(/Maya Kulhalli/i)).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'Browse the photo gallery' })).toHaveAttribute('href', '/campus-life#gallery');
 

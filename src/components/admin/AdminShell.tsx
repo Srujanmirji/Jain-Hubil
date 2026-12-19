@@ -39,6 +39,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const mobileDialog = useRef<HTMLDialogElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
+  const manualSignOut = useRef(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -50,11 +51,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [revalidating, setRevalidating] = useState(false);
   const [cacheNotice, setCacheNotice] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (pathname.startsWith('/admin/login') || !isSupabaseConfigured()) return;
+    const { data } = createBrowserSupabaseClient().auth.onAuthStateChange((event) => {
+      if (event !== 'SIGNED_OUT' || manualSignOut.current) return;
+      const params = new URLSearchParams({ expired: '1', next: pathname });
+      router.replace(`/admin/login?${params}`);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [pathname, router]);
+
   if (pathname === '/admin/login' || pathname.startsWith('/admin/login/')) {
     return <>{children}</>;
   }
 
   async function handleSignOut() {
+    manualSignOut.current = true;
     setSigningOut(true);
     try {
       if (isSupabaseConfigured()) {
@@ -144,7 +156,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           className="flex w-full items-center gap-2.5 border border-white/15 px-3 py-2 text-xs font-medium text-blue-100 transition hover:bg-white/10 disabled:opacity-60"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${revalidating ? 'animate-spin' : ''}`} />
-          <span>{revalidating ? 'Refreshing Cache…' : 'Refresh Live Site Cache'}</span>
+          <span>{revalidating ? 'Refreshing website…' : 'Refresh public pages'}</span>
         </button>
         <Link
           href="/"

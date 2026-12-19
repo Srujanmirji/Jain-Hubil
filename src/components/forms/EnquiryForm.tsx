@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { AdmissionsContact } from '@/components/forms/AdmissionsContact';
 import { CheckCircle2, Loader2, PhoneCall, Send } from 'lucide-react';
 import type { InstitutionSettings } from '@/types/database';
 
@@ -117,8 +118,8 @@ export function EnquiryForm({
             Enquiry Submitted Successfully
           </h4>
           <p className="mt-2 text-sm text-slate-700">
-            Thank you for reaching out to {institution.name}. Our BBA Admissions Desk will contact
-            you shortly during campus hours ({institution.visitingHours}).
+            Admissions will use your contact details to discuss the next application step.
+            <br /><AdmissionsContact institution={institution} /> if you would like to follow up.
           </p>
           <button
             type="button"
@@ -278,7 +279,7 @@ export function EnquiryForm({
           <p className="flex items-center justify-center gap-2 pt-1 text-xs text-slate-500">
             <PhoneCall className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
             <span className="font-tabular">
-              Direct Admissions Helpline: {institution.admissionsPhones.join(' · ')}
+              <AdmissionsContact institution={institution} />
             </span>
           </p>
         </form>

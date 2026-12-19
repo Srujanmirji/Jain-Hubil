@@ -13,13 +13,33 @@ import {
   X,
 } from 'lucide-react';
 import { navigation, utilityLinks } from './navigation';
+import { brochureLinkLabel } from '@/lib/document-availability';
 
 interface MainNavbarProps {
   onApplyClick: () => void;
   brochureUrl: string;
 }
 
+const frequentTasks = [
+  ['Fees and refunds', '/admissions#fees'],
+  ['Report a grievance', '/grievance'],
+  ['Admissions enquiry', '/admissions#enquiry-form'],
+] as const;
+
+const searchAliases: Record<string, string> = {
+  complaint: 'grievance',
+  complaints: 'grievance',
+  cost: 'fee',
+  fees: 'fee',
+  admission: 'admissions',
+  application: 'admissions',
+};
+
+const searchWords = (value: string) =>
+  value.toLowerCase().match(/[a-z0-9]+/g)?.map((word) => searchAliases[word] ?? word) ?? [];
+
 const searchEntries = [
+  ...frequentTasks,
   ...navigation.flatMap(({ groups }) =>
     groups.flatMap(({ links }) => [...links]),
   ),
@@ -80,9 +100,13 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
   }, [search]);
 
   const term = query.trim().toLowerCase();
-  const results = term
-    ? searchEntries.filter(([label]) => label.toLowerCase().includes(term))
-    : [];
+  const words = searchWords(term);
+  const matching = words.length ? searchEntries.filter(([label]) => {
+    const labelWords = searchWords(label);
+    return words.every((word) => labelWords.some((candidate) => candidate.startsWith(word)));
+  }) : [];
+  const results = Array.from(new Map(matching.map((entry) => [entry[1], entry])).values());
+  const visibleResults = results.length > 0 ? results : frequentTasks;
 
   return (
     <header
@@ -109,7 +133,6 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
         <Link
           href="/"
           className="jgi-brand"
-          aria-label="JAIN College, Hubli home"
           onClick={close}
         >
           <Image
@@ -191,13 +214,12 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
                           onApplyClick();
                         }}
                       >
-                        Apply for BBA{' '}
+                        Ask about admissions{' '}
                         <ArrowRight size={18} aria-hidden="true" />
                       </button>
-                      <a href={brochureUrl}>
-                        <Download size={19} aria-hidden="true" /> BBA Brochure
-                        (PDF)
-                      </a>
+                      {brochureUrl && <a href={brochureUrl}>
+                        <Download size={19} aria-hidden="true" /> {brochureLinkLabel(brochureUrl)}
+                      </a>}
                     </div>
                   </div>
                 </div>
@@ -228,7 +250,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
               onApplyClick();
             }}
           >
-            Apply Now
+            Ask about admissions
           </button>
           <button
             type="button"
@@ -246,6 +268,11 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
           </button>
         </div>
       </div>
+      <nav className="jgi-wrap jgi-static-nav" aria-label="College pages">
+        {navigation.map(({ name, href }) => <a key={name} href={href}>{name}</a>)}
+        <a href="/admissions#enquiry-form">Ask about admissions</a>
+        <a href="/contact">Contact the college</a>
+      </nav>
       {mobile && (
         <nav
           className="jgi-mobile-nav jgi-wrap"
@@ -281,7 +308,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
               onApplyClick();
             }}
           >
-            Apply Now
+            Ask about admissions
           </button>
         </nav>
       )}
@@ -298,27 +325,25 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try curriculum or admissions"
+            placeholder="Try fees, curriculum or grievance"
           />
           {term && (
             <p role="status">
               {results.length
                 ? `${results.length} results`
-                : 'No matching pages. Try a different search.'}
+                : 'No matching pages. Try one of these common tasks.'}
             </p>
           )}
-          {results.length > 0 && (
-            <ul>
-              {results.map(([label, href]) => (
-                <li key={label}>
-                  <Link href={href} onClick={close}>
-                    {label}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul>
+            {visibleResults.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} onClick={close}>
+                  {label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </header>

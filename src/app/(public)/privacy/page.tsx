@@ -25,9 +25,11 @@ export default function PrivacyPage() {
           <h2>Grievances</h2>
           <p>
             The grievance portal collects the details of your report and any
-            attachment you choose to provide. It issues a reference number for
-            tracking. Keep that reference number private and share only
-            information relevant to your report.
+            attachment you choose to provide. The Student Grievance Redressal
+            Committee can review the report and its files. The public tracker
+            shows the status and any resolution note. Keep the reference number
+            private, and remove identifying details from the report and files
+            if you submit anonymously.
           </p>
           <Link className="jgi-text-link" href="/grievance">
             View grievance confidentiality guidance

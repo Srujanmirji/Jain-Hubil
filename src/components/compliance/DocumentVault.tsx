@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { Download, FileClock, FileText, Search } from 'lucide-react';
+import Link from 'next/link';
+import { isPublishedDocument } from '@/lib/document-availability';
 import type { DocumentCategory, DocumentRecord } from '@/types/database';
 
 export interface DocumentVaultProps {
@@ -38,17 +40,23 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
   const [selectedCategory, setSelectedCategory] = useState<
     DocumentCategory | 'all'
   >('all');
+  const [availability, setAvailability] = useState<'published' | 'pending'>('published');
+  const publishedCount = documents.filter(isPublishedDocument).length;
+  const availableDocuments = useMemo(
+    () => documents.filter((doc) => isPublishedDocument(doc) === (availability === 'published')),
+    [documents, availability],
+  );
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('');
   const years = [
-    ...new Set(documents.map((doc) => doc.academic_year).filter(Boolean)),
+    ...new Set(availableDocuments.map((doc) => doc.academic_year).filter(Boolean)),
   ]
     .sort()
     .reverse();
 
   const filteredDocs = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return documents.filter((doc) => {
+    return availableDocuments.filter((doc) => {
       if (year && doc.academic_year !== year) return false;
       if (selectedCategory !== 'all' && doc.category !== selectedCategory) {
         return false;
@@ -61,11 +69,30 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
         (doc.notes?.toLowerCase().includes(normalizedQuery) ?? false)
       );
     });
-  }, [documents, selectedCategory, query, year]);
+  }, [availableDocuments, selectedCategory, query, year]);
 
   return (
     <div className="space-y-6">
-      {/* Search + Category Controls */}
+      <div className="flex flex-wrap gap-3" role="group" aria-label="Document availability">
+        {(['published', 'pending'] as const).map((status) => (
+          <button
+            key={status}
+            type="button"
+            aria-pressed={availability === status}
+            className="jgi-filter-button"
+            onClick={() => {
+              setAvailability(status);
+              setSelectedCategory('all');
+              setYear('');
+            }}
+          >
+            {status === 'published' ? `Published files (${publishedCount})` : `Awaiting publication (${documents.length - publishedCount})`}
+          </button>
+        ))}
+      </div>
+      <p className="text-sm">
+        Need a file that isn’t available? <Link href="/contact" className="underline">Contact the college office</Link>.
+      </p>
       <div className="flex flex-col gap-4 rounded-2xl border border-jain-blue/15 bg-white p-5 shadow-xs">
         <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
           <div>
@@ -120,8 +147,8 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
             const isActive = selectedCategory === category;
             const count =
               category === 'all'
-                ? documents.length
-                : documents.filter((d) => d.category === category).length;
+                ? availableDocuments.length
+                : availableDocuments.filter((d) => d.category === category).length;
             return (
               <button
                 key={category}
@@ -157,7 +184,7 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
             className="mx-auto h-8 w-8 text-slate-400"
             aria-hidden="true"
           />
-          <p className="mt-2 text-sm font-semibold text-jain-navy">
+          <p role="status" className="mt-2 text-sm font-semibold text-jain-navy">
             No matching documents found
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -168,8 +195,7 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
       ) : (
         <div className="divide-y divide-jain-border border-y border-jain-border">
           {filteredDocs.map((doc) => {
-            const isPublished =
-              doc.status === 'published' && Boolean(doc.file_url);
+            const isPublished = isPublishedDocument(doc);
             return (
               <article
                 key={doc.id}

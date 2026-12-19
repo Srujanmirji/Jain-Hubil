@@ -313,15 +313,18 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                     Submit an Official Grievance
                   </h2>
                   <p className="mt-1 text-xs text-slate-600">
-                    Handled confidentially by the SGRC under AICTE APH 2024–27 norms.
+                    The Student Grievance Redressal Committee (SGRC) reviews your report and any file you attach.
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-jain-ice px-3 py-1 text-xs font-semibold text-jain-royal">
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Private &amp; Encrypted</span>
+                  <span>Reviewed by the SGRC</span>
                 </span>
               </div>
 
+              {form.is_anonymous && (
+                <p className="text-sm text-jain-navy">For anonymity, leave identifying information out of the subject and description.</p>
+              )}
               {formError && (
                 <div
                   role="alert"
@@ -531,7 +534,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                 <div className="mt-1.5 flex items-center gap-3 border border-dashed border-slate-300 bg-slate-50 p-3.5">
                   <FileUp className="h-5 w-5 shrink-0 text-jain-blue" aria-hidden="true" />
                   <input
-                    id="grievance-attachment"
+                    id="grievance-attachment" aria-describedby={form.is_anonymous ? 'grievance-anonymous-file' : undefined}
                     name="attachment"
                     type="file"
                     accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
@@ -539,6 +542,11 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                     className="block w-full text-xs text-slate-700 file:mr-3 file:border-0 file:bg-jain-navy file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-jain-royal"
                   />
                 </div>
+                {form.is_anonymous && (
+                  <p id="grievance-anonymous-file" className="mt-2 text-sm">
+                    Before uploading, remove your name, roll number, contact details and other identifying information from the file and its filename.
+                  </p>
+                )}
               </div>
 
               <button

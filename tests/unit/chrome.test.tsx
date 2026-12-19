@@ -144,7 +144,7 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
   });
 
   describe('EnquiryDrawer & SiteShell', () => {
-    it('does not auto-open EnquiryDrawer on load, opens via Apply Now, and closes on Escape', () => {
+    it('does not auto-open EnquiryDrawer on load, opens via Ask about admissions, and closes on Escape', () => {
       render(
         <SiteShell settings={SEED_DATA.siteSettings}>
           <h1>BBA Home</h1>
@@ -153,7 +153,7 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
 
       expect(screen.queryByRole('dialog', { name: /BBA Admissions Enquiry/i })).not.toBeInTheDocument();
 
-      const applyButtons = screen.getAllByRole('button', { name: /Apply Now/i });
+      const applyButtons = screen.getAllByRole('button', { name: /^Ask about admissions$/i });
       fireEvent.click(applyButtons[0]);
 
       expect(screen.getByRole('dialog', { name: /BBA Admissions Enquiry/i })).toBeInTheDocument();

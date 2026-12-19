@@ -1,5 +1,7 @@
 'use client';
 
+import { useRecordDeletion } from '@/components/admin/useRecordDeletion';
+
 import { RecordPagination, RecordSearch, useRecordPage } from '@/components/admin/RecordPagination';
 
 import { useEffect, useState } from 'react';
@@ -37,6 +39,7 @@ const LABEL_CLASS =
   'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
 
 export default function AdminDocumentsPage() {
+  const { confirmation, requestDeletion } = useRecordDeletion();
   const [docs, setDocs] = useState<DocumentRecord[]>([]);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [readFailed, setReadFailed] = useState(false);
@@ -166,7 +169,6 @@ export default function AdminDocumentsPage() {
   }
 
   async function handleDelete(doc: DocumentRecord) {
-    if (!window.confirm(`Delete document "${doc.title}"?`)) return;
     const supabase = createBrowserSupabaseClient();
     const { error } = await supabase.from('documents').delete().eq('id', doc.id);
     if (error) {
@@ -199,6 +201,7 @@ export default function AdminDocumentsPage() {
 
   return (
     <div className="space-y-6">
+      {confirmation}
       <div className="jgi-admin-heading">
         <h1>Compliance documents</h1>
         <button type="button" className="jgi-admin-secondary" aria-expanded={uploadOpen}
@@ -209,7 +212,7 @@ export default function AdminDocumentsPage() {
 
       {feedback && (
         <div
-          role="status"
+          role={feedback.type === 'error' ? 'alert' : 'status'}
           className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
@@ -324,7 +327,7 @@ export default function AdminDocumentsPage() {
       </div>
 
       <div className="overflow-hidden border border-slate-200 bg-white ">
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Document records table">
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
             <thead className="bg-jain-ice text-xs font-semibold uppercase tracking-wider text-jain-navy">
               <tr>
@@ -415,7 +418,7 @@ export default function AdminDocumentsPage() {
                         </label>
                         <button
                           type="button"
-                          onClick={() => void handleDelete(doc)}
+                          onClick={(event) => requestDeletion(event, { label: doc.title, consequence: 'The document will be removed from the public register.', remove: () => handleDelete(doc) })}
                           className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                           aria-label={`Delete ${doc.title}`}
                         >

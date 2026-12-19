@@ -375,6 +375,11 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(
         screen.queryByText(/Audited Financial Statements/i),
       ).not.toBeInTheDocument();
+
+      fireEvent.change(searchInput, { target: { value: '' } });
+      fireEvent.click(screen.getByRole('button', { name: /^Awaiting publication/ }));
+      expect(screen.getByText(/Audited Financial Statements/i)).toBeInTheDocument();
+      expect(screen.queryByText(/BBA Institutional Brochure/i)).not.toBeInTheDocument();
     });
 
     it('renders Committees page and switches between all 5 statutory cells with Anti-Ragging helpline', async () => {
