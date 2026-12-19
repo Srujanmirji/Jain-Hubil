@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { brochureLinkLabel } from '@/lib/document-availability';
 import { AccessibilityToolbar } from './AccessibilityToolbar';
 import {
   Clock,
@@ -215,7 +216,7 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                     className="inline-flex items-center gap-1.5 text-blue-100 hover:text-white hover:underline"
                   >
                     <Download className="h-3.5 w-3.5 shrink-0 text-jain-ice" aria-hidden="true" />
-                    <span>Download BBA Brochure (PDF)</span>
+                    <span>{brochureLinkLabel(institution.brochureUrl)}</span>
                   </a>
                 )}
               </div>
@@ -227,14 +228,14 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                     onClick={onApplyClick}
                     className="w-full bg-jain-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-jain-royal cursor-pointer"
                   >
-                    Enquire for BBA Admissions
+                    Ask about admissions
                   </button>
                 ) : (
                   <Link
                     href="/admissions"
                     className="block w-full bg-jain-blue px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-jain-royal"
                   >
-                    Enquire for BBA Admissions
+                    Ask about admissions
                   </Link>
                 )}
               </div>

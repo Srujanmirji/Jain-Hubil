@@ -69,6 +69,9 @@ function AdminLoginForm() {
       <div className="jgi-login-form">
         <h1 className="jgi-page-title">Staff sign-in</h1>
         <p>Sign in with your college staff account.</p>
+        {params.get('expired') === '1' && (
+          <p role="status" className="jgi-login-status">Your session ended. Sign in again to return to your workspace.</p>
+        )}
         {!configured && (
           <p role="status" className="jgi-login-status">
             {unavailable}

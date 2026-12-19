@@ -1,3 +1,4 @@
+import { CURRENT_VALUE_ENHANCEMENT_PROGRAMMES } from './value-enhancement';
 import type { SeedData } from '@/types/database';
 
 const COMMITTEE_IDS = {
@@ -233,7 +234,7 @@ export const SEED_DATA: SeedData = {
     },
     stats: [
       { label: 'Duration', value: '3 years', sublabel: '6 semesters' },
-      { label: 'Value enhancement', value: '5 programmes', sublabel: 'Includes stock market operations and digital marketing' },
+      { label: 'Value enhancement', value: '3 programmes', sublabel: 'Business Analytics, AI and Advanced Excel' },
       { label: 'Career support', value: 'Placement and internship guidance', sublabel: '' },
     ],
     fees: {
@@ -259,7 +260,7 @@ export const SEED_DATA: SeedData = {
           year1: 'Not published',
           year2: 'Not published',
           year3: 'Not published',
-          notes: 'Covers 5 integrated BBA Value Enhancement Programmes',
+          notes: 'Covers the BBA Value Enhancement Programmes',
         },
       ],
       refundPolicyTitle: 'AICTE / UGC Fee Refund Policy',
@@ -593,7 +594,7 @@ export const SEED_DATA: SeedData = {
           status: 'verified',
           details: [
             { label: 'AICTE Feedback Portal', value: 'https://www.aicte-india.org/feedback/' },
-            { label: 'Best Practices', value: '5 Value Enhancement Programmes, NSS Community Outreach, Industry Talks' },
+            { label: 'Best Practices', value: 'Value Enhancement Programmes, NSS Community Outreach, Industry Talks' },
           ],
           linkHref: 'https://www.aicte-india.org/feedback/',
           linkLabel: 'Open AICTE Feedback Portal',
@@ -602,9 +603,9 @@ export const SEED_DATA: SeedData = {
     },
     about_content: {
       overview:
-        'JAIN College, Hubli (Vidyanagar Campus) is a premier undergraduate management institution under the JGI Group, affiliated to Karnatak University, Dharwad and recognised by the Government of Karnataka and AICTE. Dedicated to the 3-Year Bachelor of Business Administration (BBA) programme, the college combines academic rigour with AI & Business Analytics exposure, entrepreneurial mentoring, value-added certifications, and holistic personality development.',
+        'JAIN College, Hubli offers a three-year BBA at its Vidyanagar campus. The college is part of the JGI Group and is affiliated to Karnatak University, Dharwad.',
       jgiLegacy:
-        'Backed by the JGI Group — founded by Dr. Chenraj Roychand — spanning 77+ educational institutions, 75,000+ students, 10,000+ employees, and 64 campuses pan-India, JAIN College, Hubli draws on decades of educational leadership to foster ethical business professionals, innovators, and socially responsible citizens.',
+        'Dr. Chenraj Roychand founded the JGI Group. Its Hubli college offers undergraduate management education through the Centre for Management Studies.',
       vision:
         'To foster human development through excellence in quality management education, entrepreneurship, and ethical leadership.',
       mission: [
@@ -635,7 +636,7 @@ export const SEED_DATA: SeedData = {
           quote:
             'Our focus is to bridge classroom learning with real-world industry expectations from Semester I.',
           message:
-            'JAIN College, Hubli’s BBA programme is designed around continuous skill-building — combining Karnatak University’s academic foundation with five Value Enhancement Programmes, corporate interactions, and structured placement readiness.',
+            'JAIN College, Hubli’s BBA programme is designed around continuous skill-building — combining Karnatak University’s academic foundation with Value Enhancement Programmes, corporate interactions, and structured placement readiness.',
         },
         {
           id: 'principal',
@@ -655,7 +656,7 @@ export const SEED_DATA: SeedData = {
           quote:
             'We build self-confidence, business acumen, and practical decision-making in every BBA student.',
           message:
-            'The Department of Business Administration focuses on case studies, presentations, industry talks, and hands-on Value Enhancement Programmes in Stock Markets, Digital Marketing, Event Management, Entrepreneurship, and Branding so our graduates stand out from day one.',
+            'The Department of Business Administration focuses on case studies, presentations, industry talks, and hands-on Value Enhancement Programmes in Business Analytics, AI and Advanced Excel so our graduates stand out from day one.',
         },
       ],
       orgChart: [
@@ -688,7 +689,7 @@ export const SEED_DATA: SeedData = {
       duration: '3 Years (6 Semesters)',
       affiliatingUniversity: 'Karnatak University, Dharwad (KUD)',
       overview:
-        'The 3-Year (6-Semester) Corporate Bachelor of Business Administration (BBA) programme at JAIN College, Hubli builds a strong foundation in management, finance, marketing, human resources, economics, business law, and AI & Business Analytics. Enriched with five hands-on Value Enhancement Programmes, Current News Awareness (CNA), Weekly Management Activities, Entrepreneurial Talks, Industrial Visits, a dedicated Soft Skills Program, a Mandatory Industry Internship, and Scholarship for Meritorious Students, the programme prepares graduates for corporate roles, MBA/PGDM admissions, and entrepreneurial ventures.',
+        'The BBA covers management, finance, marketing, human resources, economics and business law over six semesters. Students also take part in Value Enhancement Programmes, management activities, industrial visits and an industry internship.',
       hodVideoUrl: '',
       objectives: [
         'Build a strong conceptual foundation in core management disciplines including finance, marketing, HR, and operations.',
@@ -710,48 +711,7 @@ export const SEED_DATA: SeedData = {
         'Evaluate ethical, legal, and sustainability implications of contemporary business practices.',
         'Transition smoothly into entry-level management roles, family business leadership, or postgraduate management programmes.',
       ],
-      valueEnhancementPrograms: [
-        {
-          id: 'vep-stock-market',
-          title: 'Stock Market Operations',
-          focusArea: 'Capital Markets & Equity Research',
-          description:
-            'Practical introduction to Indian equity markets, NSE/BSE trading mechanisms, fundamental & technical analysis, mutual funds, and personal portfolio construction.',
-          outcomes: ['Demystify stock exchanges & IPOs', 'Read financial statements for investing'],
-        },
-        {
-          id: 'vep-digital-marketing',
-          title: 'Digital Marketing',
-          focusArea: 'Performance & Social Media Marketing',
-          description:
-            'Hands-on training in SEO, search and social media campaigns, content strategy, web analytics, and digital customer acquisition funnels.',
-          outcomes: ['Plan & measure digital campaigns', 'Build brand visibility across digital channels'],
-        },
-        {
-          id: 'vep-event-management',
-          title: 'Event Management',
-          focusArea: 'Corporate & Campus Event Execution',
-          description:
-            'End-to-end event planning, budgeting, sponsorship pitching, vendor coordination, and live execution reinforced through flagship fests like Prudence and Cavalcade.',
-          outcomes: ['Manage budgets & sponsorships', 'Lead cross-functional event teams'],
-        },
-        {
-          id: 'vep-entrepreneurship',
-          title: 'Entrepreneurship Development (EDI)',
-          focusArea: 'Startup Ideation & Business Modelling',
-          description:
-            'Guided venture ideation, Lean Canvas modelling, market validation, MSME registration basics, and pitch-deck presentations mentored by local founders.',
-          outcomes: ['Validate startup ideas', 'Draft investor-ready business plans'],
-        },
-        {
-          id: 'vep-advertising-branding',
-          title: 'Advertising & Branding',
-          focusArea: 'Brand Positioning & Creative Strategy',
-          description:
-            'Exploring consumer psychology, brand identity architecture, integrated marketing communications, copywriting, and campaign evaluation.',
-          outcomes: ['Craft brand positioning statements', 'Design integrated ad campaigns'],
-        },
-      ],
+      valueEnhancementPrograms: CURRENT_VALUE_ENHANCEMENT_PROGRAMMES,
       pedagogy: [
         {
           title: 'AI & Business Analytics + Case Studies',

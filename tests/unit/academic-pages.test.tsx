@@ -114,7 +114,7 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
       expect(screen.queryByText(/Community Health Camps by NSS Unit/i)).not.toBeInTheDocument();
 
       // Open photo in lightbox
-      const photoButtons = screen.getAllByRole('button', { name: /Open photo:/i });
+      const photoButtons = screen.getAllByRole('button', { name: /^View (?:\d+ )?photos?:/i });
       expect(photoButtons.length).toBeGreaterThan(0);
       fireEvent.click(photoButtons[0]);
 
@@ -123,11 +123,19 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
       // Navigate next photo (first Placements album is Connect to Career 2024-25 with 4 curated photos)
       const nextBtn = screen.getByRole('button', { name: /Next photo/i });
       fireEvent.click(nextBtn);
-      expect(screen.getByText(/2 \/ 4/)).toBeInTheDocument();
+      expect(screen.getByRole('status')).toHaveTextContent('Photo 2 of 4');
+
+      nextBtn.focus();
+      fireEvent.keyDown(document, { key: 'Tab' });
+      const closeBtn = screen.getByRole('button', { name: /Close photo lightbox/i });
+      expect(closeBtn).toHaveFocus();
+      fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+      expect(nextBtn).toHaveFocus();
 
       // Close on Escape
       fireEvent.keyDown(document, { key: 'Escape' });
       expect(screen.queryByRole('dialog', { name: /Photo lightbox/i })).not.toBeInTheDocument();
+      expect(photoButtons[0]).toHaveFocus();
     });
   });
 

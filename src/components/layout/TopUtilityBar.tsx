@@ -7,9 +7,14 @@ export function TopUtilityBar({ institution }: { institution: InstitutionSetting
   return (
     <nav className="jgi-utility" aria-label="Institutional information">
       <div className="jgi-wrap">
-        {[disclosure, grievance, antiRagging].map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-        <a href={institution.aicteFeedbackUrl || 'https://www.aicte-india.org/feedback/'}>AICTE Feedback</a>
-        <Link href={contact[1]}>{contact[0]}</Link>
+        {[disclosure, grievance, antiRagging].map(([label, href], index) => (
+          <Link key={href} href={href} aria-label={label}>
+            <span className="jgi-utility-desktop">{label}</span>
+            <span className="jgi-utility-mobile">{['Disclosure', 'Grievance', 'Anti-ragging'][index]}</span>
+          </Link>
+        ))}
+        <a className="jgi-utility-desktop" href={institution.aicteFeedbackUrl || 'https://www.aicte-india.org/feedback/'}>AICTE Feedback</a>
+        <Link className="jgi-utility-desktop" href={contact[1]}>{contact[0]}</Link>
       </div>
     </nav>
   );

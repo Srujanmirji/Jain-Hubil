@@ -13,7 +13,11 @@ export default async function PublicLayout({
   return (
     <>
       <InstitutionJsonLd institution={settings.institution} />
-      <SiteShell settings={settings}>{children}</SiteShell>
+      <SiteShell settings={settings}>
+        <main id="main-content" tabIndex={-1} className="jgi-public flex-1">
+          {children}
+        </main>
+      </SiteShell>
     </>
   );
 }

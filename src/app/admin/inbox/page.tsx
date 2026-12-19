@@ -213,7 +213,7 @@ function InboxContent() {
 
       {feedback && (
         <div
-          role="status"
+          role={feedback.type === 'error' ? 'alert' : 'status'}
           className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
@@ -406,7 +406,7 @@ function InboxContent() {
           </div>
 
           <div className="overflow-hidden border border-slate-200 bg-white ">
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Enquiry records table">
               <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
                 <thead className="bg-jain-ice text-xs font-semibold uppercase tracking-wider text-jain-navy">
                   <tr>

@@ -16,9 +16,7 @@ import {
   getSiteSettings,
 } from '@/lib/data';
 import { HeroSection } from '@/components/home/HeroSection';
-import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
 import { Reveal } from '@/components/motion/Reveal';
-import { SemesterThread } from '@/components/motion/SemesterThread';
 
 export const metadata: Metadata = {
   title: 'BBA Programme at JAIN College, Hubli',
@@ -36,13 +34,12 @@ export default async function HomePage() {
   const {
     institution,
     bba_content: bba,
-    about_content: about,
     placements_content: placements,
   } = settings;
   const quickLinks = [
     { label: 'Admissions', href: '/admissions', Icon: GraduationCap },
     {
-      label: 'Academic Calendar',
+      label: 'Academic calendar status',
       href: '/admissions#brochure-calendar',
       Icon: CalendarDays,
     },
@@ -52,8 +49,8 @@ export default async function HomePage() {
       Icon: FileText,
     },
     {
-      label: 'Download Brochure',
-      href: institution.brochureUrl || '/admissions#brochure-calendar',
+      label: 'Brochure and calendar',
+      href: '/admissions#brochure-calendar',
       Icon: Download,
     },
   ];
@@ -63,7 +60,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <SemesterThread />
       <div data-chapter="1">
         <HeroSection hero={settings.hero} />
       </div>
@@ -89,7 +85,6 @@ export default async function HomePage() {
       >
         <div className="jgi-wrap jgi-chapter-grid">
           <Reveal className="jgi-c-7">
-            <p className="jgi-eyebrow">02 · The programme</p>
             <h2 id="discover-bba">Discover the BBA programme</h2>
             <p>
               Study business and management at our Vidyanagar campus, with
@@ -97,21 +92,15 @@ export default async function HomePage() {
             </p>
             <ul className="jgi-facts">
               <li>
-                <strong>
-                  <AnimatedCounter value={3} />
-                </strong>
+                <strong>3</strong>
                 <span>Years</span>
               </li>
               <li>
-                <strong>
-                  <AnimatedCounter value={6} />
-                </strong>
+                <strong>6</strong>
                 <span>Semesters</span>
               </li>
               <li>
-                <strong>
-                  <AnimatedCounter value={bba.valueEnhancementPrograms.length} />
-                </strong>
+                <strong>{bba.valueEnhancementPrograms.length}</strong>
                 <span>Value Enhancement Programmes</span>
               </li>
             </ul>
@@ -136,7 +125,7 @@ export default async function HomePage() {
         <div className="jgi-wrap jgi-chapter-grid">
           <Reveal className="jgi-c-6">
             <h2 id="about-college">About {institution.name}</h2>
-            <p>{about.overview}</p>
+            <p>JAIN College offers a three-year BBA at its Vidyanagar campus in Hubli, affiliated to Karnatak University, Dharwad.</p>
             <Link className="jgi-text-link" href="/about">
               About the college <ArrowRight size={20} aria-hidden="true" />
             </Link>
@@ -172,7 +161,6 @@ export default async function HomePage() {
             </figure>
           </Reveal>
           <Reveal delay={0.1} className="jgi-c-5">
-            <p className="jgi-eyebrow">03 · Faculty</p>
             <h2 id="faculty-home">Faculty and academic excellence</h2>
             {faculty.length > 0 && (
               <p>
@@ -196,7 +184,6 @@ export default async function HomePage() {
       >
         <div className="jgi-wrap">
           <Reveal>
-            <p className="jgi-eyebrow">04 · Campus life</p>
             <h2 id="campus-home">Campus life and events</h2>
           </Reveal>
           <div className="jgi-mosaic">
@@ -233,7 +220,6 @@ export default async function HomePage() {
       >
         <div className="jgi-wrap jgi-chapter-grid">
           <Reveal className="jgi-c-5">
-            <p className="jgi-eyebrow">05 · Placements</p>
             <h2 id="placements-home">Placements and career development</h2>
             <p>{placements.cellOverview}</p>
             <Link className="jgi-text-link" href="/placements">
@@ -262,7 +248,6 @@ export default async function HomePage() {
       >
         <div className="jgi-wrap jgi-chapter-grid">
           <Reveal className="jgi-c-6">
-            <p className="jgi-eyebrow">06 · Admissions</p>
             <h2 id="admissions-home">BBA admissions</h2>
             <p>
               Check eligibility, application steps and documents before you
@@ -290,7 +275,12 @@ export default async function HomePage() {
                   ) : (
                     <strong>{notice.title}</strong>
                   )}
-                  <p>{notice.summary}</p>
+                  {notice.summary && (
+                    <details>
+                      <summary className="min-h-11 cursor-pointer text-sm">Notice details</summary>
+                      <p>{notice.summary}</p>
+                    </details>
+                  )}
                 </li>
               ))}
             </ul>

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { isPublishedDocument } from '@/lib/document-availability';
+import { AdmissionsContact } from '@/components/forms/AdmissionsContact';
 import { publishedText } from '@/lib/published-text';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Link from 'next/link';
@@ -20,27 +22,38 @@ import { Reveal } from '@/components/motion/Reveal';
 export const metadata: Metadata = {
   title: 'BBA Admissions, Eligibility, Fee Structure & Refund Policy',
   description:
-    'Apply for the 3-Year BBA at JAIN College, Hubli (Vidyanagar Campus). View the 5-step admission process, eligibility, required documents, official fee structure, and AICTE/UGC fee refund policy.',
+    'Check BBA eligibility, application steps and available admissions documents. Contact the admissions team at JAIN College, Hubli.',
 };
 
 export default async function AdmissionsPage() {
-  const [settings, calendarDocs, policyDocs] = await Promise.all([
+  const [settings, calendarDocs, policyDocs, brochureDocs] = await Promise.all([
     getSiteSettings(),
     getDocuments('calendar'),
     getDocuments('policy'),
+    getDocuments('brochure'),
   ]);
 
   const { institution, admissions, fees } = settings;
-  const calendarDoc = calendarDocs[0] ?? null;
-  const feePolicyDoc = policyDocs[0] ?? null;
+  const calendarDoc = calendarDocs.find(isPublishedDocument);
+  const feePolicyDoc = policyDocs.filter(isPublishedDocument).find((doc) => /\b(?:fee|fees|refund)\b/i.test(doc.title));
+  const brochures = brochureDocs.filter(isPublishedDocument);
+  const office = <AdmissionsContact institution={institution} />;
+  const hasFeeAmounts = fees.rows.some((row) =>
+    [row.year1, row.year2, row.year3].some((amount) =>
+      Boolean(publishedText(amount, '')) && !/^(?:not published|awaiting publication)$/i.test(amount.trim()),
+    ),
+  );
 
   return (
     <>
-      <PublicPageHeader title="BBA admissions" description={admissions.duration} actions={<><a href="#enquiry-form" className="jgi-button">Submit BBA enquiry</a><a href={institution.brochureUrl} className="jgi-text-link"><Download size={17} aria-hidden="true" /> BBA brochure (PDF)</a></>} />
+      <PublicPageHeader title="BBA admissions" description={admissions.duration} actions={<><a href="#enquiry-form" className="jgi-button">Ask about admissions</a><a href="#brochure-calendar" className="jgi-text-link">Brochure and calendar</a></>} />
 
       <nav aria-label="Admissions topics" className="jgi-wrap jgi-section-nav">
         <a href="#eligibility-heading">Eligibility</a><a href="#timeline-heading">Application steps</a><a href="#fees">Fees and refunds</a><a href="#scholarships">Scholarships</a>
       </nav>
+      <div className="jgi-wrap pb-5 text-sm">
+        <p>{admissions.academicYear ? `Admissions information on file: ${admissions.academicYear}.` : 'Admission dates have yet to be published.'} {office} to confirm the current intake and deadlines.</p>
+      </div>
       {/* Eligibility, Part-I Languages & Required Documents (Ice-Blue Band) */}
       <section className="bg-jain-ice jgi-interior-section" aria-labelledby="eligibility-heading">
         <div className="jgi-wrap">
@@ -144,16 +157,13 @@ export default async function AdmissionsPage() {
                   id="brochure-calendar"
                   className="mt-6 flex scroll-mt-24 flex-wrap items-center gap-3 border-t border-slate-100 pt-5"
                 >
-                  <a
-                    href={institution.brochureUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-jain-navy px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta"
-                  >
-                    <Download className="h-3.5 w-3.5 text-jain-ice" aria-hidden="true" />
-                    <span>Institutional Brochure PDF</span>
-                  </a>
-
+                  {brochures.map((brochure) => (
+                    <a key={brochure.id} href={brochure.file_url} className="jgi-text-link">
+                      <Download size={17} aria-hidden="true" />
+                      BBA brochure{brochure.academic_year ? ` (${brochure.academic_year})` : ''} (PDF)
+                    </a>
+                  ))}
+                  {brochures.length === 0 && <p>A brochure has yet to be published.</p>}
                   {calendarDoc?.file_url ? (
                     <a
                       href={calendarDoc.file_url}
@@ -162,12 +172,12 @@ export default async function AdmissionsPage() {
                       className="inline-flex items-center gap-2 border border-jain-navy/20 bg-jain-ice px-4 py-2.5 text-xs font-semibold text-jain-navy transition hover:bg-jain-navy hover:text-white"
                     >
                       <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Academic Calendar PDF</span>
+                      <span>Academic calendar{calendarDoc.academic_year ? ` (${calendarDoc.academic_year})` : ''} (PDF)</span>
                     </a>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
                       <FileClock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Academic calendar awaiting publication</span>
+                      <span>Academic calendar awaiting publication. {office} for current dates.</span>
                     </span>
                   )}
                 </div>
@@ -223,7 +233,7 @@ export default async function AdmissionsPage() {
                 id="fees-heading"
                 className="jgi-section-title"
               >
-                Official Fee Structure ({fees.academicYear})
+                Fees and refunds
               </h2>
               <p className="mt-2 text-sm text-slate-600">
                 Sanctioned Intake: <strong className="font-tabular text-jain-navy">{publishedText(fees.sanctionedIntake, 'Awaiting publication')}</strong>
@@ -243,7 +253,10 @@ export default async function AdmissionsPage() {
             ) : null}
           </div>
 
-          <div className="mt-8 overflow-hidden border border-jain-blue/15 ">
+          <p className="mt-4 text-sm">
+            {hasFeeAmounts ? `Fee figures shown are for ${fees.academicYear || 'the published year'}.` : 'Fee amounts for the current intake have yet to be published.'} {office} for current figures.
+          </p>
+          {hasFeeAmounts && <div className="mt-8 overflow-hidden border border-jain-blue/15 ">
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
@@ -277,7 +290,7 @@ export default async function AdmissionsPage() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </div>}
 
           <p className="mt-3 text-xs text-slate-500">{publishedText(fees.note, '')}</p>
 
@@ -292,37 +305,39 @@ export default async function AdmissionsPage() {
                   {fees.refundPolicyTitle}
                 </h3>
                 <p className="mt-1 text-sm leading-relaxed text-slate-700">
-                  {fees.refundPolicySummary}
+                  {feePolicyDoc ? fees.refundPolicySummary : <>A signed fee and refund circular is awaiting publication. {office} for the applicable policy.</>}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 overflow-hidden border border-slate-200 bg-white">
-              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
-                <table className="w-full border-collapse text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      <th scope="col" className="px-5 py-3">
-                        Point of Time when Notice of Withdrawal is Received
-                      </th>
-                      <th scope="col" className="px-5 py-3 text-right">
-                        Percentage of Refund of Aggregate Fees
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {fees.refundSlabs.map((slab) => (
-                      <tr key={slab.pointOfTime}>
-                        <td className="px-5 py-3.5 text-slate-700">{slab.pointOfTime}</td>
-                        <td className="px-5 py-3.5 text-right font-tabular font-bold text-jain-navy">
-                          {slab.refundPercentage}
-                        </td>
+            {feePolicyDoc && fees.refundSlabs.length > 0 && (
+              <div className="mt-6 overflow-hidden border border-slate-200 bg-white">
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                        <th scope="col" className="px-5 py-3">
+                          Point of Time when Notice of Withdrawal is Received
+                        </th>
+                        <th scope="col" className="px-5 py-3 text-right">
+                          Percentage of Refund of Aggregate Fees
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {fees.refundSlabs.map((slab) => (
+                        <tr key={slab.pointOfTime}>
+                          <td className="px-5 py-3.5 text-slate-700">{slab.pointOfTime}</td>
+                          <td className="px-5 py-3.5 text-right font-tabular font-bold text-jain-navy">
+                            {slab.refundPercentage}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -351,7 +366,7 @@ export default async function AdmissionsPage() {
                 Speak with Our BBA Admissions Counsellors
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-blue-100/90">
-                Have questions about eligibility, Karnatak University registration, 5 Value
+                Have questions about eligibility, Karnatak University registration, Value
                 Enhancement Programmes, or campus visits? Fill out the enquiry form or walk in to
                 our Vidyanagar campus during visiting hours ({institution.visitingHours}).
               </p>

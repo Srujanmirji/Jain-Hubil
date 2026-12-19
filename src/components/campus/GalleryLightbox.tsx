@@ -23,6 +23,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [lightbox, setLightbox] = useState<ActiveLightbox | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const isOpen = lightbox !== null;
@@ -35,13 +36,27 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   useEffect(() => {
     if (!isOpen) return;
 
-    triggerRef.current = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Tab') {
+        const controls = dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      } else if (event.key === 'Escape') {
         event.preventDefault();
         setLightbox(null);
       } else if (event.key === 'ArrowRight') {
@@ -65,6 +80,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      if (dialog.open && typeof dialog.close === 'function') dialog.close();
       document.body.style.overflow = originalOverflow;
       triggerRef.current?.focus();
     };
@@ -74,11 +90,11 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
 
   return (
     <div>
-      {/* Category Filter Pills */}
+      <p className="mb-2 text-sm text-jain-muted sm:hidden">Swipe the categories to see more, or browse all albums.</p>
       <div
         role="group"
         aria-label="Filter campus gallery by category"
-        className="flex flex-wrap items-center gap-2"
+        className="gallery-filters flex flex-wrap items-center gap-2"
       >
         {categories.map((category) => {
           const isActive = selectedCategory === category;
@@ -115,6 +131,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                     sort_order: 1,
                   },
                 ];
+          const photoAction = photos.length === 1 ? 'View photo' : `View ${photos.length} photos`;
 
           return (
             <article
@@ -144,18 +161,15 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {photos.map((photo, idx) => (
+                {photos.slice(0, 1).map((photo, idx) => (
                   <button
                     key={photo.id}
                     type="button"
-                    onClick={() =>
-                      setLightbox({
-                        albumTitle: album.title,
-                        photos,
-                        index: idx,
-                      })
-                    }
-                    aria-label={`Open photo: ${photo.caption || album.title}`}
+                    onClick={(event) => {
+                      triggerRef.current = event.currentTarget;
+                      setLightbox({ albumTitle: album.title, photos, index: idx });
+                    }}
+                    aria-label={`${photoAction}: ${album.title}`}
                     className="group relative aspect-[4/3] overflow-hidden border border-slate-200 bg-jain-ice text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
                   >
                     <Image
@@ -165,11 +179,8 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                       className="object-cover transition duration-300 group-hover:scale-105"
                     />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 flex items-center justify-center bg-jain-navy/0 transition group-hover:bg-jain-navy/35"
-                    >
-                      <Expand className="h-5 w-5 text-white opacity-0 transition group-hover:opacity-100" />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-jain-navy px-2 py-1 text-xs text-white">
+                      <Expand className="h-3.5 w-3.5" /> {photoAction}
                     </span>
                   </button>
                 ))}
@@ -181,11 +192,14 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
 
       {/* Modal Lightbox */}
       {lightbox && currentPhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialogRef}
           aria-label="Photo lightbox"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+          className="gallery-dialog"
+          onCancel={(event) => {
+            event.preventDefault();
+            setLightbox(null);
+          }}
           onClick={(e) => {
             if (e.target === e.currentTarget) setLightbox(null);
           }}
@@ -196,8 +210,8 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                 <p className="truncate font-serif text-base font-bold text-white">
                   {lightbox.albumTitle}
                 </p>
-                <p className="font-tabular text-xs text-blue-200">
-                  {lightbox.index + 1} / {lightbox.photos.length}
+                <p className="font-tabular text-xs text-blue-200" role="status">
+                  Photo {lightbox.index + 1} of {lightbox.photos.length}{currentPhoto.caption ? `: ${currentPhoto.caption}` : ''}
                 </p>
               </div>
 
@@ -262,7 +276,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
               </div>
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );

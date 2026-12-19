@@ -94,6 +94,32 @@ describe('resilient data layer fallback', () => {
     expect(notices).toHaveLength(SEED_DATA.noticesEvents.length);
   });
 
+  it('replaces the retired CMS programme list while preserving college-authored content', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', 'anon-test-key');
+
+    const overview = 'College-authored programme overview.';
+    const legacyNames = [
+      'stock-market', 'digital-marketing', 'event-management', 'entrepreneurship', 'advertising-branding',
+    ];
+    const bba = {
+      ...SEED_DATA.siteSettings.bba_content,
+      overview,
+      valueEnhancementPrograms: legacyNames.map((name) => ({ id: `vep-${name}` })),
+    };
+    vi.spyOn(supabaseServer, 'createPublicSupabaseClient').mockReturnValue({
+      from: vi.fn(() => ({
+        select: vi.fn().mockResolvedValue({ data: [{ key: 'bba_content', value: bba }], error: null }),
+      })),
+    } as unknown as ReturnType<typeof supabaseServer.createPublicSupabaseClient>);
+
+    const result = (await getSiteSettings()).bba_content;
+    expect(result.overview).toBe(overview);
+    expect(result.valueEnhancementPrograms.map(({ title }) => title)).toEqual([
+      'Business Analytics', 'AI', 'Advanced Excel',
+    ]);
+  });
+
   it('falls back cleanly to SEED_DATA when Supabase client throws an exception', async () => {
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', 'anon-test-key');

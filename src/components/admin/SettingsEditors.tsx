@@ -14,13 +14,14 @@ import type {
   InstitutionSettings,
   PlacementsContentSettings,
   StatItem,
+  ValueEnhancementProgram,
 } from '@/types/database';
 import { uploadToStorage } from '@/components/admin/admin-utils';
 
 const INPUT_CLASS =
   'w-full border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-jain-blue focus:outline-none focus:ring-2 focus:ring-jain-blue/20';
 const LABEL_CLASS =
-  'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
+  'mb-1 block text-sm font-semibold text-jain-ink';
 
 function linesToArray(text: string): string[] {
   return text
@@ -1147,6 +1148,76 @@ export function AboutContentEditor({
   );
 }
 
+function ValueEnhancementEditor({
+  programmes,
+  onChange,
+}: {
+  programmes: ValueEnhancementProgram[];
+  onChange: (programmes: ValueEnhancementProgram[]) => void;
+}) {
+  function update(index: number, patch: Partial<ValueEnhancementProgram>) {
+    onChange(programmes.map((programme, i) => i === index ? { ...programme, ...patch } : programme));
+  }
+
+  function move(index: number, direction: number) {
+    const next = [...programmes];
+    const [programme] = next.splice(index, 1);
+    next.splice(index + direction, 0, programme);
+    onChange(next);
+  }
+
+  return (
+    <fieldset className="space-y-4 border-t border-jain-border pt-5">
+      <legend className="font-semibold text-jain-navy">Value Enhancement Programmes</legend>
+      <p className="text-sm text-jain-muted">The order here is the order students see on the homepage and BBA page.</p>
+      {programmes.map((programme, index) => (
+        <div className="space-y-3 border border-jain-border p-4" key={programme.id}>
+          <label className={LABEL_CLASS}>Programme {index + 1} name
+            <input className={INPUT_CLASS} value={programme.title} onChange={(event) => update(index, { title: event.target.value })} required />
+          </label>
+          <label className={LABEL_CLASS}>Focus area (optional)
+            <input className={INPUT_CLASS} value={programme.focusArea} onChange={(event) => update(index, { focusArea: event.target.value })} />
+          </label>
+          <label className={LABEL_CLASS}>Description (optional)
+            <textarea className={INPUT_CLASS} rows={2} value={programme.description} onChange={(event) => update(index, { description: event.target.value })} />
+          </label>
+          <label className={LABEL_CLASS}>Learning outcomes (one per line)
+            <textarea className={INPUT_CLASS} rows={2} value={arrayToLines(programme.outcomes)} onChange={(event) => update(index, { outcomes: event.target.value.split('\n') })} />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button className="jgi-admin-secondary" type="button" disabled={index === 0} aria-label={`Move programme ${index + 1} up`} onClick={() => move(index, -1)}>Move up</button>
+            <button className="jgi-admin-secondary" type="button" disabled={index === programmes.length - 1} aria-label={`Move programme ${index + 1} down`} onClick={() => move(index, 1)}>Move down</button>
+            <button className="jgi-admin-secondary" type="button" aria-label={`Remove programme ${index + 1}`} onClick={() => onChange(programmes.filter((entry) => entry.id !== programme.id))}>Remove</button>
+          </div>
+        </div>
+      ))}
+      <button className="jgi-admin-secondary" type="button" onClick={() => onChange([
+        ...programmes,
+        { id: crypto.randomUUID(), title: '', focusArea: '', description: '', outcomes: [] },
+      ])}>Add programme</button>
+      <div className="border border-jain-border bg-jain-bone p-4">
+        <h3 className="font-semibold text-jain-navy">Public preview</h3>
+        {programmes.length > 0 ? (
+          <ol className="ml-5 list-decimal">
+            {programmes.map(({ id, title, focusArea, description, outcomes }) => (
+              <li key={id} className="mt-2">
+                <strong>{title.trim() || 'Untitled programme'}</strong>
+                {focusArea.trim() && <p className="text-sm text-jain-muted">{focusArea}</p>}
+                {description.trim() && <p className="text-sm">{description}</p>}
+                {outcomes.some((outcome) => outcome.trim()) && (
+                  <ul className="ml-5 list-disc text-sm">
+                    {outcomes.filter((outcome) => outcome.trim()).map((outcome, index) => <li key={index}>{outcome}</li>)}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        ) : <p>No programmes in this draft.</p>}
+      </div>
+    </fieldset>
+  );
+}
+
 export function BbaContentEditor({
   value,
   onChange,
@@ -1237,6 +1308,11 @@ export function BbaContentEditor({
           </label>
         </div>
       </div>
+
+      <ValueEnhancementEditor
+        programmes={value.valueEnhancementPrograms ?? []}
+        onChange={(valueEnhancementPrograms) => onChange({ ...value, valueEnhancementPrograms })}
+      />
 
       <div>
         <label className={LABEL_CLASS}>Assessment Structure

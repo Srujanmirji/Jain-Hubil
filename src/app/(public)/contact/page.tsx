@@ -22,7 +22,7 @@ export default async function ContactPage() {
       <section className="jgi-interior-section" aria-labelledby="contact-details-heading">
         <div className="jgi-wrap">
           <h2 id="contact-details-heading" className="sr-only">
-            Campus Address, Phone Numbers, Emails, and Enquiry Form
+            Visit or call the Vidyanagar campus
           </h2>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -120,8 +120,8 @@ export default async function ContactPage() {
             <div id="contact-enquiry" className="lg:col-span-7">
               <EnquiryForm
                 institution={institution}
-                heading="Send Us a Message or BBA Enquiry"
-                subheading="Looking for campus visit scheduling, BBA admissions counselling, or general institutional information? Write to us below."
+                heading="Send an enquiry"
+                subheading="Use this form for campus visits and questions about BBA admissions."
                 idPrefix="contact-enquiry"
               />
             </div>

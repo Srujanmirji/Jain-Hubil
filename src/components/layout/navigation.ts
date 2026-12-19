@@ -84,7 +84,7 @@ export const navigation = [
         links: [
           ['Admission Process', '/admissions#timeline-heading'],
           ['Eligibility', '/admissions#eligibility-heading'],
-          ['Apply Online', '/admissions#enquiry-form'],
+          ['Ask about admissions', '/admissions#enquiry-form'],
         ],
       },
       {
@@ -93,7 +93,7 @@ export const navigation = [
           ['Fee Structure', '/admissions#fees'],
           ['Scholarships', '/admissions#scholarships'],
           ['Refund Policy', '/admissions#refund-policy'],
-          ['Download Brochure', '/admissions#brochure-calendar'],
+          ['Brochure and calendar', '/admissions#brochure-calendar'],
         ],
       },
     ],

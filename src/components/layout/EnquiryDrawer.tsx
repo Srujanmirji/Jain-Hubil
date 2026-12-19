@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { AdmissionsContact } from '@/components/forms/AdmissionsContact';
 import { CheckCircle2, Loader2, PhoneCall, Send, X } from 'lucide-react';
 import type { InstitutionSettings } from '@/types/database';
 
@@ -188,14 +189,14 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {submitted ? (
-            <div className="border border-emerald-200 bg-emerald-50 p-6 text-center">
+            <div role="status" className="border border-emerald-200 bg-emerald-50 p-6 text-center">
               <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
               <h3 className="mt-3 font-serif text-lg font-bold text-slate-900">
                 Enquiry Received
               </h3>
               <p className="mt-2 text-sm text-slate-700">
-                Thank you for your interest in the BBA programme at {institution.name}. Our
-                admissions counsellors will contact you shortly.
+                Admissions will use your contact details to discuss the next application step.
+                <br /><AdmissionsContact institution={institution} /> if you would like to follow up.
               </p>
               <div className="mt-5 flex flex-col gap-2">
                 <button
@@ -358,7 +359,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
             <span>Direct Admissions Desk</span>
           </div>
           <p className="mt-1 font-tabular">
-            {institution.admissionsPhones.join(' · ')} ({institution.visitingHours})
+            <AdmissionsContact institution={institution} />{institution.visitingHours ? ` (${institution.visitingHours})` : ''}
           </p>
         </div>
       </div>

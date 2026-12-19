@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Save } from 'lucide-react';
+import { CURRENT_VALUE_ENHANCEMENT_PROGRAMMES, updateLegacyProgrammes, validateProgrammes } from '@/data/value-enhancement';
 import { annexureTopics } from '@/data/annexure-18';
 import {
   createBrowserSupabaseClient,
@@ -70,20 +71,38 @@ const EMPTY_SETTINGS: SiteSettingsMap = {
     sections: annexureTopics.map((title, index) => ({ sectionNumber: index + 1, title, summary: '', details: [], status: 'pending_upload' })) },
   about_content: { overview: '', jgiLegacy: '', vision: '', mission: [], campusProfile: '', leadershipMessages: [], orgChart: [] },
   bba_content: { programName: '', degreeAwarded: '', duration: '', affiliatingUniversity: '', overview: '', hodVideoUrl: '',
-    objectives: [], outcomes: [], valueEnhancementPrograms: [], pedagogy: [], assessmentStructure: '' },
+    objectives: [], outcomes: [], valueEnhancementPrograms: CURRENT_VALUE_ENHANCEMENT_PROGRAMMES, pedagogy: [], assessmentStructure: '' },
   placements_content: { cellOverview: '', internshipSupport: '', connectToCareersHighlight: '', testimonials: [] },
 };
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<Partial<SiteSettingsMap>>({});
+  const [publishedSettings, setPublishedSettings] = useState<Partial<SiteSettingsMap>>({});
+  const [pendingRefresh, setPendingRefresh] = useState<Partial<Record<SiteSettingsKey, boolean>>>({});
+  const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<SiteSettingsKey>('institution');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error' | 'warning'; text: string } | null>(null);
 
   const [loadVersion, retryLoad] = useState(0);
   const tab = TABS.find((item) => item.key === activeTab);
+  const dirtyTabs = TABS.filter(({ key }) =>
+    JSON.stringify(settings[key]) !== JSON.stringify(publishedSettings[key]),
+  );
+  const dirty = dirtyTabs.some(({ key }) => key === activeTab);
+  const hasDrafts = dirtyTabs.length > 0;
+
+  useEffect(() => {
+    if (!hasDrafts) return;
+    function guard(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+    window.addEventListener('beforeunload', guard);
+    return () => window.removeEventListener('beforeunload', guard);
+  }, [hasDrafts]);
   useEffect(() => {
     let active = true;
     async function loadSettings() {
@@ -99,7 +118,15 @@ export default function AdminSettingsPage() {
         for (const row of data ?? []) {
           if (TABS.some((item) => item.key === row.key) && row.value != null) rows[row.key] = row.value;
         }
-        setSettings(rows as Partial<SiteSettingsMap>);
+        const loaded = rows as Partial<SiteSettingsMap>;
+        setPublishedSettings(loaded);
+        setSettings(loaded.bba_content ? {
+          ...loaded,
+          bba_content: {
+            ...loaded.bba_content,
+            valueEnhancementPrograms: updateLegacyProgrammes(loaded.bba_content.valueEnhancementPrograms),
+          },
+        } : loaded);
       } catch {
         if (!active) return;
         setLoadError(true);
@@ -112,8 +139,40 @@ export default function AdminSettingsPage() {
     return () => { active = false; };
   }, [loadVersion]);
 
+  async function refreshPublishedSection() {
+    setRefreshing(true);
+    const result = await triggerRevalidate(tab?.revalidatePaths);
+    setPendingRefresh((current) => ({ ...current, [activeTab]: !result.ok }));
+    setFeedback(result.ok ? {
+      type: 'success', text: `${tab?.label} is published and the public pages have been refreshed.`,
+    } : {
+      type: 'warning', text: 'Changes were saved. Public pages are awaiting a refresh.',
+    });
+    setRefreshing(false);
+  }
+
   async function handleSave() {
-    if (loadError || settings[activeTab] == null) return;
+    if (loadError || !dirty || settings[activeTab] == null) return;
+    const draft = settings[activeTab];
+    let value = draft;
+    if (activeTab === 'bba_content' && settings.bba_content) {
+      const programmes = settings.bba_content.valueEnhancementPrograms ?? [];
+      const error = validateProgrammes(programmes);
+      if (error) {
+        setFeedback({ type: 'error', text: error });
+        return;
+      }
+      value = {
+        ...settings.bba_content,
+        valueEnhancementPrograms: programmes.map((programme) => ({
+          ...programme,
+          title: programme.title.trim(),
+          focusArea: programme.focusArea.trim(),
+          description: programme.description.trim(),
+          outcomes: programme.outcomes.map((outcome) => outcome.trim()).filter(Boolean),
+        })),
+      };
+    }
     setSaving(true);
     setFeedback(null);
 
@@ -128,7 +187,7 @@ export default function AdminSettingsPage() {
       const { error } = await supabase
         .from('site_settings')
         .upsert(
-          { key: activeTab, value: settings[activeTab] },
+          { key: activeTab, value },
           { onConflict: 'key' },
         );
 
@@ -136,14 +195,9 @@ export default function AdminSettingsPage() {
         throw new Error(error.message);
       }
 
-      const tabConfig = TABS.find((t) => t.key === activeTab);
-      const rev = await triggerRevalidate(tabConfig?.revalidatePaths);
-      setFeedback({
-        type: 'success',
-        text: rev.ok
-          ? `Saved "${tabConfig?.label ?? activeTab}" and refreshed live website cache.`
-          : `Saved "${tabConfig?.label ?? activeTab}" (cache refresh warning: ${rev.error ?? 'unknown'}).`,
-      });
+      setPublishedSettings((current) => ({ ...current, [activeTab]: value }));
+      setSettings((current) => current[activeTab] === draft ? { ...current, [activeTab]: value } : current);
+      await refreshPublishedSection();
     } catch (err) {
       setFeedback({
         type: 'error',
@@ -163,20 +217,21 @@ export default function AdminSettingsPage() {
         <button
           type="button"
           onClick={handleSave}
-          disabled={saving || loading || loadError || settings[activeTab] == null}
+          disabled={saving || refreshing || loading || loadError || !dirty || settings[activeTab] == null}
           className="inline-flex items-center gap-2 bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-jain-royal disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
-          <span>{saving ? 'Saving…' : 'Save & Publish Tab'}</span>
+          <span>{saving ? 'Saving…' : 'Publish changes'}</span>
         </button>
       </div>
 
       {feedback && (
         <div
-          role="status"
+          role={feedback.type === 'error' ? 'alert' : 'status'}
           className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              : feedback.type === 'warning' ? 'border-amber-300 bg-amber-50 text-amber-900'
               : 'border-red-200 bg-red-50 text-red-800'
           }`}
         >
@@ -187,12 +242,22 @@ export default function AdminSettingsPage() {
       <div className="jgi-settings-workspace">
         <div className="jgi-settings-index" role="group" aria-label="Settings sections">
           {TABS.map((item) => (
-            <button key={item.key} type="button" disabled={saving} aria-pressed={item.key === activeTab}
-              onClick={() => { setActiveTab(item.key); setFeedback(null); }}>{item.label}</button>
+            <button key={item.key} type="button" disabled={saving || refreshing} aria-pressed={item.key === activeTab}
+              onClick={() => { setActiveTab(item.key); setFeedback(null); }}>{item.label}{dirtyTabs.some(({ key }) => key === item.key) && ' (draft)'}</button>
           ))}
         </div>
         <section className="jgi-settings-editor" aria-label={tab?.label}>
           <h2>{tab?.label}</h2>
+          {!loading && !loadError && settings[activeTab] != null && (
+            <p className="mb-3 text-sm text-jain-muted" role="status">
+              {dirty ? 'Unpublished changes' : pendingRefresh[activeTab] ? 'Saved, awaiting website refresh' : 'Published'}
+            </p>
+          )}
+          {pendingRefresh[activeTab] && (
+            <button type="button" className="jgi-admin-secondary mb-3" disabled={refreshing || saving} onClick={() => void refreshPublishedSection()}>
+              {refreshing ? 'Refreshing…' : 'Retry website refresh'}
+            </button>
+          )}
           {loading ? <p role="status">Loading settings…</p> : loadError ? (
             <button type="button" className="jgi-admin-secondary" onClick={() => retryLoad((v) => v + 1)}>Retry load</button>
           ) : settings[activeTab] == null ? (

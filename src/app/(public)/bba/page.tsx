@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { isPublishedDocument } from '@/lib/document-availability';
 import { publishedText } from '@/lib/published-text';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Link from 'next/link';
@@ -21,13 +22,13 @@ import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 export const metadata: Metadata = {
   title: 'BBA Programme (3 Years / 6 Semesters) — Curriculum, VEPs & Outcomes',
   description:
-    'Explore the 3-Year (6-Semester) Bachelor of Business Administration (BBA) at JAIN College, Hubli — affiliated to Karnatak University, Dharwad with 5 Value Enhancement Programmes.',
+    'Explore the 3-Year (6-Semester) Bachelor of Business Administration (BBA) at JAIN College, Hubli — affiliated to Karnatak University, Dharwad with integrated Value Enhancement Programmes.',
 };
 
 const GUIDE_LINKS = [
   { href: '#about-bba', label: 'About BBA' },
   { href: '#objectives-outcomes', label: 'Objectives & Outcomes' },
-  { href: '#veps', label: '5 Value Enhancement Programmes' },
+  { href: '#veps', label: 'Value Enhancement Programmes' },
   { href: '#curriculum', label: 'Semester I–VI Curriculum' },
   { href: '#pedagogy', label: 'Pedagogy & Assessment' },
 ];
@@ -41,7 +42,7 @@ export default async function BbaPage() {
 
   const { institution, bba_content: bba, fees, about_content: about } = settings;
   const hodMessage = about.leadershipMessages.find((m) => m.id === 'hod-bba');
-  const syllabusDoc = syllabusDocs[0] ?? null;
+  const syllabusDoc = syllabusDocs.find(isPublishedDocument) ?? null;
 
   const quickFacts = [
     { label: 'Degree', value: bba.degreeAwarded },
@@ -190,18 +191,18 @@ export default async function BbaPage() {
                 </div>
               </section>
 
-              {/* 5 Value Enhancement Programmes */}
+              {/* Value Enhancement Programmes */}
               <section id="veps" aria-labelledby="veps-heading" className="scroll-mt-24">
                 <div className="mb-5">
                   <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
                     <Sparkles className="h-3.5 w-3.5 text-jain-ice" aria-hidden="true" />
-                    <span>Career-Ready Differentiators</span>
+                    <span>Skills alongside the degree</span>
                   </p>
                   <h2
                     id="veps-heading"
                     className="mt-1 font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
                   >
-                    5 Integrated Value Enhancement Programmes (VEPs)
+                    {bba.valueEnhancementPrograms.length} Integrated Value Enhancement Programmes (VEPs)
                   </h2>
                 </div>
 
@@ -213,16 +214,17 @@ export default async function BbaPage() {
                           <span className="rounded-full bg-jain-ice px-2.5 py-0.5 font-tabular text-xs font-bold text-jain-navy">
                             VEP 0{idx + 1}
                           </span>
-                          <span className="text-xs font-semibold text-jain-royal">
-                            {vep.focusArea}
-                          </span>
+                          {vep.focusArea && (
+                            <span className="text-xs font-semibold text-jain-royal">{vep.focusArea}</span>
+                          )}
                         </div>
                         <h3 className="mt-3 font-serif text-lg font-bold text-jain-navy">
                           {vep.title}
                         </h3>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                          {vep.description}
-                        </p>
+                        {vep.description && (
+                          <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{vep.description}</p>
+                        )}
+                        {vep.outcomes.length > 0 && (
                         <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3">
                           {vep.outcomes.map((item) => (
                             <li
@@ -237,6 +239,7 @@ export default async function BbaPage() {
                             </li>
                           ))}
                         </ul>
+                        )}
                       </article>
                     </StaggerItem>
                   ))}
@@ -341,7 +344,7 @@ export default async function BbaPage() {
                       href="/admissions#enquiry-form"
                       className="inline-flex w-full items-center justify-center gap-2 bg-jain-blue px-4 py-3 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      <span>Apply Now for BBA</span>
+                      <span>Ask about admissions</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <Link

@@ -1,3 +1,4 @@
+import { updateLegacyProgrammes } from '@/data/value-enhancement';
 import { SEED_DATA } from '@/data/seed';
 import {
   createPublicSupabaseClient,
@@ -56,6 +57,10 @@ export async function getSiteSettings(): Promise<SiteSettingsMap> {
       }
     }
 
+    merged.bba_content = {
+      ...merged.bba_content,
+      valueEnhancementPrograms: updateLegacyProgrammes(merged.bba_content.valueEnhancementPrograms),
+    };
     return merged;
   } catch {
     return SEED_DATA.siteSettings;

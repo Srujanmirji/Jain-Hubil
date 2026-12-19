@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -12,8 +12,8 @@ const DEFAULT_FOCUS = 'center 72%';
 
 const eventSlides = [
   {
-    src: '/images/client/albums/infinity-fest-2025-26/photo-2.jpg',
-    title: 'Infinity Management Fest, 2025–26',
+    src: '/images/client/albums/infinity-fest-2025-26/photo-3.jpg',
+    title: 'Students presenting at Infinity Management Fest, 2025–26',
     focus: DEFAULT_FOCUS,
   },
   {
@@ -34,7 +34,6 @@ const DEFAULT_BANNERS = [
   '/images/brand/jain-college-banner.jpg',
   '/images/gallery/bba-freshers-meet-prarambh/1.jpg',
 ];
-const DEFAULT_APPLY_LABELS = ['apply for bba', 'ask about admissions'];
 
 export function HeroSection({ hero }: { hero: HeroSettings }) {
   const { openEnquiryDrawer } = useEnquiryDrawer();
@@ -54,11 +53,7 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
     .join(' ');
   const defaultApply =
     hero.primaryCtaHref === '/admissions#enquiry-form' || !hero.primaryCtaHref;
-  const applyLabel =
-    !hero.primaryCtaLabel ||
-    DEFAULT_APPLY_LABELS.includes(hero.primaryCtaLabel.toLowerCase())
-      ? 'Apply Now'
-      : hero.primaryCtaLabel;
+  const applyLabel = defaultApply ? 'Ask about admissions' : hero.primaryCtaLabel || 'BBA admissions';
   const customSecondary =
     hero.secondaryCtaHref &&
     hero.secondaryCtaLabel.toLowerCase() !== 'download brochure';
@@ -76,7 +71,7 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
           alt={slide.title}
           fill
           sizes="100vw"
-          style={{ objectPosition: slide.focus }}
+          style={{ ['--hero-focus']: slide.focus } as CSSProperties}
           priority={index === 0}
         />
         <figcaption className="sr-only" aria-live="polite">
@@ -85,7 +80,6 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
       </figure>
       <div className="jgi-wrap jgi-hero-wrap">
         <div className="jgi-hero-plate">
-          <p className="jgi-eyebrow">01 · Semester one</p>
           <h1>{headline || 'BBA at JAIN College, Hubli'}</h1>
           <p className="jgi-hero-sub">
             {hero.subheadline.startsWith('A rigorous 3-Year (6-Semester)')
@@ -94,13 +88,17 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
           </p>
           <div className="jgi-hero-actions">
             {defaultApply ? (
-              <button
-                type="button"
+              <Link
+                href="/admissions#enquiry-form"
                 className="jgi-button"
-                onClick={openEnquiryDrawer}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  openEnquiryDrawer();
+                }}
               >
                 {applyLabel}
-              </button>
+              </Link>
             ) : (
               <Link className="jgi-button" href={hero.primaryCtaHref}>
                 {applyLabel}

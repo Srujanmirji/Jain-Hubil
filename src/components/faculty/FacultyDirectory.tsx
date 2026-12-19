@@ -228,7 +228,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
         </div>
       ) : (
         <div className="mt-6 overflow-hidden rounded-2xl border border-jain-blue/15 bg-white shadow-xs">
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
+          <><p className="mb-2 text-sm text-jain-muted md:hidden" id="faculty-table-hint">Swipe or scroll the table sideways to see every column.</p><div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Faculty disclosure table" aria-describedby="faculty-table-hint">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
@@ -296,7 +296,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div></>
         </div>
       )}
     </div>

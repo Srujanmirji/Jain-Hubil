@@ -1,5 +1,7 @@
 'use client';
 
+import { useRecordDeletion } from '@/components/admin/useRecordDeletion';
+
 import { RecordPagination, RecordSearch, useRecordPage } from '@/components/admin/RecordPagination';
 
 import { useEffect, useRef, useState } from 'react';
@@ -32,6 +34,7 @@ const LABEL_CLASS =
   'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-700';
 
 export default function AdminCommitteesPage() {
+  const { confirmation, requestDeletion } = useRecordDeletion();
   const [committees, setCommittees] = useState<CommitteeRecord[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [form, setForm] = useState<CommitteeRecord | null>(null);
@@ -300,6 +303,7 @@ export default function AdminCommitteesPage() {
 
   return (
     <div className="space-y-6">
+      {confirmation}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-serif text-3xl font-bold text-jain-navy">Statutory committees</h1>
@@ -326,7 +330,7 @@ export default function AdminCommitteesPage() {
 
       {feedback && (
         <div
-          role="status"
+          role={feedback.type === 'error' ? 'alert' : 'status'}
           className={`border px-4 py-3 text-sm ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
@@ -507,7 +511,7 @@ export default function AdminCommitteesPage() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => void handleDeleteMember(m.id)}
+                          onClick={(event) => requestDeletion(event, { label: m.name, consequence: 'The member will be removed from this committee roster.', remove: () => handleDeleteMember(m.id) })}
                           className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                           aria-label={`Remove ${m.name}`}
                         >
@@ -591,7 +595,7 @@ export default function AdminCommitteesPage() {
                           )}
                           <button
                             type="button"
-                            onClick={() => void handleDeleteLinkedDoc(doc.id)}
+                            onClick={(event) => requestDeletion(event, { label: doc.title, consequence: 'This document record will be removed from the committee and public register.', remove: () => handleDeleteLinkedDoc(doc.id) })}
                             className="border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                             aria-label={`Delete ${doc.title}`}
                           >
