@@ -1,3 +1,5 @@
+import { governanceChartHref, isGovernanceChartEnabled } from '@/lib/governance-chart';
+
 export const navigation = [
   {
     name: 'About',
@@ -18,7 +20,7 @@ export const navigation = [
         name: 'Leadership and governance',
         links: [
           ['Director’s Message', '/about#leadership-heading'],
-          ['Governance', '/about#governance'],
+          ...(isGovernanceChartEnabled() ? [['Governance', governanceChartHref]] : []),
           ['Affiliations and Approvals', '/mandatory-disclosure'],
         ],
       },

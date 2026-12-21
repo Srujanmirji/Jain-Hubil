@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { SEED_DATA } from '@/data/seed';
 import HomePage from '@/app/(public)/page';
@@ -56,7 +56,10 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
   });
 
   describe('About Page (/about)', () => {
-    it('renders college branding, current leadership, org chart, and campus address', async () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it('renders college branding, current leadership and campus address while hiding the governance chart', async () => {
+      vi.stubEnv('NEXT_PUBLIC_SHOW_GOVERNANCE_CHART', undefined);
       const ui = await AboutPage();
       const { container } = render(ui);
 
@@ -77,14 +80,8 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       expect(screen.getAllByText(/Maya Kulhalli/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText(/Dr\. Tanuja B/i).length).toBeGreaterThanOrEqual(1);
 
-      // Organizational Chart section
-      expect(screen.getByRole('heading', { name: /Organizational Chart/i })).toBeInTheDocument();
-      expect(
-        screen.getByRole('heading', { name: 'Founder Chairman (Jain Group of Institutions)' }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole('heading', { name: 'Professor' }),
-      ).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: /Organizational Chart/i })).not.toBeInTheDocument();
+      expect(screen.queryByText('AICTE Governance Transparency')).not.toBeInTheDocument();
 
       // Campus address & statutory quick links
       expect(
@@ -107,6 +104,15 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       const fullText = container.textContent ?? '';
       expect(fullText).not.toMatch(/\bPUC\b/i);
       expect(fullText).not.toMatch(/\bB\.?\s?Com\b/i);
+    });
+
+    it('restores the governance chart when enabled', async () => {
+      vi.stubEnv('NEXT_PUBLIC_SHOW_GOVERNANCE_CHART', 'true');
+      render(await AboutPage());
+
+      const heading = screen.getByRole('heading', { name: 'Organizational Chart & Governance Hierarchy' });
+      expect(heading).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Founder Chairman (Jain Group of Institutions)' })).toBeInTheDocument();
     });
   });
 });
