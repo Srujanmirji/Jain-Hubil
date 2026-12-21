@@ -69,8 +69,8 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
       render(<FacultyDirectory faculty={SEED_DATA.faculty} />);
 
       // Default Card view shows faculty cards
-      expect(screen.getByText('Mrs. Maya Kulhalli')).toBeInTheDocument();
-      expect(screen.getByText('Mrs. Tanuja B')).toBeInTheDocument();
+      expect(screen.getByText('Dr. Maya Kulhalli')).toBeInTheDocument();
+      expect(screen.getByText('Dr. Tanuja B')).toBeInTheDocument();
 
       // Switch to AICTE Table view
       const tableViewBtn = screen.getByRole('button', { name: /AICTE Table View/i });
@@ -89,8 +89,8 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
       // Filter by search input
       const searchInput = screen.getByRole('searchbox', { name: /Search faculty/i });
       fireEvent.change(searchInput, { target: { value: 'Tanuja' } });
-      expect(screen.getByText('Mrs. Tanuja B')).toBeInTheDocument();
-      expect(screen.queryByText('Mrs. Maya Kulhalli')).not.toBeInTheDocument();
+      expect(screen.getByText('Dr. Tanuja B')).toBeInTheDocument();
+      expect(screen.queryByText('Dr. Maya Kulhalli')).not.toBeInTheDocument();
 
       // Toggle back to Card View
       const cardViewBtn = screen.getByRole('button', { name: /Card View/i });

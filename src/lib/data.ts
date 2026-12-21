@@ -1,3 +1,4 @@
+import { updatePublicContent, updateSiteSettings, updatedDesignation } from '@/lib/college-content';
 import { updateLegacyProgrammes } from '@/data/value-enhancement';
 import { SEED_DATA } from '@/data/seed';
 import {
@@ -61,7 +62,7 @@ export async function getSiteSettings(): Promise<SiteSettingsMap> {
       ...merged.bba_content,
       valueEnhancementPrograms: updateLegacyProgrammes(merged.bba_content.valueEnhancementPrograms),
     };
-    return merged;
+    return updateSiteSettings(merged);
   } catch {
     return SEED_DATA.siteSettings;
   }
@@ -74,19 +75,28 @@ export async function getFaculty(): Promise<FacultyMember[]> {
 
   try {
     const supabase = createPublicSupabaseClient();
-    const { data, error } = await supabase
+    const existingColumns = 'id, name, designation, qualification, specialization, experience_years, joining_date, aicte_id, email, photo_url, cv_pdf_url, is_hod, sort_order, is_active';
+    const queryFaculty = (columns: string) => supabase
       .from('faculty')
-      .select(
-        'id, name, designation, qualification, specialization, experience_years, joining_date, aicte_id, email, photo_url, cv_pdf_url, is_hod, sort_order, is_active'
-      )
+      .select(columns)
       .eq('is_active', true)
       .order('sort_order', { ascending: true });
+    let { data, error } = await queryFaculty(
+      existingColumns + ', corporate_experience_years, academic_experience_years',
+    );
+    if (error?.code === '42703') {
+      ({ data, error } = await queryFaculty(existingColumns));
+    }
 
     if (error || !data || data.length === 0) {
       return SEED_DATA.faculty;
     }
 
-    return data as FacultyMember[];
+    return updatePublicContent(data as unknown as FacultyMember[]).map((member) => ({
+      ...member,
+      designation: updatedDesignation(member.name, member.designation),
+      is_hod: /\bTanuja B\b/i.test(member.name) ? false : member.is_hod,
+    }));
   } catch {
     return SEED_DATA.faculty;
   }
@@ -132,10 +142,14 @@ export async function getCommittees(): Promise<CommitteeWithMembers[]> {
     const members = (membersRes.error ? [] : membersRes.data ?? []) as CommitteeMember[];
     const docs = (docsRes.error ? [] : docsRes.data ?? []) as DocumentRecord[];
 
-    return (committeesRes.data as CommitteeRecord[]).map((committee) => ({
+    return updatePublicContent(committeesRes.data as CommitteeRecord[]).map((committee) => ({
       ...committee,
-      members: members.filter((member) => member.committee_id === committee.id),
-      documents: docs.filter((doc) => doc.committee_id === committee.id),
+      members: updatePublicContent(members.filter((member) => member.committee_id === committee.id))
+        .map((member) => ({
+          ...member,
+          designation: updatedDesignation(member.name, member.designation ?? '') || member.designation,
+        })),
+      documents: updatePublicContent(docs.filter((doc) => doc.committee_id === committee.id)),
     }));
   } catch {
     return SEED_DATA.committees;
@@ -170,7 +184,7 @@ export async function getDocuments(category?: string): Promise<DocumentRecord[]>
       return fallback;
     }
 
-    return data as DocumentRecord[];
+    return updatePublicContent(data as DocumentRecord[]);
   } catch {
     return fallback;
   }
@@ -192,7 +206,7 @@ export async function getBbaSemesters(): Promise<BbaSemester[]> {
       return SEED_DATA.bbaSemesters;
     }
 
-    return data as BbaSemester[];
+    return updatePublicContent(data as BbaSemester[]);
   } catch {
     return SEED_DATA.bbaSemesters;
   }
@@ -234,7 +248,7 @@ export async function getPlacements(): Promise<{
         ? SEED_DATA.recruiters
         : (recruitersRes.data as Recruiter[]);
 
-    return { stats, recruiters };
+    return updatePublicContent({ stats, recruiters });
   } catch {
     return {
       stats: SEED_DATA.placementStats,
@@ -270,9 +284,9 @@ export async function getGalleryAlbums(): Promise<GalleryAlbumWithPhotos[]> {
 
     const photos = (photosRes.error ? [] : photosRes.data ?? []) as GalleryPhoto[];
 
-    return (albumsRes.data as GalleryAlbum[]).map((album) => ({
+    return updatePublicContent(albumsRes.data as GalleryAlbum[]).map((album) => ({
       ...album,
-      photos: photos.filter((photo) => photo.album_id === album.id),
+      photos: updatePublicContent(photos.filter((photo) => photo.album_id === album.id)),
     }));
   } catch {
     return SEED_DATA.galleryAlbums;
@@ -297,7 +311,7 @@ export async function getNoticesEvents(): Promise<NoticeEvent[]> {
       return SEED_DATA.noticesEvents;
     }
 
-    return data as NoticeEvent[];
+    return updatePublicContent(data as NoticeEvent[]);
   } catch {
     return SEED_DATA.noticesEvents;
   }

@@ -1,5 +1,7 @@
 'use client';
 
+import { staffUrl } from '@/lib/site-origins';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { brochureLinkLabel } from '@/lib/document-availability';
@@ -54,7 +56,7 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
     <footer className="bg-jain-navy text-jain-bone/85 border-t border-jain-powder/15">
       <div className="jgi-wrap py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: Institutional Brand & Vidyanagar BBA Campus Contact */}
+          {/* Column 1: Institutional Brand & Campus Contact */}
           <div className="lg:col-span-4">
             <div className="inline-flex items-center rounded-sm bg-white px-3 py-1.5">
               <Image
@@ -252,11 +254,11 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
       <div className="border-t border-jain-powder/15 bg-jain-midnight pb-20 md:pb-0">
         <div className="jgi-wrap flex flex-col items-center justify-between gap-3 py-4 text-xs text-jain-powder/85 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {institution.name} ({institution.trustName}). Exclusive BBA Campus, Hubli. All rights reserved.
+            © {new Date().getFullYear()} {institution.name} ({institution.trustName}). All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-5">
             <Link href="/privacy" className="jgi-footer-link">Privacy policy</Link>
-            <Link href="/admin/login" className="jgi-footer-link">Staff sign-in</Link>
+            <Link href={staffUrl('/admin/login')} className="jgi-footer-link">Staff sign-in</Link>
             <AccessibilityToolbar />
           </div>
         </div>

@@ -134,7 +134,7 @@ export default async function OpenGraphImage() {
                   fontWeight: 500,
                 }}
               >
-                Centre for Management Studies
+                Jain Group of Institutions
               </span>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default async function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            Vidyanagar Campus · Hubli
+            Campus · Hubli
           </div>
         </div>
 
@@ -210,7 +210,7 @@ export default async function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            3-Year Full-Time BBA · Affiliated to Karnatak University, Dharwad · Integrated Value Enhancement Programmes
+            3-Year Full-Time BBA · Affiliated to Karnataka University, Dharwad · Integrated Value Enhancement Programmes
           </p>
         </div>
 

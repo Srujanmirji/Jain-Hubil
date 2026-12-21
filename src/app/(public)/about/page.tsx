@@ -20,9 +20,9 @@ import { Reveal } from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 
 export const metadata: Metadata = {
-  title: 'About JAIN College, Hubli — JGI Group Legacy, Vision & Governance',
+  title: 'About JAIN College, Hubli — Jain Group of Institutions Legacy, Vision & Governance',
   description:
-    'Learn about JAIN College, Hubli (Vidyanagar BBA Campus), JGI Group legacy, Vision & Mission, Leadership Messages, Organizational Chart, and AICTE compliance.',
+    'Learn about JAIN College, Hubli, Jain Group of Institutions legacy, Vision & Mission, Leadership Messages, Organizational Chart, and AICTE compliance.',
 };
 
 function getInitials(name: string): string {
@@ -44,8 +44,8 @@ export default async function AboutPage() {
       <PublicPageHeader
         title={`About ${institution.name}`}
         shortTitle="About"
-        eyebrow="Centre for Management Studies"
-        description="Vidyanagar BBA Campus · Affiliated to Karnatak University, Dharwad"
+        eyebrow="Jain Group of Institutions"
+        description="Campus · Affiliated to Karnataka University, Dharwad"
         imageSrc="/images/client/highlights/campus-group.jpg"
         imagePosition="center 40%"
         actions={
@@ -239,7 +239,7 @@ export default async function AboutPage() {
                 Organizational Chart &amp; Governance Hierarchy
               </h2>
               <p className="mt-3 text-base text-blue-100/90">
-                Clear institutional reporting structure from the JGI Group leadership to campus
+                Clear institutional reporting structure from the Jain Group of Institutions leadership to campus
                 academics, placement cell, NSS, and AICTE statutory committees.
               </p>
             </div>
@@ -271,7 +271,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Vidyanagar Campus Profile & Quick Statutory Links (Ice-Blue Band) */}
+      {/* Campus Profile & Quick Statutory Links (Ice-Blue Band) */}
       <section className="bg-jain-ice jgi-interior-section" aria-labelledby="campus-profile-heading">
         <div className="jgi-wrap">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -285,7 +285,7 @@ export default async function AboutPage() {
                   id="campus-profile-heading"
                   className="mt-2 font-serif text-3xl font-bold text-jain-navy"
                 >
-                  Vidyanagar Campus Profile
+                  Campus Profile
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-slate-700">
                   {about.campusProfile}

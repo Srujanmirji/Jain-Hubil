@@ -1,0 +1,73 @@
+import type { SiteSettingsMap } from '@/types/database';
+
+const isMaya = (name: string) => /\bMaya Kulhalli\b/i.test(name);
+const isTanuja = (name: string) => /\bTanuja B\b/i.test(name);
+const isDinesh = (name: string) => /\bDinesh Nilkant\b/i.test(name);
+
+export function updateCollegeCopy(value: string): string {
+  return value
+    .replace(/\bJGI Group(?: \(Jain Group of Institutions\))?/gi, 'Jain Group of Institutions')
+    .replace(/Centre (?:for|of) Management Studies/gi, 'Jain Group of Institutions')
+    .replace(/\bKarnatak University\b/gi, 'Karnataka University')
+    .replace(/Recognised by Govt\. of Karnataka & AICTE/gi, 'Approved by AICTE')
+    .replace(/,\s*Vidyanagar\b/gi, '')
+    .replace(/\bVidyanagar\s+(?:BBA\s+)?campus\b/gi, 'campus')
+    .replace(/\bVidyanagar\b\s*/gi, '')
+    .replace(/\b(?:Mrs|Ms)\.\s+(Maya Kulhalli|Tanuja B)\b/gi, 'Dr. $1');
+}
+
+// CMS rows predate the copy update. Preserve their custom entries and asset URLs.
+export function updatePublicContent<T>(value: T): T {
+  if (typeof value === 'string' && !/^(?:[a-z]+:|\/)/i.test(value)) {
+    return updateCollegeCopy(value) as T;
+  }
+  if (Array.isArray(value)) return value.map(updatePublicContent) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [key, updatePublicContent(entry)]),
+    ) as T;
+  }
+  return value;
+}
+
+export function updatedDesignation(name: string, designation: string): string {
+  if (isMaya(name)) return 'Director and Principal';
+  if (isTanuja(name)) return 'Professor';
+  return designation;
+}
+
+export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
+  const updated = updatePublicContent(settings);
+  updated.institution.mapEmbedUrl = updated.institution.mapEmbedUrl?.replace(/(?:\+|%20)Vidyanagar\b/gi, '') ?? '';
+  const about = updated.about_content;
+  const originalChart = about.orgChart;
+  const previousDirector = originalChart.find((node) => isDinesh(node.holder));
+  const removedTitle = previousDirector?.title;
+  const originalMayaTitle = originalChart.find((node) => isMaya(node.holder))?.title;
+  const originalTanujaTitle = originalChart.find((node) => isTanuja(node.holder))?.title;
+
+  about.leadershipMessages = about.leadershipMessages
+    .filter((message) => !isDinesh(message.name))
+    .map((message) => ({
+      ...message,
+      role: updatedDesignation(message.name, message.role),
+    }));
+  about.orgChart = originalChart
+    .filter((node) => !isDinesh(node.holder))
+    .map((node) => {
+      let reportsTo = node.reportsTo;
+      if (reportsTo && reportsTo === removedTitle) {
+        reportsTo = isMaya(node.holder) ? previousDirector?.reportsTo : 'Director and Principal';
+      } else if (reportsTo && (reportsTo === originalMayaTitle || reportsTo === originalTanujaTitle)) {
+        reportsTo = 'Director and Principal';
+      }
+      return { ...node, title: updatedDesignation(node.holder, node.title), reportsTo };
+    });
+  updated.disclosure_meta.sections = updated.disclosure_meta.sections.map((section) => ({
+    ...section,
+    details: section.details
+      .filter((detail) => !isDinesh(detail.value))
+      .map((detail) => ({ ...detail, label: updatedDesignation(detail.value, detail.label) })),
+  }));
+  return updated;
+}

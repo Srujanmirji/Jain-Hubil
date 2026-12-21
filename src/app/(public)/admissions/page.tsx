@@ -120,7 +120,7 @@ export default async function AdmissionsPage() {
                   </h3>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
-                  As prescribed under Karnatak University, Dharwad (KUD) BBA regulations:
+                  As prescribed under Karnataka University, Dharwad (KUD) BBA regulations:
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {admissions.partILanguages.map((lang) => (
@@ -380,9 +380,9 @@ export default async function AdmissionsPage() {
                 Speak with Our BBA Admissions Counsellors
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-blue-100/90">
-                Have questions about eligibility, Karnatak University registration, Value
+                Have questions about eligibility, Karnataka University registration, Value
                 Enhancement Programmes, or campus visits? Fill out the enquiry form or walk in to
-                our Vidyanagar campus during visiting hours ({institution.visitingHours}).
+                our campus during visiting hours ({institution.visitingHours}).
               </p>
               <div className="mt-6 border border-white/15 bg-white/10 p-4 text-xs text-blue-100">
                 <p className="font-semibold text-white">{institution.campusName}</p>

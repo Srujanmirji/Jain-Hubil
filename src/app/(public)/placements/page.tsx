@@ -185,7 +185,7 @@ export default async function PlacementsPage() {
                     Campus Recruitment Drives
                   </p>
                   <h3 className="mt-1 font-serif text-lg font-bold text-jain-navy">
-                    Recruiters at Vidyanagar Campus — Connect to Career
+                    Recruiters on Campus — Connect to Career
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
                     Corporate hiring panels and industry experts (including
@@ -218,7 +218,7 @@ export default async function PlacementsPage() {
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
                     Proud JAIN College, Hubli alumna Rushali Doshi receiving a
                     prestigious national award, exemplifying the leadership
-                    nurtured on our Vidyanagar campus.
+                    nurtured on our campus.
                   </p>
                 </figcaption>
               </figure>

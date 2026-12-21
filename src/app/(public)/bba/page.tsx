@@ -22,7 +22,7 @@ import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 export const metadata: Metadata = {
   title: 'BBA Programme (3 Years / 6 Semesters) — Curriculum, VEPs & Outcomes',
   description:
-    'Explore the 3-Year (6-Semester) Bachelor of Business Administration (BBA) at JAIN College, Hubli — affiliated to Karnatak University, Dharwad with integrated Value Enhancement Programmes.',
+    'Explore the 3-Year (6-Semester) Bachelor of Business Administration (BBA) at JAIN College, Hubli — affiliated to Karnataka University, Dharwad with integrated Value Enhancement Programmes.',
 };
 
 const GUIDE_LINKS = [
@@ -123,7 +123,7 @@ export default async function BbaPage() {
                 <div className="border border-jain-border bg-jain-ice p-6 ">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
                     <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                    <span>From the Desk of HOD – BBA</span>
+                    <span>From the faculty</span>
                   </div>
                   <blockquote className="mt-3 font-serif text-lg italic leading-relaxed text-jain-navy">
                     &ldquo;

@@ -1,3 +1,4 @@
+import { siteOrigins } from '@/lib/site-origins';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
@@ -14,6 +15,42 @@ function hasSupabaseEnv(): boolean {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const isStaffPage = /^\/admin(?:\/|$)/i.test(pathname);
+  const isStaffApi = /^\/api\/(?:admin|revalidate)(?:\/|$)/i.test(pathname);
+  const canRedirect = request.method === 'GET' || request.method === 'HEAD';
+  const origins = siteOrigins();
+  const requestHost = (request.headers.get('host') ?? request.nextUrl.host).toLowerCase();
+  const onAdminHost = origins?.admin.host === requestHost;
+
+  if (origins) {
+    if (!onAdminHost && (isStaffPage || isStaffApi)) {
+      if (isStaffApi || !canRedirect) return new NextResponse(null, { status: 404 });
+      const target = new URL(origins.admin);
+      target.pathname = pathname;
+      target.search = request.nextUrl.search;
+      return NextResponse.redirect(target);
+    }
+
+    if (onAdminHost && !isStaffPage && !isStaffApi && pathname !== '/api/health') {
+      if (!canRedirect || /^\/api(?:\/|$)/i.test(pathname)) {
+        return new NextResponse(null, { status: 404 });
+      }
+      if (pathname === '/') return NextResponse.redirect(new URL('/admin', origins.admin));
+      const target = new URL(origins.publicSite);
+      target.pathname = pathname;
+      target.search = request.nextUrl.search;
+      return NextResponse.redirect(target);
+    }
+  }
+
+  if (!isStaffPage) return NextResponse.next();
+
+  const authOrigin = onAdminHost && origins ? origins.admin : request.nextUrl.origin;
+  const loginRedirect = () => {
+    const target = new URL('/admin/login', authOrigin);
+    target.searchParams.set('next', pathname + request.nextUrl.search);
+    return NextResponse.redirect(target);
+  };
   const isLoginRoute =
     pathname === '/admin/login' || pathname.startsWith('/admin/login/');
 
@@ -21,9 +58,7 @@ export async function middleware(request: NextRequest) {
     if (isLoginRoute) {
       return NextResponse.next();
     }
-    const loginUrl = new URL('/admin/login', request.url);
-    loginUrl.searchParams.set('next', pathname);
-    return NextResponse.redirect(loginUrl);
+    return loginRedirect();
   }
 
   let response = NextResponse.next({
@@ -74,18 +109,20 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!user && !isLoginRoute) {
-    const loginUrl = new URL('/admin/login', request.url);
-    loginUrl.searchParams.set('next', pathname);
-    return NextResponse.redirect(loginUrl);
+    const redirect = loginRedirect();
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
   }
 
   if (user && isLoginRoute) {
-    return NextResponse.redirect(new URL('/admin', request.url));
+    const redirect = NextResponse.redirect(new URL('/admin', authOrigin));
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
   }
 
   return response;
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/((?!_next/|images/|documents/|favicon.ico).*)'],
 };

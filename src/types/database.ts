@@ -234,6 +234,8 @@ export interface FacultyMember {
   qualification: string;
   specialization: string | null;
   experience_years: number | null;
+  corporate_experience_years?: number | null;
+  academic_experience_years?: number | null;
   joining_date: string | null;
   aicte_id: string | null;
   email: string | null;

@@ -14,7 +14,7 @@ import { HomeScrollChoreography } from '@/components/home/HomeScrollChoreography
 export const metadata: Metadata = {
   title: 'BBA Programme at JAIN College, Hubli',
   description:
-    'Explore the BBA programme, admissions, faculty and student life at the Centre for Management Studies, JAIN College, Hubli.',
+    'Explore the BBA programme, admissions, faculty and student life at the Jain Group of Institutions, JAIN College, Hubli.',
 };
 
 const VEP_TAGLINES: Record<string, string> = {
@@ -80,9 +80,8 @@ export default async function HomePage() {
               by doing business<span className="jgi-dot" aria-hidden="true">.</span>
             </h2>
             <p>
-              A practical, industry-aligned BBA at the Vidyanagar campus of
-              Karnatak University, Dharwad, that helps you build real business
-              capabilities, not just a degree.
+              Study business through projects, industry visits and an internship at JAIN College, Hubli.
+              The BBA is affiliated to Karnataka University, Dharwad, and approved by AICTE.
             </p>
             <ul className="jgi-facts">
               <li>
@@ -108,7 +107,7 @@ export default async function HomePage() {
             <figure className="jgi-editorial-photo">
               <Image
                 src="/images/client/highlights/faculty-team.jpeg"
-                alt="JAIN College, Hubli BBA faculty team at the Vidyanagar campus"
+                alt="JAIN College, Hubli BBA faculty team at the campus"
                 fill
                 sizes="(max-width: 912px) 100vw, 48vw"
               />
@@ -198,7 +197,7 @@ export default async function HomePage() {
             <figure className="jgi-editorial-photo">
               <Image
                 src="/images/client/highlights/recruiters-placements.jpeg"
-                alt="JAIN College, Hubli BBA students and recruiters at the Vidyanagar campus"
+                alt="JAIN College, Hubli BBA students and recruiters at the campus"
                 fill
                 sizes="(max-width: 912px) 100vw, 56vw"
               />
@@ -217,7 +216,7 @@ export default async function HomePage() {
             <div className="flex flex-col gap-3 border-b border-jain-powder/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-jain-powder">
-                  Campus Desk · Vidyanagar
+                  Campus Desk
                 </p>
                 <h2
                   id="campus-notices-heading"

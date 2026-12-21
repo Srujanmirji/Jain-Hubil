@@ -16,7 +16,7 @@ export function InstitutionJsonLd({ institution }: InstitutionJsonLdProps) {
     url: normalizedUrl,
     logo: `${normalizedUrl}/images/brand/favicon.png`,
     description:
-      'JAIN College, Hubli (JGI Group) — Exclusive Bachelor of Business Administration (BBA) campus in Vidyanagar, Hubballi, affiliated to Karnatak University, Dharwad.',
+      'JAIN College, Hubli (Jain Group of Institutions) — Exclusive Bachelor of Business Administration (BBA) campus, Hubballi, affiliated to Karnataka University, Dharwad.',
     telephone: institution.landline,
     email: institution.emails[0] ?? 'info.hbl@jaincollege.ac.in',
     address: {

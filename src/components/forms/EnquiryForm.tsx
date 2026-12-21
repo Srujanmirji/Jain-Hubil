@@ -33,7 +33,7 @@ const INITIAL_STATE: FormState = {
 export function EnquiryForm({
   institution,
   heading = 'BBA Admissions Enquiry',
-  subheading = 'Submit your details and our Vidyanagar campus admissions counsellor will reach out with programme, fee, and counselling information.',
+  subheading = 'Submit your details and our campus admissions counsellor will reach out with programme, fee, and counselling information.',
   idPrefix = 'page-enquiry',
 }: EnquiryFormProps) {
   const [form, setForm] = useState<FormState>(INITIAL_STATE);

@@ -1,3 +1,4 @@
+import { staffUrl } from '@/lib/site-origins';
 import { NextResponse } from 'next/server';
 import {
   createAdminSupabaseClient,
@@ -157,7 +158,7 @@ export async function POST(request: Request) {
       `Submitter Type: ${data.submitter_type}`,
       `Anonymous: ${data.is_anonymous ? 'Yes' : 'No'}`,
       `Subject: ${data.subject}`,
-      `Review in /admin/inbox?tab=grievances.`,
+      `Review in ${staffUrl('/admin/inbox?tab=grievances')}.`,
     ].join('\n'),
   });
 

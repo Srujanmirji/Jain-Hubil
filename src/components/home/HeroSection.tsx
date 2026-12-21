@@ -16,7 +16,7 @@ import type { HeroSettings } from '@/types/database';
 const CAMPUS_SLIDES = [
   {
     src: '/images/client/highlights/campus-group.jpg',
-    title: 'BBA students at the JAIN College, Hubli Vidyanagar campus entrance',
+    title: 'BBA students at the JAIN College, Hubli campus entrance',
     focus: 'center 42%',
   },
   {

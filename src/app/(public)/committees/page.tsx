@@ -8,7 +8,7 @@ import { CommitteesView } from '@/components/compliance/CommitteesView';
 export const metadata: Metadata = {
   title: 'Statutory Committees & Cells — Anti-Ragging, SGRC, ICC (POSH), SC/ST & IQAC',
   description:
-    'AICTE APH 2024–27 statutory committees at JAIN College, Hubli: Anti-Ragging Committee & Squad (1800-180-5522), SGRC & Karnatak University Ombudsman, ICC (POSH), SC/ST & Equal Opportunity Cell, and IQAC.',
+    'AICTE APH 2024–27 statutory committees at JAIN College, Hubli: Anti-Ragging Committee & Squad (1800-180-5522), SGRC & Karnataka University Ombudsman, ICC (POSH), SC/ST & Equal Opportunity Cell, and IQAC.',
 };
 
 export default async function CommitteesPage() {
