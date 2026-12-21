@@ -131,7 +131,7 @@ export function SemesterCurriculum({
               tabIndex={0}
               aria-label="Semester subjects"
             >
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <th scope="col" className="py-2.5 pr-4">

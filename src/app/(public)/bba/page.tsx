@@ -71,6 +71,15 @@ export default async function BbaPage() {
         }
       />
 
+      {/* Mobile & Tablet Horizontal Jump Nav (Desktop uses sticky left sidebar) */}
+      <nav aria-label="BBA sections" className="jgi-wrap jgi-section-nav lg:hidden">
+        {GUIDE_LINKS.map((item) => (
+          <a key={item.href} href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
       {/* Main 2-Column Editorial Layout: Sticky Left Programme Guide + Right Content */}
       <section className="jgi-interior-section">
         <div className="jgi-wrap">

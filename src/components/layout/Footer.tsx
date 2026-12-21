@@ -180,21 +180,23 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                   <ShieldAlert className="h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
                   <span>24×7 Anti-Ragging Helpline</span>
                 </div>
-                <a
-                  href={`tel:${helplineDigits}`}
-                  className="mt-1.5 block font-display text-2xl font-bold tracking-wide text-white hover:text-jain-cta"
-                >
-                  {helplineDisplay}
-                </a>
-                <a
-                  href={antiRaggingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-xs text-jain-powder hover:text-white hover:underline"
-                >
-                  <span>National Anti-Ragging Portal</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
+                <div className="mt-1.5 flex flex-col items-start">
+                  <a
+                    href={`tel:${helplineDigits}`}
+                    className="font-display text-2xl font-bold tracking-wide text-white hover:text-jain-cta"
+                  >
+                    {helplineDisplay}
+                  </a>
+                  <a
+                    href={antiRaggingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-jain-powder hover:text-white hover:underline"
+                  >
+                    <span>National Anti-Ragging Portal</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
 
               <div className="flex flex-col gap-1 text-sm">

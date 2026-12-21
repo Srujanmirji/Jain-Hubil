@@ -251,11 +251,16 @@ html.focus-highlight *:focus-visible {
 }
 .jgi-utility-links {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
+  margin-inline-start: auto;
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
+  max-width: 100%;
+}
+@media (max-width: 58rem) {
+  .jgi-utility-location { display: none; }
 }
 .jgi-utility-links::-webkit-scrollbar { display: none; }
 .jgi-utility a {
@@ -885,8 +890,8 @@ html.focus-highlight *:focus-visible {
   transform: translateY(-50%);
 }
 .jgi-hero-ctrl-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   border: 1px solid rgb(248 247 243 / 0.35);
   background: rgb(7 22 43 / 0.5);
@@ -1129,8 +1134,13 @@ html.focus-highlight *:focus-visible {
     background: linear-gradient(180deg, rgb(7 22 43 / 0.55) 0%, rgb(7 22 43 / 0.35) 35%, rgb(7 22 43 / 0.88) 72%, rgb(7 22 43 / 0.96) 100%);
   }
   .jgi-split { grid-template-columns: 1fr; }
-  .jgi-facts { grid-template-columns: 1fr 1fr; }
-  .jgi-facts li:nth-child(2) { border-inline-end: none; }
+  .jgi-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .jgi-facts li { padding-inline-end: 0.65rem; }
+  .jgi-facts strong { font-size: clamp(2rem, 7vw, 2.5rem); }
+  .jgi-facts li > span { font-size: 0.66rem; letter-spacing: 0.04em; }
 }
 
 /* ==========================================================================
@@ -1235,7 +1245,7 @@ html.focus-highlight *:focus-visible {
 .jgi-public a:not([class]), .jgi-staff a:not([class]) { text-underline-offset: 0.2em; }
 .jgi-public a:is(.inline-flex,.flex), .jgi-staff a:is(.inline-flex,.flex) { min-height: 44px; }
 .jgi-public .overflow-x-auto:focus-visible { outline-offset: -3px; }
-.jgi-public :is(p,dd,td) { overflow-wrap: anywhere; }
+.jgi-public :is(p,dd,td) { overflow-wrap: break-word; }
 .jgi-public :is(a[href^="tel:"], a[href^="mailto:"]) { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Interior Section Helpers */

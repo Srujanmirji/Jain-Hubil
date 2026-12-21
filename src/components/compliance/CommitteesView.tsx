@@ -245,8 +245,11 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
           </div>
 
           <div className="mt-3 overflow-hidden border border-slate-200">
+            <p className="border-b border-jain-border bg-jain-bone px-3 py-1.5 text-xs text-jain-muted sm:hidden">
+              Swipe sideways to view full member roster.
+            </p>
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
                     <th scope="col" className="px-4 py-3">
