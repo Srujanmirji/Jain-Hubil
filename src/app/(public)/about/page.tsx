@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { publishedText } from '@/lib/published-text';
+import { isGovernanceChartEnabled } from '@/lib/governance-chart';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,7 +23,7 @@ import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 export const metadata: Metadata = {
   title: 'About JAIN College, Hubli — Jain Group of Institutions Legacy, Vision & Governance',
   description:
-    'Learn about JAIN College, Hubli, Jain Group of Institutions legacy, Vision & Mission, Leadership Messages, Organizational Chart, and AICTE compliance.',
+    'Learn about JAIN College, Hubli, Jain Group of Institutions legacy, Vision & Mission, Leadership Messages, and AICTE compliance.',
 };
 
 function getInitials(name: string): string {
@@ -219,57 +220,58 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Organizational Chart & Governance (Deep Navy Band) */}
-      <section
-        id="governance"
-        className="bg-jain-navy py-16 text-white lg:py-24"
-        aria-labelledby="org-chart-heading"
-      >
-        <div className="jgi-wrap">
-          <Reveal>
-            <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-ice">
-                <Network className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>AICTE Governance Transparency</span>
-              </p>
-              <h2
-                id="org-chart-heading"
-                className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl"
-              >
-                Organizational Chart &amp; Governance Hierarchy
-              </h2>
-              <p className="mt-3 text-base text-blue-100/90">
-                Clear institutional reporting structure from the Jain Group of Institutions leadership to campus
-                academics, placement cell, NSS, and AICTE statutory committees.
-              </p>
-            </div>
-          </Reveal>
+      {isGovernanceChartEnabled() && (
+        <section
+          id="governance"
+          className="bg-jain-navy py-16 text-white lg:py-24"
+          aria-labelledby="org-chart-heading"
+        >
+          <div className="jgi-wrap">
+            <Reveal>
+              <div className="max-w-3xl">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-ice">
+                  <Network className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>AICTE Governance Transparency</span>
+                </p>
+                <h2
+                  id="org-chart-heading"
+                  className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl"
+                >
+                  Organizational Chart &amp; Governance Hierarchy
+                </h2>
+                <p className="mt-3 text-base text-blue-100/90">
+                  Clear institutional reporting structure from the Jain Group of Institutions leadership to campus
+                  academics, placement cell, NSS, and AICTE statutory committees.
+                </p>
+              </div>
+            </Reveal>
 
-          <ol className="mt-10 space-y-4">
-            {about.orgChart.map((node, index) => (
-              <li
-                key={node.title}
-                className="flex flex-col justify-between gap-2 border border-white/15 bg-white/5 px-6 py-5 backdrop-blur-sm sm:flex-row sm:items-center"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jain-blue font-tabular text-sm font-bold text-white">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-lg font-bold text-white">{node.title}</h3>
-                    <p className="text-sm font-medium text-blue-200">{publishedText(node.holder, 'Awaiting publication')}</p>
+            <ol className="mt-10 space-y-4">
+              {about.orgChart.map((node, index) => (
+                <li
+                  key={node.title}
+                  className="flex flex-col justify-between gap-2 border border-white/15 bg-white/5 px-6 py-5 backdrop-blur-sm sm:flex-row sm:items-center"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jain-blue font-tabular text-sm font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-serif text-lg font-bold text-white">{node.title}</h3>
+                      <p className="text-sm font-medium text-blue-200">{publishedText(node.holder, 'Awaiting publication')}</p>
+                    </div>
                   </div>
-                </div>
-                {node.reportsTo && (
-                  <span className="text-xs text-blue-200/80">
-                    Reports to: <strong className="text-white">{node.reportsTo}</strong>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+                  {node.reportsTo && (
+                    <span className="text-xs text-blue-200/80">
+                      Reports to: <strong className="text-white">{node.reportsTo}</strong>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* Campus Profile & Quick Statutory Links (Ice-Blue Band) */}
       <section className="bg-jain-ice jgi-interior-section" aria-labelledby="campus-profile-heading">

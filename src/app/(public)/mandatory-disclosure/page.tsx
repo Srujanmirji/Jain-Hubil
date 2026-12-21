@@ -6,6 +6,7 @@ import { DocumentVault } from '@/components/compliance/DocumentVault';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import { annexureLinks, annexureRecords } from '@/data/annexure-18';
 import { publishedText } from '@/lib/published-text';
+import { governanceChartHref, isGovernanceChartEnabled } from '@/lib/governance-chart';
 
 export const metadata: Metadata = {
   title: 'AICTE Mandatory Disclosure — Annexure 18',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default async function MandatoryDisclosurePage() {
   const [settings, documents] = await Promise.all([getSiteSettings(), getDocuments()]);
   const { institution, disclosure_meta } = settings;
+  const showGovernanceChart = isGovernanceChartEnabled();
   const consolidated = documents.find((doc) => doc.category === 'disclosure' && doc.status === 'published' && doc.file_url);
 
   return (
@@ -35,9 +37,11 @@ export default async function MandatoryDisclosurePage() {
               {annexureRecords(disclosure_meta.sections).map(({ number, title, records }) => {
                 const values = records.flatMap(({ details }) => details)
                   .map((entry) => ({ ...entry, value: publishedText(entry.value, '') }))
-                  .filter((entry) => entry.value && !/starter faculty|verified past recruiters/i.test(entry.label));
+                  .filter((entry) => entry.value && !/starter faculty|verified past recruiters/i.test(entry.label))
+                  .filter((entry) => showGovernanceChart || number !== 5 || !/^organizational chart$/i.test(entry.label));
                 const links = new Map((annexureLinks[number] || []).map(({ href, label }) => [href, label]));
                 for (const record of records) if (record.linkHref && record.linkLabel) links.set(record.linkHref, record.linkLabel);
+                if (!showGovernanceChart) links.delete(governanceChartHref);
                 return (
                   <details key={number} id={`annexure-18-${number}`} className="group" open={number === 1}>
                     <summary>

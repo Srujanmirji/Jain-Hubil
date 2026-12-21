@@ -362,6 +362,10 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(summaries[12]).toHaveTextContent('List of applicants');
       expect(summaries[14]).toHaveTextContent('Infrastructure and other resources');
       expect(summaries[17]).toHaveTextContent('Industry memoranda of understanding');
+      const governanceDisclosure = document.getElementById('annexure-18-5');
+      expect(governanceDisclosure).toHaveTextContent('Governance');
+      expect(governanceDisclosure?.querySelector('a[href="/about#governance"]')).toBeNull();
+      expect(governanceDisclosure?.querySelector('a[href="/committees"]')).toBeInTheDocument();
     });
 
     it('filters documents by search query and category in DocumentVault', () => {
