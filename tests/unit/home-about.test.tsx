@@ -43,6 +43,10 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       expect(vepTitles[1]).toContain('AI');
       expect(vepTitles[2]).toContain('Advanced Excel');
       expect(screen.getByRole('link', { name: /Browse the photo gallery/i })).toHaveAttribute('href', '/campus-life#gallery');
+      expect(screen.getByRole('heading', { name: /Notices & Announcements/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('link', { name: /Online Grievance Redressal Portal & AICTE Mandatory Disclosure Live/i }),
+      ).toHaveAttribute('href', '/mandatory-disclosure');
 
       // Strictly 100% BBA only — zero mentions of PUC or B.Com
       const fullText = container.textContent ?? '';

@@ -160,6 +160,15 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
 
       fireEvent.keyDown(document, { key: 'Escape' });
       expect(screen.queryByRole('dialog', { name: /BBA Admissions Enquiry/i })).not.toBeInTheDocument();
+
+      // Mobile sticky admissions bar exposes Call Admissions and Enquire Now
+      const mobileBar = screen.getByRole('region', { name: /Quick admissions actions/i });
+      expect(within(mobileBar).getByRole('link', { name: /Call Admissions/i })).toHaveAttribute(
+        'href',
+        expect.stringMatching(/^tel:/),
+      );
+      fireEvent.click(within(mobileBar).getByRole('button', { name: /Enquire Now/i }));
+      expect(screen.getByRole('dialog', { name: /BBA Admissions Enquiry/i })).toBeInTheDocument();
     });
 
     it('validates required fields inside EnquiryDrawer before submitting', () => {

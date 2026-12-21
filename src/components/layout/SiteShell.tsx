@@ -13,6 +13,7 @@ import { TopUtilityBar } from './TopUtilityBar';
 import { MainNavbar } from './MainNavbar';
 import { Footer } from './Footer';
 import { EnquiryDrawer } from './EnquiryDrawer';
+import { MobileAdmissionsBar } from './MobileAdmissionsBar';
 
 interface EnquiryDrawerContextValue {
   openEnquiryDrawer: () => void;
@@ -67,6 +68,12 @@ export function SiteShell({ settings, children }: SiteShellProps) {
           isOpen={isEnquiryOpen}
           onClose={closeEnquiryDrawer}
           institution={settings.institution}
+        />
+
+        <MobileAdmissionsBar
+          institution={settings.institution}
+          onApplyClick={openEnquiryDrawer}
+          hidden={isEnquiryOpen}
         />
       </div>
     </EnquiryDrawerContext.Provider>
