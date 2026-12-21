@@ -56,7 +56,7 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
   });
 
   describe('About Page (/about)', () => {
-    it('renders JGI legacy, vision & mission, all 4 leadership names, org chart, and Vidyanagar campus address with zero PUC/B.Com mentions', async () => {
+    it('renders college branding, current leadership, org chart, and campus address', async () => {
       const ui = await AboutPage();
       const { container } = render(ui);
 
@@ -64,32 +64,32 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       expect(
         screen.getByRole('heading', { level: 1, name: /About JAIN College, Hubli/i }),
       ).toBeInTheDocument();
-      expect(screen.getAllByText(/JGI Group/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/Jain Group of Institutions/i).length).toBeGreaterThanOrEqual(1);
 
       // Vision & Mission
       expect(screen.getByRole('heading', { name: /Our Vision/i })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: /Our Mission/i })).toBeInTheDocument();
       expect(screen.getByText(SEED_DATA.siteSettings.about_content.vision)).toBeInTheDocument();
 
-      // All 4 Leadership messages
+      // Current leadership messages
       expect(screen.getAllByText(/Dr\. Chenraj Roychand/i).length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText(/Dr\. Dinesh Nilkant/i).length).toBeGreaterThanOrEqual(1);
+      expect(container).not.toHaveTextContent(/Dinesh Nilkant|Vidyanagar|JGI Group/i);
       expect(screen.getAllByText(/Maya Kulhalli/i).length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText(/Mrs\. Tanuja B/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/Dr\. Tanuja B/i).length).toBeGreaterThanOrEqual(1);
 
       // Organizational Chart section
       expect(screen.getByRole('heading', { name: /Organizational Chart/i })).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: 'Founder Chairman (JGI Group)' }),
+        screen.getByRole('heading', { name: 'Founder Chairman (Jain Group of Institutions)' }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: 'Head of Department – BBA' }),
+        screen.getByRole('heading', { name: 'Professor' }),
       ).toBeInTheDocument();
 
-      // Vidyanagar Campus address & statutory quick links
+      // Campus address & statutory quick links
       expect(
         screen.getByText(
-          /Suvidha Plaza, CTS No\. 2927\/A-6, Bailappanavar Nagar, Behind KIMS, Vidyanagar, Hubli – 580029/i,
+          /Suvidha Plaza, CTS No\. 2927\/A-6, Bailappanavar Nagar, Behind KIMS, Hubli – 580029/i,
         ),
       ).toBeInTheDocument();
       expect(

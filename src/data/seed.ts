@@ -59,7 +59,7 @@ const SEED_DOCUMENTS: SeedData['documents'] = [
   },
   {
     id: '33333333-3333-4333-8333-333333333303',
-    title: 'Karnatak University, Dharwad (KUD) Affiliation Order — BBA',
+    title: 'Karnataka University, Dharwad (KUD) Affiliation Order — BBA',
     category: 'affiliation',
     committee_id: null,
     academic_year: '2025-26',
@@ -196,14 +196,14 @@ export const SEED_DATA: SeedData = {
     institution: {
       name: 'JAIN College, Hubli',
       shortName: 'JAIN Hubli BBA',
-      trustName: 'JGI Group (Jain Group of Institutions)',
-      affiliation: 'Karnatak University, Dharwad (KUD)',
-      recognition: 'Recognised by Govt. of Karnataka & AICTE',
+      trustName: 'Jain Group of Institutions',
+      affiliation: 'Karnataka University, Dharwad (KUD)',
+      recognition: 'Approved by AICTE',
       aictePermanentId: 'Not published',
       aisheCode: 'Not published',
-      campusName: 'Vidyanagar BBA Campus, Hubli',
+      campusName: 'Hubli Campus',
       address:
-        'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Vidyanagar, Hubli – 580029',
+        'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Hubli – 580029',
       city: 'Hubli',
       state: 'Karnataka',
       pincode: '580029',
@@ -213,7 +213,7 @@ export const SEED_DATA: SeedData = {
       visitingHours: 'Monday – Saturday, 9:00 AM – 5:00 PM',
       website: 'https://hbl.jaincollege.ac.in',
       mapEmbedUrl:
-        'https://www.google.com/maps?q=Suvidha+Plaza+Bailappanavar+Nagar+Vidyanagar+Hubli+580029&output=embed',
+        'https://www.google.com/maps?q=Suvidha+Plaza+Bailappanavar+Nagar+Hubli+580029&output=embed',
       aicteFeedbackUrl: 'https://www.aicte-india.org/feedback/',
       antiRaggingHelpline: '1800-180-5522',
       antiRaggingPortalUrl: 'https://www.antiragging.in/',
@@ -222,10 +222,10 @@ export const SEED_DATA: SeedData = {
       facebookName: 'Jain Degree College Hubli',
     },
     hero: {
-      badge: 'Vidyanagar campus',
+      badge: 'Jain Group of Institutions',
       headline: 'BBA at JAIN College, Hubli',
       highlightText: '',
-      subheadline: 'Three years at Vidyanagar, affiliated to Karnatak University, Dharwad.',
+      subheadline: 'Three-year BBA affiliated to Karnataka University, Dharwad, and approved by AICTE.',
       primaryCtaLabel: 'Ask about admissions',
       primaryCtaHref: '/admissions#enquiry-form',
       secondaryCtaLabel: 'Download brochure',
@@ -253,7 +253,7 @@ export const SEED_DATA: SeedData = {
           year1: 'Not published',
           year2: 'Not published',
           year3: 'Not published',
-          notes: 'As prescribed by Karnatak University, Dharwad',
+          notes: 'As prescribed by Karnataka University, Dharwad',
         },
         {
           component: 'Value Enhancement & Skill Certification Fee',
@@ -337,7 +337,7 @@ export const SEED_DATA: SeedData = {
     admissions: {
       academicYear: '2025-26',
       eligibility:
-        'Pass in 10+2 / II PUC (any stream), or 3-year Diploma / 2-year JOC/ITI with NIOS/PU language & subject certificates from a recognised board as per Karnatak University, Dharwad norms. Scholarship for Meritorious Students available as per institutional norms.',
+        'Pass in 10+2 / II PUC (any stream), or 3-year Diploma / 2-year JOC/ITI with NIOS/PU language & subject certificates from a recognised board as per Karnataka University, Dharwad norms. Scholarship for Meritorious Students available as per institutional norms.',
       duration: '3 Years (6 Semesters) Full-Time Undergraduate Degree',
       mediumOfInstruction: 'English',
       partILanguages: ['English', 'Kannada', 'Hindi', 'Additional English'],
@@ -354,7 +354,7 @@ export const SEED_DATA: SeedData = {
           stepNumber: 1,
           title: 'Submit Online Enquiry',
           description:
-            'Fill out the BBA Admissions Enquiry form online or visit the Vidyanagar campus admissions desk.',
+            'Fill out the BBA Admissions Enquiry form online or visit the campus admissions desk.',
         },
         {
           stepNumber: 2,
@@ -382,25 +382,25 @@ export const SEED_DATA: SeedData = {
         },
       ],
       academicCalendarNote:
-        'Academic dates follow Karnatak University, Dharwad semester notifications.',
+        'Academic dates follow Karnataka University, Dharwad semester notifications.',
     },
     disclosure_meta: {
       lastUpdated: '2026-12-18',
-      aicteApprovalStatus: 'Recognised by Govt. of Karnataka & AICTE — EoA PDF Not published',
+      aicteApprovalStatus: 'Approved by AICTE — EoA PDF Not published',
       eoaYear: '2025-26',
-      kudAffiliationStatus: 'Affiliated to Karnatak University, Dharwad (KUD)',
+      kudAffiliationStatus: 'Affiliated to Karnataka University, Dharwad (KUD)',
       sections: [
         {
           sectionNumber: 1,
           title: 'Name & Address of the Institution',
-          summary: 'Official institutional identity and Vidyanagar BBA campus coordinates.',
+          summary: 'Official institutional identity and campus coordinates.',
           status: 'verified',
           details: [
             { label: 'Institution Name', value: 'JAIN College, Hubli' },
             {
               label: 'Campus Address',
               value:
-                'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Vidyanagar, Hubli – 580029, Karnataka',
+                'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Hubli – 580029, Karnataka',
             },
             { label: 'Phone / Landline', value: '+91 836 4850394 / 95 | 8884426235' },
             { label: 'Official Email', value: 'info.hbl@jaincollege.ac.in' },
@@ -409,10 +409,10 @@ export const SEED_DATA: SeedData = {
         {
           sectionNumber: 2,
           title: 'Name & Address of the Trust / Society / Company',
-          summary: 'Sponsoring educational group details under JGI Group.',
+          summary: 'Sponsoring educational group details under Jain Group of Institutions.',
           status: 'editable_via_admin',
           details: [
-            { label: 'Sponsoring Group', value: 'JGI Group (Jain Group of Institutions)' },
+            { label: 'Sponsoring Group', value: 'Jain Group of Institutions' },
             { label: 'Founder Chairman', value: 'Dr. Chenraj Roychand' },
             { label: 'Trust Registration Details', value: 'Not published' },
           ],
@@ -423,9 +423,8 @@ export const SEED_DATA: SeedData = {
           summary: 'Head of Institution details for AICTE statutory records.',
           status: 'verified',
           details: [
-            { label: 'Principal', value: 'Mrs. Maya Kulhalli ((PhD), MPhil, MBA, KSET, MCom, PGDFM)' },
-            { label: 'Director (Hubli)', value: 'Dr. Dinesh Nilkant' },
-            { label: 'HOD – BBA', value: 'Mrs. Tanuja B ((PhD), MCom, MBA)' },
+            { label: 'Director and Principal', value: 'Dr. Maya Kulhalli ((PhD), MPhil, MBA, KSET, MCom, PGDFM)' },
+            { label: 'Professor', value: 'Dr. Tanuja B ((PhD), MCom, MBA)' },
             { label: 'Contact', value: '+91 836 4850394 / 95 | info.hbl@jaincollege.ac.in' },
           ],
         },
@@ -435,7 +434,7 @@ export const SEED_DATA: SeedData = {
           summary: 'State public university affiliation for the 3-Year BBA degree.',
           status: 'verified',
           details: [
-            { label: 'Affiliating University', value: 'Karnatak University, Dharwad (KUD)' },
+            { label: 'Affiliating University', value: 'Karnataka University, Dharwad (KUD)' },
             { label: 'Affiliation Order PDF', value: 'Not published' },
           ],
         },
@@ -485,7 +484,7 @@ export const SEED_DATA: SeedData = {
           summary: 'Academic credentials and administrative leadership of the campus.',
           status: 'verified',
           details: [
-            { label: 'Principal', value: 'Mrs. Maya Kulhalli — 17+ Years Academic & Leadership Experience' },
+            { label: 'Director and Principal', value: 'Dr. Maya Kulhalli — 17+ Years Academic & Leadership Experience' },
             { label: 'Detailed CV', value: 'Available on Faculty page (/documents/maya-kulhalli.pdf)' },
           ],
         },
@@ -603,45 +602,35 @@ export const SEED_DATA: SeedData = {
     },
     about_content: {
       overview:
-        'JAIN College, Hubli offers a three-year BBA at its Vidyanagar campus. The college is part of the JGI Group and is affiliated to Karnatak University, Dharwad.',
+        'JAIN College, Hubli offers a three-year BBA in Hubli. The college is part of the Jain Group of Institutions and is affiliated to Karnataka University, Dharwad.',
       jgiLegacy:
-        'Dr. Chenraj Roychand founded the JGI Group. Its Hubli college offers undergraduate management education through the Centre for Management Studies.',
+        'Dr. Chenraj Roychand founded the Jain Group of Institutions. Its Hubli college offers undergraduate management education.',
       vision:
         'To foster human development through excellence in quality management education, entrepreneurship, and ethical leadership.',
       mission: [
-        'Deliver industry-relevant BBA education aligned with Karnatak University, Dharwad and AICTE standards.',
+        'Deliver industry-relevant BBA education aligned with Karnataka University, Dharwad and AICTE standards.',
         'Integrate Value Enhancement Programmes, live projects, and corporate mentoring into every semester.',
         'Cultivate analytical thinking, communication excellence, and entrepreneurial confidence among students of North Karnataka.',
         'Promote inclusivity, community engagement through NSS, and transparent institutional governance.',
       ],
       campusProfile:
-        'Located at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS in Vidyanagar — Hubli’s academic hub — the BBA campus offers ICT-enabled classrooms, a management library, a computing lab, seminar halls, and easy connectivity across Hubli-Dharwad.',
+        'Located at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS the BBA campus offers ICT-enabled classrooms, a management library, a computing lab, seminar halls, and easy connectivity across Hubli-Dharwad.',
       leadershipMessages: [
         {
           id: 'chairman',
           name: 'Dr. Chenraj Roychand',
           role: 'Founder Chairman',
-          organization: 'JGI Group',
+          organization: 'Jain Group of Institutions',
           photoUrl: '/images/facilities/chairman.png',
           quote:
             'Education must ignite entrepreneurship, character, and the confidence to create lasting value for society.',
           message:
-            'At JGI Group, our commitment has always been to nurture young minds beyond textbooks. JAIN College, Hubli extends this vision to North Karnataka by equipping BBA graduates with strong business fundamentals, practical exposure, and ethical leadership.',
-        },
-        {
-          id: 'director',
-          name: 'Dr. Dinesh Nilkant',
-          role: 'Director – Hubli',
-          organization: 'JGI Group',
-          quote:
-            'Our focus is to bridge classroom learning with real-world industry expectations from Semester I.',
-          message:
-            'JAIN College, Hubli’s BBA programme is designed around continuous skill-building — combining Karnatak University’s academic foundation with Value Enhancement Programmes, corporate interactions, and structured placement readiness.',
+            'At Jain Group of Institutions, our commitment has always been to nurture young minds beyond textbooks. JAIN College, Hubli extends this vision to North Karnataka by equipping BBA graduates with strong business fundamentals, practical exposure, and ethical leadership.',
         },
         {
           id: 'principal',
-          name: 'Mrs. Maya Kulhalli',
-          role: 'Principal',
+          name: 'Dr. Maya Kulhalli',
+          role: 'Director and Principal',
           organization: 'JAIN College, Hubli',
           photoUrl: '/images/faculty/maya-kulhalli.jpg',
           quote:
@@ -651,8 +640,8 @@ export const SEED_DATA: SeedData = {
         },
         {
           id: 'hod-bba',
-          name: 'Mrs. Tanuja B',
-          role: 'Assistant Professor & Head of Department (BBA)',
+          name: 'Dr. Tanuja B',
+          role: 'Professor',
           organization: 'JAIN College, Hubli',
           photoUrl: '/images/faculty/tanuja-b.jpg',
           quote:
@@ -662,34 +651,29 @@ export const SEED_DATA: SeedData = {
         },
       ],
       orgChart: [
-        { title: 'Founder Chairman (JGI Group)', holder: 'Dr. Chenraj Roychand' },
+        { title: 'Founder Chairman (Jain Group of Institutions)', holder: 'Dr. Chenraj Roychand' },
         {
-          title: 'Director – Hubli Campus',
-          holder: 'Dr. Dinesh Nilkant',
-          reportsTo: 'Founder Chairman (JGI Group)',
+          title: 'Director and Principal',
+          holder: 'Dr. Maya Kulhalli',
+          reportsTo: 'Founder Chairman (Jain Group of Institutions)',
         },
         {
-          title: 'Principal',
-          holder: 'Mrs. Maya Kulhalli',
-          reportsTo: 'Director – Hubli Campus',
-        },
-        {
-          title: 'Head of Department – BBA',
-          holder: 'Mrs. Tanuja B',
-          reportsTo: 'Principal',
+          title: 'Professor',
+          holder: 'Dr. Tanuja B',
+          reportsTo: 'Director and Principal',
         },
         {
           title: 'BBA Faculty, Placement Cell, NSS & Statutory Committees',
           holder: 'Department Faculty & Coordinators',
-          reportsTo: 'Head of Department – BBA',
+          reportsTo: 'Director and Principal',
         },
       ],
     },
     bba_content: {
       programName: 'Bachelor of Business Administration (BBA)',
-      degreeAwarded: 'BBA (Affiliated to Karnatak University, Dharwad)',
+      degreeAwarded: 'BBA (Affiliated to Karnataka University, Dharwad)',
       duration: '3 Years (6 Semesters)',
-      affiliatingUniversity: 'Karnatak University, Dharwad (KUD)',
+      affiliatingUniversity: 'Karnataka University, Dharwad (KUD)',
       overview:
         'The BBA covers management, finance, marketing, human resources, economics and business law over six semesters. Students also take part in Value Enhancement Programmes, management activities, industrial visits and an industry internship.',
       hodVideoUrl: '',
@@ -737,7 +721,7 @@ export const SEED_DATA: SeedData = {
         },
       ],
       assessmentStructure:
-        'Evaluated through Karnatak University, Dharwad (KUD) end-semester examinations combined with continuous internal assessment (tests, case presentations, assignments, seminars, and project viva-voce).',
+        'Evaluated through Karnataka University, Dharwad (KUD) end-semester examinations combined with continuous internal assessment (tests, case presentations, assignments, seminars, and project viva-voce).',
     },
     placements_content: {
       cellOverview:
@@ -745,15 +729,15 @@ export const SEED_DATA: SeedData = {
       internshipSupport:
         'Every BBA student is mentored through a Mandatory Industry Internship, Industrial Visits, and financial-market workshops (including Motilal Oswal investment sessions) across Hubli-Dharwad and Bengaluru enterprises.',
       connectToCareersHighlight:
-        'Our flagship Connect to Career 2024–25 placement drive brings corporate recruiters and hiring panels directly to the Vidyanagar campus, giving final-year BBA students live interview experience, recruiter feedback, and direct hiring opportunities.',
+        'Our flagship Connect to Career 2024–25 placement drive brings corporate recruiters and hiring panels directly to the campus, giving final-year BBA students live interview experience, recruiter feedback, and direct hiring opportunities.',
       testimonials: [],
     },
   },
   faculty: [
     {
       id: '44444444-4444-4444-8444-444444444401',
-      name: 'Mrs. Maya Kulhalli',
-      designation: 'Principal',
+      name: 'Dr. Maya Kulhalli',
+      designation: 'Director and Principal',
       qualification: '(PhD), MPhil, MBA (Finance), KSET, MCom, PGDFM',
       specialization: 'Management, Accounting & Finance',
       experience_years: 17,
@@ -768,8 +752,8 @@ export const SEED_DATA: SeedData = {
     },
     {
       id: '44444444-4444-4444-8444-444444444402',
-      name: 'Mrs. Tanuja B',
-      designation: 'Assistant Professor & HOD – BBA',
+      name: 'Dr. Tanuja B',
+      designation: 'Professor',
       qualification: '(PhD), MCom, MBA (Finance & Marketing)',
       specialization: 'Marketing, Retail & Entrepreneurship',
       experience_years: 24,
@@ -778,7 +762,7 @@ export const SEED_DATA: SeedData = {
       email: 'tanuja_b_73@yahoo.com',
       photo_url: '/images/faculty/tanuja-b.jpg',
       cv_pdf_url: '/documents/tanuja-b.pdf',
-      is_hod: true,
+      is_hod: false,
       sort_order: 2,
       is_active: true,
     },
@@ -921,7 +905,7 @@ export const SEED_DATA: SeedData = {
         'Constituted in strict compliance with UGC / AICTE Regulations on Curbing the Menace of Ragging in Higher Educational Institutions. JAIN College, Hubli maintains a zero-tolerance policy towards ragging on and off campus.',
       helpline: '1800-180-5522 (24x7 National Anti-Ragging Helpline)',
       ombudsman_info: null,
-      nodal_officer: 'Mrs. Maya Kulhalli (Principal)',
+      nodal_officer: 'Dr. Maya Kulhalli (Director and Principal)',
       nodal_email: 'info.hbl@jaincollege.ac.in',
       nodal_phone: '+91 836 4850394',
       external_url: 'https://www.antiragging.in/',
@@ -931,9 +915,9 @@ export const SEED_DATA: SeedData = {
         {
           id: '55555555-5555-4555-8555-555555555501',
           committee_id: COMMITTEE_IDS.antiRagging,
-          name: 'Mrs. Maya Kulhalli',
+          name: 'Dr. Maya Kulhalli',
           role: 'Chairperson / President',
-          designation: 'Principal, JAIN College, Hubli',
+          designation: 'Director and Principal',
           phone: '+91 836 4850394',
           email: 'info.hbl@jaincollege.ac.in',
           sort_order: 1,
@@ -970,8 +954,8 @@ export const SEED_DATA: SeedData = {
         'Established under AICTE (Redressal of Grievance of Students) Regulations to provide a fair, transparent, and time-bound mechanism for resolving academic, administrative, and campus-related grievances.',
       helpline: '+91 836 4850394 / Online Grievance Portal (/grievance)',
       ombudsman_info:
-        'Karnatak University, Dharwad (KUD) Appointed Ombudsman: Contact details have yet to be published',
-      nodal_officer: 'Mrs. Maya Kulhalli (Chairperson)',
+        'Karnataka University, Dharwad (KUD) Appointed Ombudsman: Contact details have yet to be published',
+      nodal_officer: 'Dr. Maya Kulhalli (Chairperson)',
       nodal_email: 'info.hbl@jaincollege.ac.in',
       nodal_phone: '+91 836 4850394',
       external_url: '/grievance',
@@ -981,9 +965,9 @@ export const SEED_DATA: SeedData = {
         {
           id: '55555555-5555-4555-8555-555555555504',
           committee_id: COMMITTEE_IDS.sgrc,
-          name: 'Mrs. Maya Kulhalli',
+          name: 'Dr. Maya Kulhalli',
           role: 'Chairperson',
-          designation: 'Principal, JAIN College, Hubli',
+          designation: 'Director and Principal',
           phone: '+91 836 4850394',
           email: 'info.hbl@jaincollege.ac.in',
           sort_order: 1,
@@ -991,9 +975,9 @@ export const SEED_DATA: SeedData = {
         {
           id: '55555555-5555-4555-8555-555555555505',
           committee_id: COMMITTEE_IDS.sgrc,
-          name: 'Mrs. Tanuja B',
+          name: 'Dr. Tanuja B',
           role: 'Member',
-          designation: 'Assistant Professor & HOD – BBA',
+          designation: 'Professor',
           phone: null,
           email: 'tanuja_b_73@yahoo.com',
           sort_order: 2,
@@ -1098,7 +1082,7 @@ export const SEED_DATA: SeedData = {
         'Drives continuous academic and administrative quality enhancement across curriculum delivery, faculty development, student feedback, and institutional compliance.',
       helpline: '+91 836 4850394',
       ombudsman_info: null,
-      nodal_officer: 'Mrs. Maya Kulhalli (Chairperson)',
+      nodal_officer: 'Dr. Maya Kulhalli (Chairperson)',
       nodal_email: 'info.hbl@jaincollege.ac.in',
       nodal_phone: '+91 836 4850394',
       external_url: null,
@@ -1108,9 +1092,9 @@ export const SEED_DATA: SeedData = {
         {
           id: '55555555-5555-4555-8555-555555555511',
           committee_id: COMMITTEE_IDS.iqac,
-          name: 'Mrs. Maya Kulhalli',
+          name: 'Dr. Maya Kulhalli',
           role: 'Chairperson',
-          designation: 'Principal, JAIN College, Hubli',
+          designation: 'Director and Principal',
           phone: '+91 836 4850394',
           email: 'info.hbl@jaincollege.ac.in',
           sort_order: 1,
@@ -1292,7 +1276,7 @@ export const SEED_DATA: SeedData = {
       academic_year: '2024-25',
       label: 'Campus Recruitment Drives',
       value: 'Connect to Careers',
-      note: 'Annual placement drive hosted at Vidyanagar campus',
+      note: 'Annual placement drive hosted on campus',
       sort_order: 3,
       is_active: true,
     },
@@ -1314,7 +1298,7 @@ export const SEED_DATA: SeedData = {
       category: 'Academics',
       event_date: '2026-27',
       description:
-        'Welcoming the 2026–27 BBA batch at Vidyanagar Campus with orientation sessions, management ice-breakers, and faculty mentoring.',
+        'Welcoming the 2026–27 BBA batch on campus with orientation sessions, management ice-breakers, and faculty mentoring.',
       cover_image_url: '/images/client/albums/bba-orientation-2026-27/photo-1.jpg',
       sort_order: 1,
       is_active: true,
@@ -1466,7 +1450,7 @@ export const SEED_DATA: SeedData = {
       category: 'Placements',
       event_date: '2024-25',
       description:
-        'Annual Connect to Career placement drive at Vidyanagar Campus bringing recruiters and hiring panels directly to BBA graduates.',
+        'Annual Connect to Career placement drive on campus bringing recruiters and hiring panels directly to BBA graduates.',
       cover_image_url: '/images/client/albums/connect-to-career-2024-25/photo-1.jpg',
       sort_order: 9,
       is_active: true,

@@ -10,7 +10,7 @@ export function TopUtilityBar({ institution }: { institution: InstitutionSetting
       <div className="jgi-wrap jgi-utility-inner">
         <span className="jgi-utility-location">
           <MapPin size={13} aria-hidden="true" />
-          <span>Vidyanagar Campus, Hubli</span>
+          <span>Hubli</span>
         </span>
         <div className="jgi-utility-links">
           {[disclosure, grievance, antiRagging].map(([label, href], index) => (

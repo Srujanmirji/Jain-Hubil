@@ -1,5 +1,7 @@
 'use client';
 
+import { collegeHomeUrl } from '@/lib/site-origins';
+
 import { Suspense, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -73,7 +75,7 @@ function AdminLoginForm() {
           priority
         />
         <p>JAIN College, Hubli</p>
-        <span>Centre for Management Studies</span>
+        <span>Jain Group of Institutions</span>
       </div>
       <div className="jgi-login-form">
         <h1 className="jgi-page-title">Staff sign-in</h1>
@@ -120,7 +122,7 @@ function AdminLoginForm() {
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-        <Link href="/" className="jgi-text-link">
+        <Link href={collegeHomeUrl()} className="jgi-text-link">
           <ArrowLeft size={17} aria-hidden="true" /> Return to college website
         </Link>
       </div>

@@ -153,7 +153,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
           />
           <span>
             <strong>JAIN COLLEGE, HUBLI</strong>
-            <small>Centre for Management Studies</small>
+            <small>Jain Group of Institutions</small>
           </span>
         </Link>
         <nav className="jgi-desktop-nav" aria-label="Primary navigation">

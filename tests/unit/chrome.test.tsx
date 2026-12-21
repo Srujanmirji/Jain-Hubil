@@ -68,7 +68,7 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
   });
 
   describe('Footer', () => {
-    it('renders AICTE & Statutory Info column and Vidyanagar campus contact details', () => {
+    it('renders AICTE & Statutory Info column and campus contact details', () => {
       render(<Footer institution={institution} />);
 
       const footer = screen.getByRole('contentinfo');
@@ -105,7 +105,7 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
       expect(footerHrefs).toContain('/admissions#brochure-calendar');
       expect(footerHrefs).toContain('/grievance');
 
-      expect(within(footer).getByText(/Vidyanagar BBA Campus/i)).toBeInTheDocument();
+      expect(footer).not.toHaveTextContent(/Vidyanagar|JGI Group/i);
       expect(within(footer).getByText(/Suvidha Plaza/i)).toBeInTheDocument();
     });
   });

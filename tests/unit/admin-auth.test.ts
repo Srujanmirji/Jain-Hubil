@@ -52,6 +52,40 @@ describe('Admin Auth Middleware, Revalidation & Grievance Attachment API (Review
   });
 
   describe('src/middleware.ts', () => {
+    describe('dedicated staff hostname', () => {
+      beforeEach(() => {
+        process.env.NEXT_PUBLIC_PUBLIC_ORIGIN = 'https://college.example';
+        process.env.NEXT_PUBLIC_ADMIN_ORIGIN = 'https://admin.college.example';
+      });
+
+      it('sends public staff links and staff login to the configured host', async () => {
+        mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+        const { middleware } = await import('@/middleware');
+        const path = '/admin/faculty?sort=name';
+        const publicResponse = await middleware(new NextRequest('https://college.example' + path));
+        expect(publicResponse.headers.get('location')).toBe('https://admin.college.example' + path);
+
+        const staffResponse = await middleware(new NextRequest('https://admin.college.example' + path));
+        const login = new URL(staffResponse.headers.get('location')!);
+        expect(login.origin + login.pathname).toBe('https://admin.college.example/admin/login');
+        expect(login.searchParams.get('next')).toBe(path);
+      });
+
+      it('confines staff APIs and redirects public pages to the college site', async () => {
+        const { middleware } = await import('@/middleware');
+        const publicApi = await middleware(new NextRequest('https://college.example/api/revalidate', {
+          method: 'POST',
+        }));
+        expect(publicApi.status).toBe(404);
+
+        const publicPage = await middleware(new NextRequest('https://admin.college.example/faculty'));
+        expect(publicPage.headers.get('location')).toBe('https://college.example/faculty');
+
+        const staffHome = await middleware(new NextRequest('https://admin.college.example/'));
+        expect(staffHome.headers.get('location')).toBe('https://admin.college.example/admin');
+      });
+    });
+
     it('redirects unauthenticated requests to /admin/settings to /admin/login', async () => {
       mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
 

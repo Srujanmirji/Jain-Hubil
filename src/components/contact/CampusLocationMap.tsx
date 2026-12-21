@@ -13,7 +13,7 @@ const HUBLI_OSM_EMBED =
   'https://www.openstreetmap.org/export/embed.html?bbox=75.1180%2C15.3575%2C75.1340%2C15.3685&layer=mapnik&marker=15.3632%2C75.1260';
 
 const GOOGLE_MAPS_DIRECTIONS =
-  'https://www.google.com/maps/search/?api=1&query=Suvidha+Plaza+Bailappanavar+Nagar+Behind+KIMS+Vidyanagar+Hubli+580029';
+  'https://www.google.com/maps/search/?api=1&query=Suvidha+Plaza+Bailappanavar+Nagar+Behind+KIMS+Hubli+580029';
 
 export function CampusLocationMap({
   address,
@@ -35,7 +35,7 @@ export function CampusLocationMap({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-jain-border bg-jain-bone px-4 py-3">
         <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-jain-navy">
           <MapPin className="h-3.5 w-3.5 text-jain-royal" aria-hidden="true" />
-          <span>Campus Location Map — Vidyanagar, Hubli</span>
+          <span>Campus Location Map — , Hubli</span>
         </p>
         <a
           href={GOOGLE_MAPS_DIRECTIONS}
@@ -77,7 +77,7 @@ export function CampusLocationMap({
         {!mapFailed && (
           <iframe
             src={iframeSrc}
-            title="JAIN College Hubli Vidyanagar BBA Campus Map"
+            title="JAIN College Hubli Campus Map"
             loading="eager"
             referrerPolicy="no-referrer-when-downgrade"
             onLoad={() => setMapLoaded(true)}
@@ -90,7 +90,7 @@ export function CampusLocationMap({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-jain-border bg-white px-4 py-2.5 text-xs text-jain-muted">
-        <span>Behind KIMS Hospital, Bailappanavar Nagar, Vidyanagar</span>
+        <span>Behind KIMS Hospital, Bailappanavar Nagar</span>
         <a
           href={GOOGLE_MAPS_DIRECTIONS}
           target="_blank"

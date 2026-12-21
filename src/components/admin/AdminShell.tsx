@@ -1,5 +1,7 @@
 'use client';
 
+import { collegeHomeUrl } from '@/lib/site-origins';
+
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -159,7 +161,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <span>{revalidating ? 'Refreshing website…' : 'Refresh public pages'}</span>
         </button>
         <Link
-          href="/"
+          href={collegeHomeUrl()}
           target="_blank"
           rel="noopener noreferrer"
           className="flex w-full items-center gap-2.5 px-3 py-2 text-xs font-medium text-blue-100 transition hover:bg-white/10 hover:text-white"
@@ -212,7 +214,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             Staff administration
           </span>
           <Link
-            href="/"
+            href={collegeHomeUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs font-semibold text-jain-blue"

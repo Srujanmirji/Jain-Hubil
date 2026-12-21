@@ -12,6 +12,7 @@ import {
   getNoticesEvents,
 } from '@/lib/data';
 import { SEED_DATA } from '@/data/seed';
+import { formatFacultyExperience } from '@/lib/faculty-experience';
 import * as supabaseServer from '@/lib/supabase/server';
 
 describe('resilient data layer fallback', () => {
@@ -118,6 +119,51 @@ describe('resilient data layer fallback', () => {
     expect(result.valueEnhancementPrograms.map(({ title }) => title)).toEqual([
       'Business Analytics', 'AI', 'Advanced Excel',
     ]);
+  });
+
+  it('updates legacy CMS leadership and campus wording while preserving current entries', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', 'anon-test-key');
+
+    const about = structuredClone(SEED_DATA.siteSettings.about_content);
+    const maya = about.leadershipMessages.find(({ id }) => id === 'principal')!;
+    maya.name = 'Mrs. Maya Kulhalli';
+    maya.role = 'Principal';
+    maya.quote = 'Welcome to the Vidyanagar BBA campus.';
+    about.leadershipMessages.push({ ...maya, id: 'director', name: 'Dr. Dinesh Nilkant' });
+    vi.spyOn(supabaseServer, 'createPublicSupabaseClient').mockReturnValue({
+      from: vi.fn(() => ({
+        select: vi.fn().mockResolvedValue({
+          data: [{ key: 'about_content', value: about }],
+          error: null,
+        }),
+      })),
+    } as unknown as ReturnType<typeof supabaseServer.createPublicSupabaseClient>);
+
+    const result = (await getSiteSettings()).about_content;
+    expect(result.leadershipMessages.find(({ id }) => id === 'principal')).toMatchObject({
+      name: 'Dr. Maya Kulhalli',
+      role: 'Director and Principal',
+      quote: 'Welcome to the campus.',
+    });
+    expect(result.leadershipMessages.some(({ id }) => id === 'director')).toBe(false);
+    expect(about.leadershipMessages).toContain(maya);
+    expect(maya.name).toBe('Mrs. Maya Kulhalli');
+  });
+
+  it('formats verified experience separately and labels legacy totals', () => {
+    const member = SEED_DATA.faculty[0];
+    expect(formatFacultyExperience(member)).toBe('17 years total (breakdown not published)');
+    expect(formatFacultyExperience({
+      ...member,
+      corporate_experience_years: 7,
+      academic_experience_years: 15,
+    })).toBe('7 years corporate and 15 years academic');
+    expect(formatFacultyExperience({
+      ...member,
+      corporate_experience_years: 0,
+      academic_experience_years: 1,
+    })).toBe('0 years corporate and 1 year academic');
   });
 
   it('falls back cleanly to SEED_DATA when Supabase client throws an exception', async () => {

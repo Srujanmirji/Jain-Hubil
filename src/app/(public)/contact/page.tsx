@@ -6,9 +6,9 @@ import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import { CampusLocationMap } from '@/components/contact/CampusLocationMap';
 
 export const metadata: Metadata = {
-  title: 'Contact Us — Vidyanagar BBA Campus, Hubli',
+  title: 'Contact Us',
   description:
-    'Contact JAIN College, Hubli (Vidyanagar BBA Campus) at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS, Hubli – 580029. View admissions phones, emails, map, and enquiry form.',
+    'Contact JAIN College, Hubli at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS, Hubli – 580029. View admissions phones, emails, map, and enquiry form.',
 };
 
 export default async function ContactPage() {
@@ -21,8 +21,8 @@ export default async function ContactPage() {
         variant="split"
         title={`Contact ${institution.name}`}
         shortTitle="Contact"
-        eyebrow="Vidyanagar BBA Campus"
-        description="Visit our campus behind KIMS Hospital in Vidyanagar, call the admissions desk, or send an enquiry online."
+        eyebrow="Campus"
+        description="Visit our campus behind KIMS Hospital, call the admissions desk, or send an enquiry online."
         actions={
           <>
             <a className="jgi-button" href="#contact-enquiry">Send an enquiry</a>
@@ -73,7 +73,7 @@ export default async function ContactPage() {
       <section className="jgi-interior-section" aria-labelledby="contact-details-heading">
         <div className="jgi-wrap">
           <h2 id="contact-details-heading" className="sr-only">
-            Visit or call the Vidyanagar campus
+            Visit or call the campus
           </h2>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">

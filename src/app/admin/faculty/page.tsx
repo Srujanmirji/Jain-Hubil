@@ -1,5 +1,7 @@
 'use client';
 
+import { formatFacultyExperience } from '@/lib/faculty-experience';
+
 import { useRecordDeletion } from '@/components/admin/useRecordDeletion';
 
 import { RecordPagination, RecordSearch, useRecordPage } from '@/components/admin/RecordPagination';
@@ -32,6 +34,8 @@ type FacultyDraft = {
   qualification: string;
   specialization: string;
   experience_years: string;
+  corporate_experience_years: string;
+  academic_experience_years: string;
   joining_date: string;
   aicte_id: string;
   email: string;
@@ -48,6 +52,8 @@ const EMPTY_DRAFT: FacultyDraft = {
   qualification: '',
   specialization: '',
   experience_years: '',
+  corporate_experience_years: '',
+  academic_experience_years: '',
   joining_date: '',
   aicte_id: '',
   email: '',
@@ -115,6 +121,8 @@ export default function AdminFacultyPage() {
       designation: member.designation,
       qualification: member.qualification,
       specialization: member.specialization ?? '',
+      corporate_experience_years: String(member.corporate_experience_years ?? ''),
+      academic_experience_years: String(member.academic_experience_years ?? ''),
       experience_years:
         member.experience_years !== null ? String(member.experience_years) : '',
       joining_date: member.joining_date ?? '',
@@ -176,6 +184,8 @@ export default function AdminFacultyPage() {
         designation: draft.designation.trim(),
         qualification: draft.qualification.trim(),
         specialization: draft.specialization.trim() || null,
+        corporate_experience_years: draft.corporate_experience_years === '' ? null : Number(draft.corporate_experience_years),
+        academic_experience_years: draft.academic_experience_years === '' ? null : Number(draft.academic_experience_years),
         experience_years:
           draft.experience_years.trim() !== ''
             ? Number(draft.experience_years)
@@ -335,7 +345,7 @@ export default function AdminFacultyPage() {
               </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Experience (Years)
+              <label className={LABEL_CLASS}>Legacy total experience (years)
                 <input
                   type="number"
                   step="0.5"
@@ -346,6 +356,15 @@ export default function AdminFacultyPage() {
                 />
               </label>
             </div>
+            {(['corporate_experience_years', 'academic_experience_years'] as const).map((field) => (
+              <div key={field}>
+                <label className={LABEL_CLASS}>
+                  {field === 'corporate_experience_years' ? 'Corporate experience (years)' : 'Academic experience (years)'}
+                  <input type="number" min="0" step="0.1" max="999.9" className={INPUT_CLASS}
+                    value={draft[field]} onChange={(event) => setDraft({ ...draft, [field]: event.target.value })} />
+                </label>
+              </div>
+            ))}
             <div>
               <label className={LABEL_CLASS}>Joining Date
                 <input
@@ -549,7 +568,7 @@ export default function AdminFacultyPage() {
                       {member.aicte_id || '—'}
                     </td>
                     <td className="px-4 py-3 text-slate-700">
-                      {member.experience_years !== null ? `${member.experience_years} yrs` : '—'}
+                      {formatFacultyExperience(member)}
                     </td>
                     <td className="px-4 py-3">
                       {member.cv_pdf_url ? (

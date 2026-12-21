@@ -1,5 +1,7 @@
 'use client';
 
+import { formatFacultyExperience } from '@/lib/faculty-experience';
+
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import {
@@ -150,9 +152,9 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                     {member.designation}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-jain-muted">
-                    {member.experience_years != null && (
+                    {(member.experience_years != null || member.corporate_experience_years != null || member.academic_experience_years != null) && (
                       <span>
-                        <strong className="font-bold text-jain-navy">{member.experience_years}+ yrs</strong> exp
+                        <strong className="font-bold text-jain-navy">{formatFacultyExperience(member)}</strong>
                       </span>
                     )}
                     {member.joining_date && (
@@ -270,7 +272,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                       {member.joining_date ?? '—'}
                     </td>
                     <td className="px-4 py-3.5 font-tabular font-semibold text-jain-navy whitespace-nowrap">
-                      {member.experience_years != null ? `${member.experience_years} yrs` : '—'}
+                      {formatFacultyExperience(member)}
                     </td>
                     <td className="px-4 py-3.5 font-tabular text-xs text-slate-600">
                       {member.aicte_id && !member.aicte_id.startsWith('[') ? member.aicte_id : 'Awaiting publication'}

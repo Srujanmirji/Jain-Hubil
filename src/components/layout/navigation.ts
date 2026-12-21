@@ -3,14 +3,14 @@ export const navigation = [
     name: 'About',
     title: 'JAIN College, Hubli',
     description:
-      'Meet the people and institutions behind the Centre for Management Studies.',
+      'Meet the people and institutions behind the Jain Group of Institutions.',
     href: '/about',
     groups: [
       {
         name: 'The college',
         links: [
           ['Institutional Overview', '/about#overview-heading'],
-          ['JGI Group', '/about#overview-heading'],
+          ['Jain Group of Institutions', '/about#overview-heading'],
           ['Vision and Mission', '/about#vision-mission-heading'],
         ],
       },
@@ -102,7 +102,7 @@ export const navigation = [
     name: 'Campus Life',
     title: 'Life at JAIN College',
     description:
-      'Explore the Vidyanagar campus through its facilities, student activities and events.',
+      'Explore the campus through its facilities, student activities and events.',
     href: '/campus-life',
     groups: [
       {

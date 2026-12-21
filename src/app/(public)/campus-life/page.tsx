@@ -20,7 +20,7 @@ import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 export const metadata: Metadata = {
   title: 'Campus Life, AICTE Infrastructure, Fests & Gallery',
   description:
-    'Explore JAIN College, Hubli Vidyanagar BBA Campus infrastructure (Classrooms, IT Centre, Library, Barrier-Free access), student fests (Prudence, Cavalcade, Infinity), NSS, and photo gallery.',
+    'Explore JAIN College, Hubli Campus infrastructure (Classrooms, IT Centre, Library, Barrier-Free access), student fests (Prudence, Cavalcade, Infinity), NSS, and photo gallery.',
 };
 
 const CLUBS_AND_FESTS = [
@@ -78,7 +78,7 @@ export default async function CampusLifePage() {
         title="Campus life & gallery"
         shortTitle="Campus life"
         eyebrow="Campus Life"
-        description="A vibrant campus experience that goes beyond the classroom at our Vidyanagar campus."
+        description="A vibrant campus experience that goes beyond the classroom at our campus."
         imageSrc="/images/client/albums/sports-2026-27/photo-1.jpg"
         imagePosition="center 38%"
         actions={

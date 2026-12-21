@@ -18,7 +18,7 @@ export default async function FacultyPage() {
         title="BBA faculty directory"
         shortTitle="Faculty"
         eyebrow="BBA — Academics"
-        description="Experienced faculty teaching management, finance, marketing, economics and business communication at the Vidyanagar campus."
+        description="Experienced faculty teaching management, finance, marketing, economics and business communication at the campus."
         imageSrc="/images/client/highlights/faculty-team.jpeg"
         imagePosition="center 32%"
       />
