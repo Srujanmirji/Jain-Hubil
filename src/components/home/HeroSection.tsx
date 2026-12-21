@@ -1,144 +1,201 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { useEnquiryDrawer } from '@/components/layout/SiteShell';
+import {
+  ArrowDown,
+  ArrowRight,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import type { HeroSettings } from '@/types/database';
 
-// `focus` is the CSS object-position: where the photo keeps its crop when the hero is wider than the image.
-const DEFAULT_FOCUS = 'center 72%';
-
-const eventSlides = [
+const CAMPUS_SLIDES = [
+  {
+    src: '/images/client/highlights/campus-group.jpg',
+    title: 'BBA students at the JAIN College, Hubli Vidyanagar campus entrance',
+    focus: 'center 42%',
+  },
   {
     src: '/images/client/albums/infinity-fest-2025-26/photo-3.jpg',
     title: 'Students presenting at Infinity Management Fest, 2025–26',
-    focus: DEFAULT_FOCUS,
+    focus: 'center 55%',
   },
   {
-    src: '/images/client/highlights/campus-group.jpg',
-    title: 'Students at JAIN College, Hubli',
-    focus: DEFAULT_FOCUS,
-  },
-  {
-    // Faces sit in the upper third of this photo; the default crop cuts the heads off.
     src: '/images/client/highlights/cavalcade-valedictory.jpg',
-    title: 'Cavalcade valedictory at JAIN College',
-    focus: 'center 35%',
+    title: 'Cavalcade valedictory at JAIN College, Hubli',
+    focus: 'center 32%',
   },
 ];
 
-// Seed-data defaults the carousel replaces: only a banner the college uploads itself becomes an extra slide.
 const DEFAULT_BANNERS = [
   '/images/brand/jain-college-banner.jpg',
   '/images/gallery/bba-freshers-meet-prarambh/1.jpg',
 ];
 
-export function HeroSection({ hero }: { hero: HeroSettings }) {
-  const { openEnquiryDrawer } = useEnquiryDrawer();
+export function HeroSection({
+  hero,
+  videoSrc,
+}: {
+  hero: HeroSettings;
+  videoSrc?: string;
+}) {
   const slides =
     hero.heroImageUrl && !DEFAULT_BANNERS.includes(hero.heroImageUrl)
       ? [
-          { src: hero.heroImageUrl, title: 'JAIN College banner', focus: DEFAULT_FOCUS },
-          ...eventSlides,
+          {
+            src: hero.heroImageUrl,
+            title: 'JAIN College, Hubli campus',
+            focus: 'center 45%',
+          },
+          ...CAMPUS_SLIDES,
         ]
-      : eventSlides;
-  const [index, setIndex] = useState(0);
-  const slide = slides[index] ?? slides[0];
-  const isDefaultHeadline =
-    hero.headline === 'Shape Your Management Career with the';
-  const headline = [isDefaultHeadline ? '' : hero.headline, hero.highlightText]
-    .filter(Boolean)
-    .join(' ');
-  const defaultApply =
-    hero.primaryCtaHref === '/admissions#enquiry-form' || !hero.primaryCtaHref;
-  const applyLabel = defaultApply ? 'Ask about admissions' : hero.primaryCtaLabel || 'BBA admissions';
-  const customSecondary =
-    hero.secondaryCtaHref &&
-    hero.secondaryCtaLabel.toLowerCase() !== 'download brochure';
+      : CAMPUS_SLIDES;
 
-  function step(delta: number) {
-    setIndex((index + delta + slides.length) % slides.length);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [index, setIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const [progress, setProgress] = useState(33);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const saveData =
+      typeof navigator !== 'undefined' &&
+      'connection' in navigator &&
+      Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    const shouldReduce = Boolean(mq?.matches || saveData);
+    setReducedMotion(shouldReduce);
+    if (shouldReduce) setIsPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    if (videoSrc) return;
+    setProgress(((index + 1) / slides.length) * 100);
+    if (!isPlaying || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % slides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [index, isPlaying, reducedMotion, slides.length, videoSrc]);
+
+  const slide = slides[index] ?? slides[0];
+
+  function togglePlay() {
+    if (videoSrc && videoRef.current) {
+      if (videoRef.current.paused) {
+        void videoRef.current.play();
+        setIsPlaying(true);
+      } else {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+      return;
+    }
+    setIsPlaying((prev) => !prev);
+  }
+
+  function toggleMute() {
+    if (videoSrc && videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+      return;
+    }
+    setIsMuted((prev) => !prev);
   }
 
   return (
-    <section className="jgi-hero" aria-label="BBA at JAIN College">
+    <section className="jgi-hero" aria-label="BBA at JAIN College, Hubli">
       <figure className="jgi-hero-photo">
-        <Image
-          key={slide.src}
-          src={slide.src}
-          alt={slide.title}
-          fill
-          sizes="100vw"
-          style={{ ['--hero-focus']: slide.focus } as CSSProperties}
-          priority={index === 0}
-        />
+        {videoSrc && !reducedMotion ? (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted={isMuted}
+            loop
+            playsInline
+            poster={slide.src}
+            onTimeUpdate={(event) => {
+              const el = event.currentTarget;
+              if (el.duration > 0) {
+                setProgress((el.currentTime / el.duration) * 100);
+              }
+            }}
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            key={slide.src}
+            src={slide.src}
+            alt={slide.title}
+            fill
+            sizes="100vw"
+            style={{ ['--hero-focus']: slide.focus } as CSSProperties}
+            priority={index === 0}
+          />
+        )}
         <figcaption className="sr-only" aria-live="polite">
           {slide.title}
         </figcaption>
       </figure>
+
       <div className="jgi-wrap jgi-hero-wrap">
         <div className="jgi-hero-plate">
-          <h1>{headline || 'BBA at JAIN College, Hubli'}</h1>
-          <p className="jgi-hero-sub">
-            {hero.subheadline.startsWith('A rigorous 3-Year (6-Semester)')
-              ? 'Business education. Practical experience.'
-              : hero.subheadline}
-          </p>
+          <p className="jgi-eyebrow-bar">BBA at JAIN College, Hubli</p>
+          <h1 className="jgi-hero-title">
+            THE
+            <br />
+            BUSINESS
+            <br />
+            OF TOMORROW<span className="jgi-dot" aria-hidden="true">.</span>
+          </h1>
           <div className="jgi-hero-actions">
-            {defaultApply ? (
-              <Link
-                href="/admissions#enquiry-form"
-                className="jgi-button"
-                onClick={(event) => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  event.preventDefault();
-                  openEnquiryDrawer();
-                }}
-              >
-                {applyLabel}
-              </Link>
-            ) : (
-              <Link className="jgi-button" href={hero.primaryCtaHref}>
-                {applyLabel}
-              </Link>
-            )}
-            <Link href="/bba">
-              Explore BBA <ArrowRight size={20} aria-hidden="true" />
+            <Link href="/bba" className="jgi-button">
+              <span>Explore BBA</span>
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            {customSecondary && (
-              <Link href={hero.secondaryCtaHref}>{hero.secondaryCtaLabel}</Link>
-            )}
           </div>
         </div>
-      </div>
-      <div
-        className="jgi-carousel"
-        role="group"
-        aria-label="Campus photo controls"
-      >
-        <button
-          type="button"
-          aria-label="Previous photo"
-          onClick={() => step(-1)}
-        >
-          <ArrowLeft size={17} aria-hidden="true" />
-        </button>
-        {slides.map((item, position) => (
-          <button
-            type="button"
-            key={item.src}
-            aria-label={`Show photo ${position + 1}: ${item.title}`}
-            aria-current={index === position ? 'true' : undefined}
-            onClick={() => setIndex(position)}
-          >
-            <span />
-          </button>
-        ))}
-        <button type="button" aria-label="Next photo" onClick={() => step(1)}>
-          <ArrowRight size={17} aria-hidden="true" />
-        </button>
+
+        <div className="jgi-hero-footer">
+          <a href="#programme-experience" className="jgi-hero-scroll">
+            <span>Scroll down</span>
+            <ArrowDown size={15} aria-hidden="true" />
+          </a>
+
+          <div className="jgi-hero-controls" role="group" aria-label="Campus film controls">
+            <span className="text-xs font-semibold tracking-wider text-jain-powder">
+              Campus film
+            </span>
+            <div className="jgi-hero-progress-track" aria-hidden="true">
+              <div
+                className="jgi-hero-progress-fill"
+                style={{ width: `${Math.max(12, Math.min(100, progress))}%` }}
+              />
+            </div>
+            <button
+              type="button"
+              className="jgi-hero-ctrl-btn"
+              aria-label={isPlaying ? 'Pause campus film' : 'Play campus film'}
+              onClick={togglePlay}
+            >
+              {isPlaying ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="jgi-hero-ctrl-btn"
+              aria-label={isMuted ? 'Unmute campus film' : 'Mute campus film'}
+              onClick={toggleMute}
+            >
+              {isMuted ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

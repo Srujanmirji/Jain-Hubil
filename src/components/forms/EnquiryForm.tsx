@@ -261,7 +261,7 @@ export function EnquiryForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 bg-jain-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+            className="jgi-button w-full"
           >
             {isSubmitting ? (
               <>

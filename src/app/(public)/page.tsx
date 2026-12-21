@@ -1,22 +1,14 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import {
-  ArrowRight,
-  CalendarDays,
-  ChevronRight,
-  Download,
-  FileText,
-  GraduationCap,
-} from 'lucide-react';
-import {
-  getFaculty,
   getGalleryAlbums,
-  getNoticesEvents,
   getSiteSettings,
 } from '@/lib/data';
 import { HeroSection } from '@/components/home/HeroSection';
-import { Reveal } from '@/components/motion/Reveal';
+import { CampusShowcase } from '@/components/home/CampusShowcase';
+import { HomeScrollChoreography } from '@/components/home/HomeScrollChoreography';
 
 export const metadata: Metadata = {
   title: 'BBA Programme at JAIN College, Hubli',
@@ -24,270 +16,167 @@ export const metadata: Metadata = {
     'Explore the BBA programme, admissions, faculty and student life at the Centre for Management Studies, JAIN College, Hubli.',
 };
 
+const VEP_TAGLINES: Record<string, string> = {
+  'Business Analytics': 'Turn data into business decisions.',
+  AI: 'Build future-ready business skills with AI.',
+  'Advanced Excel': 'Solve real business problems with advanced tools.',
+};
+
 export default async function HomePage() {
-  const [settings, faculty, albums, notices] = await Promise.all([
+  const [settings, albums] = await Promise.all([
     getSiteSettings(),
-    getFaculty(),
     getGalleryAlbums(),
-    getNoticesEvents(),
   ]);
-  const {
-    institution,
-    bba_content: bba,
-    placements_content: placements,
-  } = settings;
-  const quickLinks = [
-    { label: 'Admissions', href: '/admissions', Icon: GraduationCap },
-    {
-      label: 'Academic calendar status',
-      href: '/admissions#brochure-calendar',
-      Icon: CalendarDays,
-    },
-    {
-      label: 'Mandatory Disclosure',
-      href: '/mandatory-disclosure',
-      Icon: FileText,
-    },
-    {
-      label: 'Brochure and calendar',
-      href: '/admissions#brochure-calendar',
-      Icon: Download,
-    },
-  ];
-  const campusAlbums = albums
-    .filter((album) => album.cover_image_url || album.photos[0]?.image_url)
-    .slice(0, 3);
+  const { bba_content: bba } = settings;
 
   return (
-    <>
+    <HomeScrollChoreography>
+      {/* Hero — Cinematic Full-Bleed Campus Hero */}
       <div data-chapter="1">
         <HeroSection hero={settings.hero} />
       </div>
-      <nav className="jgi-quick" aria-label="Popular college resources">
-        <div className="jgi-wrap">
-          <ul>
-            {quickLinks.map(({ label, href, Icon }) => (
-              <li key={label}>
-                <Link href={href}>
-                  <Icon size={24} aria-hidden="true" />
-                  <span>{label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
 
+      {/* Section A — Programme Experience */}
       <section
+        id="programme-experience"
         data-chapter="2"
         className="jgi-chapter"
         aria-labelledby="discover-bba"
       >
         <div className="jgi-wrap jgi-chapter-grid">
-          <Reveal className="jgi-c-7">
-            <h2 id="discover-bba">Discover the BBA programme</h2>
+          <div className="jgi-c-6" data-gsap-headline>
+            <h2 id="discover-bba">
+              Learn business
+              <br />
+              by doing business<span className="jgi-dot" aria-hidden="true">.</span>
+            </h2>
             <p>
-              Study business and management at our Vidyanagar campus, with
-              opportunities to develop practical skills alongside your degree.
+              A practical, industry-aligned BBA at the Vidyanagar campus of
+              Karnatak University, Dharwad, that helps you build real business
+              capabilities, not just a degree.
             </p>
             <ul className="jgi-facts">
               <li>
-                <strong>3</strong>
+                <strong data-gsap-count="3" data-gsap-pad="2">03</strong>
                 <span>Years</span>
               </li>
               <li>
-                <strong>6</strong>
+                <strong data-gsap-count="6">6</strong>
                 <span>Semesters</span>
               </li>
               <li>
-                <strong>{bba.valueEnhancementPrograms.length}</strong>
+                <strong data-gsap-count={String(bba.valueEnhancementPrograms.length)}>
+                  {bba.valueEnhancementPrograms.length}
+                </strong>
                 <span>Value Enhancement Programmes</span>
               </li>
             </ul>
-            <Link className="jgi-text-link" href="/bba">
-              Explore the programme <ArrowRight size={20} aria-hidden="true" />
+            <Link className="jgi-text-link mt-6" href="/bba">
+              Explore the programme <ArrowRight size={18} aria-hidden="true" />
             </Link>
-          </Reveal>
-          <Reveal mask className="jgi-c-5">
-            <figure className="jgi-editorial-photo jgi-photo-tall">
-              <Image
-                src="/images/client/highlights/campus-group.jpg"
-                alt="JAIN College students gathered at the Hubli campus entrance"
-                fill
-                sizes="(max-width: 912px) 100vw, 40vw"
-              />
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="jgi-chapter jgi-chapter-mist">
-        <div className="jgi-wrap jgi-chapter-grid">
-          <Reveal className="jgi-c-6">
-            <h2 id="about-college">About {institution.name}</h2>
-            <p>JAIN College offers a three-year BBA at its Vidyanagar campus in Hubli, affiliated to Karnatak University, Dharwad.</p>
-            <Link className="jgi-text-link" href="/about">
-              About the college <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-          </Reveal>
-          <Reveal delay={0.1} className="jgi-c-6">
-            <h2>Value Enhancement Programmes</h2>
-            <ul className="jgi-vep-list">
-              {bba.valueEnhancementPrograms.map((programme) => (
-                <li key={programme.id}>{programme.title}</li>
-              ))}
-            </ul>
-            <Link className="jgi-text-link" href="/bba#veps">
-              View programme details <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        data-chapter="3"
-        className="jgi-chapter"
-        aria-labelledby="faculty-home"
-      >
-        <div className="jgi-wrap jgi-chapter-grid">
-          <Reveal mask className="jgi-c-7">
+          </div>
+          <div className="jgi-c-6" data-gsap-photo>
             <figure className="jgi-editorial-photo">
               <Image
                 src="/images/client/highlights/faculty-team.jpeg"
-                alt="JAIN College faculty team"
+                alt="JAIN College, Hubli BBA faculty team at the Vidyanagar campus"
                 fill
-                sizes="(max-width: 912px) 100vw, 56vw"
+                sizes="(max-width: 912px) 100vw, 48vw"
               />
             </figure>
-          </Reveal>
-          <Reveal delay={0.1} className="jgi-c-5">
-            <h2 id="faculty-home">Faculty and academic excellence</h2>
-            {faculty.length > 0 && (
-              <p>
-                {faculty
-                  .slice(0, 2)
-                  .map(({ name }) => name)
-                  .join(' · ')}
-              </p>
-            )}
-            <Link className="jgi-text-link" href="/faculty">
-              Meet the faculty <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        data-chapter="4"
-        className="jgi-chapter jgi-chapter-mist"
-        aria-labelledby="campus-home"
-      >
-        <div className="jgi-wrap">
-          <Reveal>
-            <h2 id="campus-home">Campus life and events</h2>
-          </Reveal>
-          <div className="jgi-mosaic">
-            {campusAlbums.map((album, index) => (
-              <Reveal key={album.id} mask delay={index * 0.08}>
-                <figure>
-                  <div className="jgi-editorial-photo">
-                    <Image
-                      src={album.cover_image_url || album.photos[0].image_url}
-                      alt=""
-                      fill
-                      sizes={
-                        index === 0
-                          ? '(max-width: 912px) 100vw, 60vw'
-                          : '(max-width: 912px) 100vw, 30vw'
-                      }
-                    />
-                  </div>
-                  <figcaption>{album.title}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
           </div>
-          <Link className="jgi-text-link" href="/campus-life#gallery">
-            Browse the photo gallery <ArrowRight size={20} aria-hidden="true" />
-          </Link>
         </div>
       </section>
 
+      {/* Section B — Value Enhancement Programmes */}
       <section
-        data-chapter="5"
-        className="jgi-chapter"
-        aria-labelledby="placements-home"
+        data-gsap-vep-section
+        className="jgi-chapter jgi-chapter-mist !py-14"
+        aria-labelledby="vep-home-heading"
       >
-        <div className="jgi-wrap jgi-chapter-grid">
-          <Reveal className="jgi-c-5">
-            <h2 id="placements-home">Placements and career development</h2>
-            <p>{placements.cellOverview}</p>
-            <Link className="jgi-text-link" href="/placements">
-              Career development and internships{' '}
-              <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-          </Reveal>
-          <Reveal mask delay={0.1} className="jgi-c-7">
-            <figure className="jgi-editorial-photo">
-              <Image
-                src="/images/client/highlights/recruiters-placements.jpeg"
-                alt="Participants at a JAIN College placement event"
-                fill
-                sizes="(max-width: 912px) 100vw, 56vw"
-              />
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        data-chapter="6"
-        id="notices"
-        className="jgi-chapter jgi-chapter-night"
-        aria-labelledby="admissions-home"
-      >
-        <div className="jgi-wrap jgi-chapter-grid">
-          <Reveal className="jgi-c-6">
-            <h2 id="admissions-home">BBA admissions</h2>
+        <div className="jgi-wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5" data-gsap-headline>
+            <h2 id="vep-home-heading">
+              Value Enhancement
+              <br />
+              Programmes<span className="jgi-dot" aria-hidden="true">.</span>
+            </h2>
             <p>
-              Check eligibility, application steps and documents before you
-              apply.
+              Industry-relevant programmes that build in-demand business and
+              digital skills.
             </p>
-            <Link href="/admissions" className="jgi-button">
-              Admissions information <ArrowRight size={19} aria-hidden="true" />
+            <Link className="jgi-text-link" href="/bba#veps">
+              View programme details <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <h2 className="jgi-sub">Visit the Vidyanagar campus</h2>
-            <address>{institution.address}</address>
-            <Link href="/contact" className="jgi-light-link">
-              Contact and directions <ArrowRight size={19} aria-hidden="true" />
-            </Link>
-          </Reveal>
-          <Reveal delay={0.1} className="jgi-c-6">
-            <h2 id="home-notices">Notices, circulars and events</h2>
-            <ul className="jgi-notice-list">
-              {notices.slice(0, 6).map((notice) => (
-                <li key={notice.id}>
-                  {notice.link_url ? (
-                    <Link href={notice.link_url}>
-                      {notice.title}{' '}
-                      <ChevronRight size={16} aria-hidden="true" />
-                    </Link>
-                  ) : (
-                    <strong>{notice.title}</strong>
-                  )}
-                  {notice.summary && (
-                    <details>
-                      <summary className="min-h-11 cursor-pointer text-sm">Notice details</summary>
-                      <p>{notice.summary}</p>
-                    </details>
-                  )}
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="mb-5 h-[2px] w-full bg-jain-royal/15" aria-hidden="true">
+              <div
+                data-gsap-vep-bar
+                className="h-full w-full origin-left bg-jain-royal"
+              />
+            </div>
+            <ul className="jgi-vep-list">
+              {bba.valueEnhancementPrograms.map((programme, idx) => (
+                <li key={programme.id}>
+                  <span className="font-display text-2xl font-bold leading-none text-jain-royal/80">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <span className="block text-base font-extrabold leading-snug text-jain-navy">
+                      {programme.title}
+                    </span>
+                    <span className="mt-1 block text-xs font-normal leading-relaxed text-jain-muted">
+                      {VEP_TAGLINES[programme.title] ?? programme.description ?? 'Integrated BBA skill module.'}
+                    </span>
+                  </div>
                 </li>
               ))}
             </ul>
-            {!notices.length && <p>There are no published notices.</p>}
-          </Reveal>
+          </div>
         </div>
       </section>
-    </>
+
+      {/* Section C — Campus Experience (Pinned Desktop Horizontal Scroll Showcase) */}
+      <CampusShowcase albums={albums} />
+
+      {/* Section D — Admissions ("Make your next move.") */}
+      <section
+        data-chapter="5"
+        className="jgi-chapter"
+        aria-labelledby="admissions-home"
+      >
+        <div className="jgi-wrap jgi-chapter-grid">
+          <div className="jgi-c-5" data-gsap-headline>
+            <h2 id="admissions-home">
+              Make your
+              <br />
+              next move<span className="jgi-dot" aria-hidden="true">.</span>
+            </h2>
+            <p>
+              Build a strong foundation for your career with placement support,
+              career guidance and industry exposure throughout the programme.
+            </p>
+            <div className="mt-6">
+              <Link href="/admissions#enquiry-form" className="jgi-button">
+                <span>Enquire now</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <div className="jgi-c-7" data-gsap-photo>
+            <figure className="jgi-editorial-photo">
+              <Image
+                src="/images/client/highlights/recruiters-placements.jpeg"
+                alt="JAIN College, Hubli BBA students and recruiters at the Vidyanagar campus"
+                fill
+                sizes="(max-width: 912px) 100vw, 56vw"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+    </HomeScrollChoreography>
   );
 }

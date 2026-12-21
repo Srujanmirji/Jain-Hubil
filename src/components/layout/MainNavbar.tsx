@@ -59,6 +59,14 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
   const [query, setQuery] = useState('');
   const [pinned, setPinned] = useState(false);
   const [dismissed, setDismissed] = useState<number | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   function close() {
     setActive(null);
@@ -112,6 +120,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
     <header
       ref={header}
       className="jgi-header"
+      data-scrolled={scrolled || active !== null || search || mobile || undefined}
       onBlur={(event) => {
         if (
           event.relatedTarget &&
@@ -250,7 +259,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
               onApplyClick();
             }}
           >
-            Ask about admissions
+            Ask about admissions <ArrowRight size={16} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -308,7 +317,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
               onApplyClick();
             }}
           >
-            Ask about admissions
+            Ask about admissions <ArrowRight size={16} aria-hidden="true" />
           </button>
         </nav>
       )}

@@ -289,7 +289,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                     setTicketQuery(createdTicket.ticket_id);
                     setActiveTab('track');
                   }}
-                  className="bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal cursor-pointer"
+                  className="jgi-button"
                 >
                   Track This Ticket
                 </button>
@@ -552,7 +552,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 bg-jain-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+                className="jgi-button w-full"
               >
                 {submitting ? (
                   <>
@@ -611,12 +611,12 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
             <button
               type="submit"
               disabled={tracking}
-              className="inline-flex items-center justify-center gap-2 bg-jain-navy px-6 py-2.5 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta disabled:opacity-60 cursor-pointer"
+              className="jgi-button"
             >
               {tracking ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
-                <Search className="h-4 w-4 text-jain-cta" aria-hidden="true" />
+                <Search className="h-4 w-4" aria-hidden="true" />
               )}
               <span>Check Status</span>
             </button>

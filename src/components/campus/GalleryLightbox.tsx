@@ -15,6 +15,8 @@ interface ActiveLightbox {
   index: number;
 }
 
+const PAGE_SIZE = 6;
+
 export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   const categories = useMemo(() => {
     const unique = Array.from(new Set(albums.map((a) => a.category)));
@@ -22,16 +24,23 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   }, [albums]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [lightbox, setLightbox] = useState<ActiveLightbox | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const isOpen = lightbox !== null;
 
-  const visibleAlbums = useMemo(() => {
+  const filteredAlbums = useMemo(() => {
     if (selectedCategory === 'All') return albums;
     return albums.filter((album) => album.category === selectedCategory);
   }, [albums, selectedCategory]);
+
+  const visibleAlbums = useMemo(
+    () => filteredAlbums.slice(0, visibleCount),
+    [filteredAlbums, visibleCount],
+  );
+  const hasMore = visibleAlbums.length < filteredAlbums.length;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -103,7 +112,10 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
               key={category}
               type="button"
               aria-pressed={isActive}
-              onClick={() => setSelectedCategory(category)}
+              onClick={() => {
+                setSelectedCategory(category);
+                setVisibleCount(PAGE_SIZE);
+              }}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
                 isActive
                   ? 'bg-jain-navy text-white '
@@ -116,8 +128,8 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
         })}
       </div>
 
-      {/* Album Sections */}
-      <div className="mt-8 space-y-10">
+      {/* Compact Editorial Album Grid */}
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visibleAlbums.map((album) => {
           const photos =
             album.photos.length > 0
@@ -131,64 +143,91 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                     sort_order: 1,
                   },
                 ];
+          const coverPhoto = photos[0];
           const photoAction = photos.length === 1 ? 'View photo' : `View ${photos.length} photos`;
 
           return (
             <article
               key={album.id}
               id={album.slug}
-              className="scroll-mt-24 border border-slate-200 bg-white p-6 "
+              className="group flex scroll-mt-24 flex-col overflow-hidden border border-jain-border bg-white"
             >
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <div>
-                  <span className="inline-flex rounded-full bg-jain-ice px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-jain-royal">
+              <button
+                type="button"
+                onClick={(event) => {
+                  triggerRef.current = event.currentTarget;
+                  setLightbox({ albumTitle: album.title, photos, index: 0 });
+                }}
+                aria-label={`${photoAction}: ${album.title}`}
+                className="relative aspect-[16/10] w-full overflow-hidden bg-jain-secondary text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
+              >
+                <Image
+                  src={coverPhoto.image_url}
+                  alt={coverPhoto.caption || album.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span aria-hidden="true" className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-jain-navy/90 px-2.5 py-1 text-xs font-bold text-white">
+                  <Expand className="h-3.5 w-3.5 text-jain-cta" /> {photoAction}
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-jain-royal">
                     {album.category}
                   </span>
-                  <h3 className="mt-2 font-serif text-xl font-bold text-jain-navy sm:text-2xl">
-                    {album.title}
-                  </h3>
-                  {album.description && (
-                    <p className="mt-1 max-w-3xl text-sm text-slate-600">{album.description}</p>
+                  {album.event_date && (
+                    <p className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-jain-muted">
+                      <Calendar className="h-3 w-3 text-jain-royal" aria-hidden="true" />
+                      <span>{album.event_date}</span>
+                    </p>
                   )}
                 </div>
 
-                {album.event_date && (
-                  <p className="inline-flex shrink-0 items-center gap-1.5 font-tabular text-xs font-semibold text-slate-500">
-                    <Calendar className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
-                    <span>{album.event_date}</span>
+                <h3 className="mt-2 font-sans text-lg font-extrabold leading-snug text-jain-navy">
+                  {album.title}
+                </h3>
+                {album.description && (
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-jain-muted">
+                    {album.description}
                   </p>
                 )}
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {photos.slice(0, 1).map((photo, idx) => (
-                  <button
-                    key={photo.id}
-                    type="button"
-                    onClick={(event) => {
-                      triggerRef.current = event.currentTarget;
-                      setLightbox({ albumTitle: album.title, photos, index: idx });
-                    }}
-                    aria-label={`${photoAction}: ${album.title}`}
-                    className="group relative aspect-[4/3] overflow-hidden border border-slate-200 bg-jain-ice text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
-                  >
-                    <Image
-                      src={photo.image_url}
-                      alt={photo.caption || album.title}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                      className="object-cover transition duration-300 group-hover:scale-105"
-                    />
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-jain-navy px-2 py-1 text-xs text-white">
-                      <Expand className="h-3.5 w-3.5" /> {photoAction}
-                    </span>
-                  </button>
-                ))}
               </div>
             </article>
           );
         })}
       </div>
+
+      {/* Pagination / Load More */}
+      {filteredAlbums.length > PAGE_SIZE && (
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-jain-border pt-6 sm:flex-row">
+          <p className="text-xs font-semibold text-jain-muted">
+            Showing <strong className="text-jain-navy">{visibleAlbums.length}</strong> of{' '}
+            <strong className="text-jain-navy">{filteredAlbums.length}</strong> campus albums
+          </p>
+          <div className="flex items-center gap-3">
+            {hasMore ? (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="jgi-button"
+              >
+                Load more albums ({Math.min(PAGE_SIZE, filteredAlbums.length - visibleAlbums.length)} more)
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setVisibleCount(PAGE_SIZE)}
+                className="inline-flex min-h-11 items-center border border-jain-border bg-white px-4 py-2 text-xs font-bold text-jain-navy transition hover:bg-jain-ice cursor-pointer"
+              >
+                Show fewer albums
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Modal Lightbox */}
       {lightbox && currentPhoto && (

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { MapPin } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import { getSiteSettings } from '@/lib/data';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
+import { CampusLocationMap } from '@/components/contact/CampusLocationMap';
 
 export const metadata: Metadata = {
   title: 'Contact Us — Vidyanagar BBA Campus, Hubli',
@@ -16,9 +17,59 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PublicPageHeader title={`Contact ${institution.name}`} shortTitle="Contact" actions={<><a className="jgi-button" href="#contact-enquiry">Send an enquiry</a><a className="jgi-text-link" href="#campus-map">Campus map <MapPin size={18} aria-hidden="true" /></a></>} />
+      <PublicPageHeader
+        variant="split"
+        title={`Contact ${institution.name}`}
+        shortTitle="Contact"
+        eyebrow="Vidyanagar BBA Campus"
+        description="Visit our campus behind KIMS Hospital in Vidyanagar, call the admissions desk, or send an enquiry online."
+        actions={
+          <>
+            <a className="jgi-button" href="#contact-enquiry">Send an enquiry</a>
+            <a className="jgi-text-link" href="#campus-map">
+              Campus map <MapPin size={18} aria-hidden="true" />
+            </a>
+          </>
+        }
+        aside={
+          <div className="border border-jain-powder/20 bg-jain-secondary p-6 text-white">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-jain-powder">
+              Direct Admissions Desk
+            </p>
+            <div className="mt-4 space-y-3 text-sm">
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
+                <div className="flex flex-wrap gap-x-3 gap-y-0.5 font-bold">
+                  {institution.admissionsPhones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s+/g, '')}`}
+                      className="text-white hover:text-jain-cta hover:underline"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
+                <a
+                  href={`mailto:${institution.emails[0]}`}
+                  className="text-jain-bone hover:text-jain-cta hover:underline"
+                >
+                  {institution.emails[0]}
+                </a>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-jain-powder" aria-hidden="true" />
+                <span className="text-jain-bone/85">{institution.visitingHours}</span>
+              </div>
+            </div>
+          </div>
+        }
+      />
 
-      {/* Contact Details + Enquiry Form */}
+      {/* Contact Details + Map + Enquiry Form */}
       <section className="jgi-interior-section" aria-labelledby="contact-details-heading">
         <div className="jgi-wrap">
           <h2 id="contact-details-heading" className="sr-only">
@@ -26,94 +77,80 @@ export default async function ContactPage() {
           </h2>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Left Contact Cards & Map */}
+            {/* Left Contact Details & Interactive Map */}
             <div className="jgi-contact-details lg:col-span-5">
-              <div className="bg-white">
-
-                <h3 className="mt-1 font-serif text-2xl font-bold text-jain-navy">
+              <div className="border border-jain-border bg-white p-6">
+                <h3 className="font-sans text-2xl font-extrabold text-jain-navy">
                   {institution.campusName}
                 </h3>
 
-                <dl className="mt-6 space-y-5 text-sm text-slate-700">
+                <dl className="mt-5 space-y-4 text-sm text-jain-ink">
                   <div className="border-b border-jain-border pb-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                        Campus Address
-                      </dt>
-                      <dd className="mt-0.5 font-medium text-slate-800">{institution.address}</dd>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
+                      Campus Address
+                    </dt>
+                    <dd className="mt-0.5 font-medium text-jain-ink">{institution.address}</dd>
                   </div>
 
                   <div className="border-b border-jain-border pb-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                        Office Landline
-                      </dt>
-                      <dd className="mt-0.5 font-tabular font-semibold text-jain-navy">
-                        {institution.landline}
-                      </dd>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
+                      Office Landline
+                    </dt>
+                    <dd className="mt-0.5 font-semibold text-jain-navy">
+                      {institution.landline}
+                    </dd>
                   </div>
 
                   <div className="border-b border-jain-border pb-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                        BBA Admissions Mobile
-                      </dt>
-                      <dd className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-tabular font-semibold text-jain-navy">
-                        {institution.admissionsPhones.map((phone) => (
-                          <a
-                            key={phone}
-                            href={`tel:${phone.replace(/\s+/g, '')}`}
-                            className="hover:text-jain-blue hover:underline"
-                          >
-                            {phone}
-                          </a>
-                        ))}
-                      </dd>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
+                      BBA Admissions Mobile
+                    </dt>
+                    <dd className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold text-jain-navy">
+                      {institution.admissionsPhones.map((phone) => (
+                        <a
+                          key={phone}
+                          href={`tel:${phone.replace(/\s+/g, '')}`}
+                          className="hover:text-jain-royal hover:underline"
+                        >
+                          {phone}
+                        </a>
+                      ))}
+                    </dd>
                   </div>
 
                   <div className="border-b border-jain-border pb-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                        Official Emails
-                      </dt>
-                      <dd className="mt-0.5 flex flex-col gap-1 font-medium text-jain-royal">
-                        {institution.emails.map((email) => (
-                          <a
-                            key={email}
-                            href={`mailto:${email}`}
-                            className="hover:underline"
-                          >
-                            {email}
-                          </a>
-                        ))}
-                      </dd>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
+                      Official Emails
+                    </dt>
+                    <dd className="mt-0.5 flex flex-col gap-1 font-medium text-jain-royal">
+                      {institution.emails.map((email) => (
+                        <a
+                          key={email}
+                          href={`mailto:${email}`}
+                          className="hover:underline"
+                        >
+                          {email}
+                        </a>
+                      ))}
+                    </dd>
                   </div>
 
-                  <div className="border-b border-jain-border pb-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                        Visiting Hours
-                      </dt>
-                      <dd className="mt-0.5 font-medium text-slate-800">
-                        {institution.visitingHours}
-                      </dd>
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
+                      Visiting Hours
+                    </dt>
+                    <dd className="mt-0.5 font-medium text-jain-ink">
+                      {institution.visitingHours}
+                    </dd>
                   </div>
                 </dl>
               </div>
 
-              {/* Google Maps Embed */}
-              <div id="campus-map" />
-              <div className="overflow-hidden border border-jain-blue/15 bg-white ">
-                <div className="border-b border-slate-100 px-5 py-3">
-                  <p className="text-xs font-bold uppercase tracking-wider text-jain-navy">
-                    Campus Location Map — Vidyanagar, Hubli
-                  </p>
-                </div>
-                <div className="aspect-[16/10] w-full">
-                  <iframe
-                    src={institution.mapEmbedUrl}
-                    title="JAIN College Hubli Vidyanagar BBA Campus Map"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="h-full w-full border-0"
-                  />
-                </div>
-              </div>
+              <CampusLocationMap
+                address={institution.address}
+                campusName={institution.campusName}
+                mapEmbedUrl={institution.mapEmbedUrl}
+              />
             </div>
 
             {/* Right Embedded Enquiry Form */}

@@ -643,6 +643,7 @@ export const SEED_DATA: SeedData = {
           name: 'Mrs. Maya Kulhalli',
           role: 'Principal',
           organization: 'JAIN College, Hubli',
+          photoUrl: '/images/faculty/maya-kulhalli.jpg',
           quote:
             'While educating the minds of our youth, we must never forget to educate their hearts.',
           message:
@@ -653,6 +654,7 @@ export const SEED_DATA: SeedData = {
           name: 'Mrs. Tanuja B',
           role: 'Assistant Professor & Head of Department (BBA)',
           organization: 'JAIN College, Hubli',
+          photoUrl: '/images/faculty/tanuja-b.jpg',
           quote:
             'We build self-confidence, business acumen, and practical decision-making in every BBA student.',
           message:

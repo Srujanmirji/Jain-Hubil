@@ -50,83 +50,105 @@ export default async function PlacementsPage() {
 
   return (
     <>
-      <PublicPageHeader id="placement-cell" title="Placements & career development" shortTitle="Placements" actions={<a href="#placement-records" className="jgi-text-link">Placement records <ArrowRight size={17} aria-hidden="true" /></a>} />
-      <section className="jgi-wrap jgi-interior-intro jgi-split items-center">
-        <div><h2 className="jgi-section-title">Placement and Career Guidance Cell</h2><p className="mt-4 text-jain-muted">{content.cellOverview}</p>
-        <a href="#internships" className="jgi-text-link">Internship support <ArrowRight size={17} aria-hidden="true" /></a></div>
-        <div className="jgi-editorial-photo"><Image src="/images/client/albums/connect-to-career-2024-25/photo-1.jpg" alt="Connect to Career at JAIN College" fill sizes="(min-width: 768px) 48vw, 100vw" className="object-cover" /></div>
-      </section>
+      <PublicPageHeader
+        variant="cinematic"
+        id="placement-cell"
+        title="Placements & career development"
+        shortTitle="Placements"
+        eyebrow="Placements & Careers"
+        description="Corporate readiness, industry exposure and career opportunities for BBA students."
+        imageSrc="/images/client/albums/connect-to-career-2024-25/photo-1.jpg"
+        imagePosition="center 35%"
+        actions={
+          <a href="#placement-records" className="jgi-button">
+            <span>Placement records</span>
+            <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        }
+      />
 
-      <section
-        id="placement-records"
-        className="jgi-interior-section bg-jain-ice"
-        aria-labelledby="placement-records-heading"
-      >
-        <div className="jgi-wrap">
-          <h2 id="placement-records-heading" className="jgi-section-title">
-            Placement records
-          </h2>
-          {!stats.length && (
-            <p className="mt-4 text-jain-muted">
-              Placement figures are awaiting publication. <Link className="underline" href="/contact">Contact the placement team</Link> for current information.
-            </p>
-          )}
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {stats.map((stat) => (
-              <div
-                key={stat.id}
-                className="border-t border-jain-border py-4 "
-              >
-                <p className="text-xs font-bold uppercase tracking-wider text-jain-royal">
-                  {stat.academic_year} · {stat.label}
-                </p>
-                <p className="mt-2 font-serif text-xl font-bold text-jain-navy">
-                  {publishedText(stat.value, 'Awaiting publication')}
-                </p>
-                {stat.note && (
-                  <p className="mt-1 text-xs text-slate-600">{publishedText(stat.note, '')}</p>
-                )}
+      {/* Editorial 3-Column Overview: Cell · Records · Recruiters */}
+      <section className="bg-white jgi-interior-section border-b border-jain-border">
+        <div className="jgi-wrap grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div>
+            <h2 className="font-sans text-2xl font-extrabold text-jain-navy">
+              Placement and Career Guidance Cell
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-jain-muted">{content.cellOverview}</p>
+            <a href="#internships" className="jgi-text-link mt-3">
+              Internship support <ArrowRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div id="placement-records" className="lg:border-x lg:border-jain-border lg:px-8">
+            <h2 id="placement-records-heading" className="font-sans text-2xl font-extrabold text-jain-navy">
+              Placement records
+            </h2>
+            {!stats.length ? (
+              <p className="mt-3 text-sm leading-relaxed text-jain-muted">
+                Placement figures are awaiting publication.{' '}
+                <Link className="font-semibold text-jain-royal underline" href="/contact">
+                  Contact the placement team
+                </Link>{' '}
+                for current information.
+              </p>
+            ) : (
+              <div className="mt-4 space-y-3">
+                {stats.map((stat) => (
+                  <div key={stat.id} className="border-t border-jain-border pt-3">
+                    <p className="text-xs font-bold uppercase tracking-wider text-jain-royal">
+                      {stat.academic_year} · {stat.label}
+                    </p>
+                    <p className="mt-1 font-display text-2xl font-bold text-jain-navy">
+                      {publishedText(stat.value, 'Awaiting publication')}
+                    </p>
+                    {stat.note && (
+                      <p className="mt-0.5 text-xs text-jain-muted">{publishedText(stat.note, '')}</p>
+                    )}
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
+          </div>
+
+          <div id="recruiters-heading-col">
+            <h2 id="recruiters-heading" className="font-sans text-2xl font-extrabold text-jain-navy">
+              Recruiters and campus drives
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-jain-muted">
+              Recruiters who have engaged with JAIN College, Hubli BBA students
+              across IT services, banking, and corporate roles.
+            </p>
+            {recruiters.length === 0 && (
+              <p className="mt-3 text-sm text-jain-muted">
+                The recruiter list is awaiting publication.{' '}
+                <Link className="font-semibold text-jain-royal underline" href="/contact">
+                  Ask about recent recruitment drives
+                </Link>.
+              </p>
+            )}
           </div>
         </div>
       </section>
 
       <section
-        className="bg-white jgi-interior-section"
-        aria-labelledby="recruiters-heading"
+        className="bg-jain-bone jgi-interior-section"
+        aria-label="Campus recruitment drives and alumni highlights"
       >
         <div className="jgi-wrap">
-          <Reveal>
-            <h2 id="recruiters-heading" className="jgi-section-title">
-              Recruiters and campus drives
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600">
-              Recruiters who have engaged with JAIN College, Hubli BBA students
-              across IT services, banking, and corporate roles.
-            </p>
-          </Reveal>
-
-          {recruiters.length === 0 && (
-            <p className="mt-4 text-sm text-jain-muted">
-              The recruiter list is awaiting publication. <Link className="underline" href="/contact">Ask about recent recruitment drives</Link>.
-            </p>
-          )}
           {recruiters.length > 0 && (
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {recruiters.map((recruiter) => (
                 <div
                   key={`card-${recruiter.id}`}
-                  className="flex items-center justify-between border border-slate-200 bg-slate-50/70 px-5 py-4"
+                  className="flex items-center justify-between border border-jain-border bg-white px-5 py-4"
                 >
                   <div>
-                    <h3 className="font-serif text-base font-bold text-jain-navy">
+                    <h3 className="font-sans text-base font-bold text-jain-navy">
                       {recruiter.name}
                     </h3>
                     {recruiter.sector && (
-                      <p className="text-xs text-slate-600">
-                        {recruiter.sector}
-                      </p>
+                      <p className="text-xs text-jain-muted">{recruiter.sector}</p>
                     )}
                   </div>
                   {recruiter.website_url && (
@@ -135,12 +157,9 @@ export default async function PlacementsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Visit ${recruiter.name} website`}
-                      className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-jain-royal transition hover:bg-jain-navy hover:text-white"
+                      className="inline-flex h-8 w-8 items-center justify-center border border-jain-border bg-jain-bone text-jain-royal transition hover:bg-jain-navy hover:text-white"
                     >
-                      <ExternalLink
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
                 </div>
@@ -149,7 +168,7 @@ export default async function PlacementsPage() {
           )}
 
           {/* Visual Highlights: Recruiters on Campus & Alumni Pride */}
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Reveal>
               <figure className="overflow-hidden border border-jain-blue/15 bg-jain-ice/40 ">
                 <div className="relative aspect-[16/10] w-full bg-jain-navy">
@@ -333,7 +352,7 @@ export default async function PlacementsPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-jain-blue px-5 py-2.5 text-sm font-bold text-white transition hover:bg-jain-royal"
+              className="jgi-button"
             >
               <span>Contact Placement Cell</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

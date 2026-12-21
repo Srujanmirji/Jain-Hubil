@@ -17,7 +17,14 @@ export default async function CommitteesPage() {
 
   return (
     <>
-      <PublicPageHeader title="Statutory Committees & Cells" shortTitle="Statutory committees" parent={{ href: '/mandatory-disclosure', label: 'Mandatory disclosure' }} />
+      <PublicPageHeader
+        variant="minimal"
+        title="Statutory Committees & Cells"
+        shortTitle="Statutory committees"
+        eyebrow="Governance & Student Safety"
+        description="Constitution, membership rosters, nodal officers and official compliance orders."
+        parent={{ href: '/mandatory-disclosure', label: 'Mandatory disclosure' }}
+      />
       <aside className="jgi-wrap jgi-help-row" aria-label="Anti-ragging assistance">
         <div><h2>National Anti-Ragging Helpline</h2><p>24-hour assistance</p></div>
         <a className="jgi-button" href={`tel:${institution.antiRaggingHelpline}`}><PhoneCall size={17} aria-hidden="true" /> {institution.antiRaggingHelpline}</a>

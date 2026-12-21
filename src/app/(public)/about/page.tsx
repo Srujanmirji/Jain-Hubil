@@ -41,7 +41,20 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PublicPageHeader title={`About ${institution.name}`} shortTitle="About" description="Centre for Management Studies · Vidyanagar campus" />
+      <PublicPageHeader
+        title={`About ${institution.name}`}
+        shortTitle="About"
+        eyebrow="Centre for Management Studies"
+        description="Vidyanagar BBA Campus · Affiliated to Karnatak University, Dharwad"
+        imageSrc="/images/client/highlights/campus-group.jpg"
+        imagePosition="center 40%"
+        actions={
+          <Link href="/bba" className="jgi-button">
+            <span>Explore BBA Programme</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        }
+      />
 
       {/* Institutional Overview & JGI Legacy (White Band) */}
       <section className="bg-white jgi-interior-section" aria-labelledby="overview-heading">
@@ -57,28 +70,29 @@ export default async function AboutPage() {
               <p className="mt-5 text-base leading-relaxed text-slate-700">{about.overview}</p>
               <p className="mt-4 text-base leading-relaxed text-slate-700">{about.jgiLegacy}</p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   href="/bba"
-                  className="inline-flex items-center gap-2 bg-jain-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-jain-royal"
+                  className="jgi-button"
                 >
                   <span>Explore BBA Programme</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/mandatory-disclosure"
-                  className="inline-flex items-center gap-2 border border-jain-navy/20 bg-jain-ice px-5 py-2.5 text-sm font-semibold text-jain-navy transition hover:bg-jain-navy hover:text-white"
+                  className="jgi-text-link !mt-0"
                 >
                   <span>AICTE Mandatory Disclosure</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden border border-jain-blue/15 bg-jain-ice ">
+              <div className="relative aspect-[4/3] overflow-hidden border border-jain-border bg-jain-ice">
                 <Image
-                  src="/images/client/highlights/campus-group.jpg"
-                  alt="Students outside JAIN College, Hubli"
+                  src="/images/client/albums/neev-bba-orientation-2025-26/photo-1.jpg"
+                  alt="BBA students at JAIN College, Hubli orientation"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -154,48 +168,48 @@ export default async function AboutPage() {
             </div>
           </Reveal>
 
-          <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {about.leadershipMessages.map((leader) => (
               <StaggerItem key={leader.id} className="h-full">
-                <article className="flex h-full flex-col border border-slate-200 bg-slate-50/50 p-6 sm:p-8">
+                <article className="flex h-full flex-col border border-jain-border bg-white p-6">
                   <div className="flex items-center gap-4">
                     {leader.photoUrl ? (
-                      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-jain-blue/20 bg-white">
+                      <div className="relative h-24 w-20 shrink-0 overflow-hidden border border-jain-border bg-jain-ice">
                         <Image
                           src={leader.photoUrl}
                           alt={leader.name}
                           fill
-                          sizes="64px"
-                          className="object-cover"
+                          sizes="80px"
+                          className="object-cover object-top"
                         />
                       </div>
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-jain-navy font-serif text-xl font-bold text-jain-ice"
+                        className="flex h-24 w-20 shrink-0 items-center justify-center bg-jain-navy font-display text-2xl font-bold text-jain-cta"
                       >
                         {getInitials(leader.name)}
                       </div>
                     )}
 
-                    <div>
-                      <h3 className="font-serif text-xl font-bold text-jain-navy">
+                    <div className="min-w-0">
+                      <h3 className="font-sans text-lg font-extrabold text-jain-navy">
                         {leader.name}
                       </h3>
-                      <p className="text-sm font-semibold text-jain-royal">{leader.role}</p>
-                      <p className="text-xs text-jain-muted">{leader.organization}</p>
+                      <p className="text-sm font-bold text-jain-royal">{leader.role}</p>
+                      <p className="mt-0.5 text-xs font-medium text-jain-muted">{leader.organization}</p>
                     </div>
                   </div>
 
-                  <blockquote className="mt-5 flex items-start gap-2.5 bg-white p-4 text-sm font-medium italic text-jain-navy ">
+                  <blockquote className="mt-5 flex items-start gap-2.5 border-l-2 border-jain-royal bg-jain-bone px-4 py-3 text-sm font-semibold italic text-jain-navy">
                     <Quote
-                      className="mt-0.5 h-4 w-4 shrink-0 text-jain-ice"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-jain-royal/60"
                       aria-hidden="true"
                     />
                     <span>&ldquo;{leader.quote}&rdquo;</span>
                   </blockquote>
 
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-jain-muted">
                     {leader.message}
                   </p>
                 </article>
@@ -313,7 +327,7 @@ export default async function AboutPage() {
                 <div className="mt-6 flex flex-col gap-3">
                   <Link
                     href="/mandatory-disclosure"
-                    className="inline-flex items-center justify-between bg-jain-blue px-4 py-3 text-sm font-bold text-white transition hover:bg-jain-royal"
+                    className="jgi-button w-full justify-between"
                   >
                     <span>AICTE Mandatory Disclosure</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

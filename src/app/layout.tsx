@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource-variable/manrope';
 import '@fontsource-variable/noto-sans-kannada';
 import './globals.css';
 

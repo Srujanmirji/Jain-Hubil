@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { SEED_DATA } from '@/data/seed';
 import HomePage from '@/app/(public)/page';
 import AboutPage from '@/app/(public)/about/page';
@@ -26,26 +26,23 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
   });
 
   describe('Homepage (/)', () => {
-    it('renders the college hero, resource links, academic previews and gallery', async () => {
+    it('renders the college hero, programme stats, VEPs, campus showcase and admissions CTA', async () => {
       const { container } = render(await HomePage());
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-      expect(screen.getByRole('heading', { level: 1, name: 'BBA at JAIN College, Hubli' })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Ask about admissions' })).toHaveAttribute('href', '/admissions#enquiry-form');
-      expect(screen.getByRole('link', { name: 'Brochure and calendar' })).toHaveAttribute(
-        'href', '/admissions#brochure-calendar',
-      );
-      expect(within(screen.getByRole('navigation', { name: 'Popular college resources' })).getByRole('link', { name: 'Mandatory Disclosure' })).toHaveAttribute('href', '/mandatory-disclosure');
-      expect(screen.getByRole('heading', { name: 'Discover the BBA programme' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: /THE BUSINESS OF TOMORROW/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /Explore BBA/i })).toHaveAttribute('href', '/bba');
+      expect(screen.getByRole('link', { name: /Enquire now/i })).toHaveAttribute('href', '/admissions#enquiry-form');
+      expect(screen.getByRole('heading', { name: /Learn business by doing business/i })).toBeInTheDocument();
       // Claims the college has not verified, and the closed admissions cycle, stay off the page.
       expect(screen.queryByText(/100% Mentoring/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/2025–26 Open/i)).not.toBeInTheDocument();
-      expect(screen.getByRole('heading', { name: 'Value Enhancement Programmes' })).toBeInTheDocument();
-      expect([...container.querySelectorAll('.jgi-vep-list li')].map((item) => item.textContent)).toEqual([
-        'Business Analytics', 'AI', 'Advanced Excel',
-      ]);
-      expect(screen.getByText(/Maya Kulhalli/i)).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Browse the photo gallery' })).toHaveAttribute('href', '/campus-life#gallery');
+      expect(screen.getByRole('heading', { name: /Value Enhancement Programmes/i })).toBeInTheDocument();
+      const vepTitles = [...container.querySelectorAll('.jgi-vep-list li')].map((item) => item.textContent ?? '');
+      expect(vepTitles[0]).toContain('Business Analytics');
+      expect(vepTitles[1]).toContain('AI');
+      expect(vepTitles[2]).toContain('Advanced Excel');
+      expect(screen.getByRole('link', { name: /Browse the photo gallery/i })).toHaveAttribute('href', '/campus-life#gallery');
 
       // Strictly 100% BBA only — zero mentions of PUC or B.Com
       const fullText = container.textContent ?? '';

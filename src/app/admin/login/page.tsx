@@ -56,6 +56,15 @@ function AdminLoginForm() {
   return (
     <main id="main-content" className="jgi-login jgi-staff">
       <div className="jgi-login-brand">
+        <div className="jgi-login-brand-bg" aria-hidden="true">
+          <Image
+            src="/images/client/highlights/campus-group.jpg"
+            alt=""
+            fill
+            sizes="50vw"
+            priority
+          />
+        </div>
         <Image
           src="/images/brand/favicon.png"
           width={68}

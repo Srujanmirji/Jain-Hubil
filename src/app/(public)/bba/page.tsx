@@ -55,7 +55,21 @@ export default async function BbaPage() {
 
   return (
     <>
-      <PublicPageHeader title={bba.programName} shortTitle="BBA programme" description={`${bba.duration} · ${institution.affiliation}`} actions={<Link className="jgi-button" href="/admissions">BBA admissions</Link>} />
+      <PublicPageHeader
+        title={bba.programName}
+        shortTitle="BBA programme"
+        eyebrow={bba.programName}
+        heroStat={{ value: '03', label: 'YEARS' }}
+        description={`${bba.duration} · ${institution.affiliation}`}
+        imageSrc="/images/client/albums/infinity-fest-2025-26/photo-3.jpg"
+        imagePosition="center 40%"
+        actions={
+          <Link className="jgi-button" href="/admissions">
+            <span>BBA admissions</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        }
+      />
 
       {/* Main 2-Column Editorial Layout: Sticky Left Programme Guide + Right Content */}
       <section className="jgi-interior-section">
@@ -342,7 +356,7 @@ export default async function BbaPage() {
                   <div className="mt-6 flex flex-col gap-2.5">
                     <Link
                       href="/admissions#enquiry-form"
-                      className="inline-flex w-full items-center justify-center gap-2 bg-jain-blue px-4 py-3 text-sm font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-white"
+                      className="jgi-button w-full"
                     >
                       <span>Ask about admissions</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />

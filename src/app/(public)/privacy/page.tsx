@@ -11,7 +11,12 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <PublicPageHeader title="Website privacy" />
+      <PublicPageHeader
+        variant="minimal"
+        title="Website privacy"
+        eyebrow="Policy"
+        description="How JAIN College, Hubli uses information submitted through this website."
+      />
       <div className="jgi-wrap jgi-interior-section jgi-prose space-y-8">
         <section>
           <h2>Admissions and contact enquiries</h2>

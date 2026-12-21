@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { brochureLinkLabel } from '@/lib/document-availability';
 import { AccessibilityToolbar } from './AccessibilityToolbar';
 import {
+  ArrowRight,
   Clock,
   Download,
   ExternalLink,
@@ -50,53 +51,52 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
   const antiRaggingUrl = institution.antiRaggingPortalUrl || 'https://www.antiragging.in/';
 
   return (
-    <footer className="bg-jain-navy text-blue-100 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="bg-jain-navy text-jain-bone/85 border-t border-jain-powder/15">
+      <div className="jgi-wrap py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Institutional Brand & Vidyanagar BBA Campus Contact */}
           <div className="lg:col-span-4">
-            <div className="inline-flex items-center bg-white px-3 py-1.5 ">
+            <div className="inline-flex items-center rounded-sm bg-white px-3 py-1.5">
               <Image
                 src="/images/brand/Jain-college-logo.png"
                 alt="JAIN College, Hubli"
                 width={140}
                 height={42}
+                priority
                 className="h-9 w-auto object-contain"
               />
             </div>
 
-            <h2 className="mt-4 font-serif text-xl font-bold text-white">
+            <h2 className="mt-5 font-sans text-xl font-extrabold text-white">
               {institution.name}
             </h2>
-            <p className="mt-1 text-xs font-medium text-jain-ice">
+            <p className="mt-1 text-xs font-semibold text-jain-powder">
               {institution.trustName} · {institution.campusName}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-blue-100/90">
+            <p className="mt-2 text-xs leading-relaxed text-jain-bone/75">
               {institution.affiliation}. {institution.recognition}.
             </p>
 
-            <ul className="mt-5 space-y-3 text-sm text-blue-100">
+            <ul className="mt-5 space-y-3 text-sm text-jain-bone/85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-jain-ice" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-jain-powder" aria-hidden="true" />
                 <span>{institution.address}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-jain-ice" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-jain-powder" aria-hidden="true" />
                 <div className="space-y-0.5">
-                  <p className="font-tabular">Landline: {institution.landline}</p>
-                  <p className="font-tabular">
-                    Admissions: {institution.admissionsPhones.join(' / ')}
-                  </p>
+                  <p>Landline: {institution.landline}</p>
+                  <p>Admissions: {institution.admissionsPhones.join(' / ')}</p>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-jain-ice" aria-hidden="true" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-jain-powder" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
                   {institution.emails.map((email) => (
                     <a
                       key={email}
                       href={`mailto:${email}`}
-                      className="transition-colors hover:text-white hover:underline"
+                      className="transition-colors hover:text-jain-cta hover:underline"
                     >
                       {email}
                     </a>
@@ -104,7 +104,7 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-jain-ice" aria-hidden="true" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-jain-powder" aria-hidden="true" />
                 <span>{institution.visitingHours}</span>
               </li>
             </ul>
@@ -116,14 +116,14 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                     href={institution.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-blue-100 transition-colors hover:border-jain-cta/50 hover:text-white"
+                    className="inline-flex items-center gap-1.5 border border-jain-powder/25 bg-jain-secondary px-3 py-1.5 font-semibold text-jain-bone transition-colors hover:border-jain-cta hover:text-jain-cta"
                   >
                     <span>Instagram: @jaincollege_hubballi</span>
                     <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
                   </a>
                 )}
                 {institution.facebookName && (
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-blue-100/90">
+                  <span className="inline-flex items-center border border-jain-powder/20 bg-jain-midnight px-3 py-1.5 font-medium text-jain-bone/85">
                     Facebook: {institution.facebookName}
                   </span>
                 )}
@@ -133,15 +133,15 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.12em] text-jain-powder">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-1.5 text-sm">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-blue-100/90 transition-colors hover:text-white hover:underline"
+                    className="text-jain-bone/85 transition-colors hover:text-jain-cta hover:underline"
                   >
                     {link.label}
                   </Link>
@@ -152,15 +152,15 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
 
           {/* Column 3: AICTE & Statutory Info */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.12em] text-jain-powder">
               AICTE &amp; Statutory Info
             </h3>
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-4 space-y-1.5 text-sm">
               {STATUTORY_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-blue-100/90 transition-colors hover:text-white hover:underline"
+                    className="text-jain-bone/85 transition-colors hover:text-jain-cta hover:underline"
                   >
                     {link.label}
                   </Link>
@@ -169,20 +169,20 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 4: Helplines & Admissions */}
+          {/* Column 4: Helplines & Portals */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.12em] text-jain-powder">
               Helplines &amp; Portals
             </h3>
             <div className="mt-4 space-y-4">
-              <div className="border border-white/15 bg-white/5 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-jain-ice">
-                  <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <div className="border border-jain-powder/20 bg-jain-secondary p-4">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-powder">
+                  <ShieldAlert className="h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
                   <span>24×7 Anti-Ragging Helpline</span>
                 </div>
                 <a
                   href={`tel:${helplineDigits}`}
-                  className="mt-1.5 block font-tabular text-lg font-bold text-white hover:text-white"
+                  className="mt-1.5 block font-display text-2xl font-bold tracking-wide text-white hover:text-jain-cta"
                 >
                   {helplineDisplay}
                 </a>
@@ -190,19 +190,19 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                   href={antiRaggingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-xs text-blue-200 hover:text-white hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 text-xs text-jain-powder hover:text-white hover:underline"
                 >
                   <span>National Anti-Ragging Portal</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="flex flex-col gap-2.5 text-sm">
+              <div className="flex flex-col gap-1 text-sm">
                 <a
                   href={feedbackUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-blue-100 hover:text-white hover:underline"
+                  className="inline-flex items-center gap-1.5 text-jain-bone/90 hover:text-jain-cta hover:underline"
                 >
                   <span>AICTE Student / Faculty Feedback</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -213,9 +213,9 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                     href={institution.brochureUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-blue-100 hover:text-white hover:underline"
+                    className="inline-flex items-center gap-1.5 text-jain-bone/90 hover:text-jain-cta hover:underline"
                   >
-                    <Download className="h-3.5 w-3.5 shrink-0 text-jain-ice" aria-hidden="true" />
+                    <Download className="h-3.5 w-3.5 shrink-0 text-jain-powder" aria-hidden="true" />
                     <span>{brochureLinkLabel(institution.brochureUrl)}</span>
                   </a>
                 )}
@@ -226,16 +226,18 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
                   <button
                     type="button"
                     onClick={onApplyClick}
-                    className="w-full bg-jain-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-jain-royal cursor-pointer"
+                    className="jgi-button w-full"
                   >
-                    Ask about admissions
+                    <span>Ask about admissions</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 ) : (
                   <Link
                     href="/admissions"
-                    className="block w-full bg-jain-blue px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-jain-royal"
+                    className="jgi-button w-full"
                   >
-                    Ask about admissions
+                    <span>Ask about admissions</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 )}
               </div>
@@ -245,16 +247,15 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10 bg-black/20">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-blue-200/80 sm:flex-row sm:px-6 lg:px-8">
+      <div className="border-t border-jain-powder/15 bg-jain-midnight">
+        <div className="jgi-wrap flex flex-col items-center justify-between gap-3 py-4 text-xs text-jain-powder/85 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {institution.name} ({institution.trustName}). Exclusive BBA Campus, Hubli. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-4">
+          <div className="flex flex-wrap items-center gap-x-5">
             <Link href="/privacy" className="jgi-footer-link">Privacy policy</Link>
             <Link href="/admin/login" className="jgi-footer-link">Staff sign-in</Link>
             <AccessibilityToolbar />
-
           </div>
         </div>
       </div>

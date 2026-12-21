@@ -147,7 +147,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                   href={activeCommittee.external_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-jain-blue px-4 py-2.5 text-xs font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy"
+                  className="jgi-button !py-2 !text-xs"
                 >
                   <span>Visit Official Portal</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
               ) : (
                 <Link
                   href={activeCommittee.external_url}
-                  className="inline-flex items-center gap-2 bg-jain-blue px-4 py-2.5 text-xs font-bold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-navy"
+                  className="jgi-button !py-2 !text-xs"
                 >
                   <span>Lodge Online Grievance</span>
                 </Link>

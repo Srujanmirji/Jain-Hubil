@@ -50,9 +50,9 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
   return (
     <div>
       {/* Controls bar */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-jain-blue/15 bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border border-jain-border bg-white p-4 sm:flex-row sm:items-end">
         <div className="flex-1 sm:max-w-md">
-          <label htmlFor="faculty-search" className="mb-1 block text-sm font-semibold">Search faculty by name, designation, qualification, or specialization</label>
+          <label htmlFor="faculty-search" className="mb-1 block text-xs font-bold uppercase tracking-wider text-jain-muted">Search faculty by name, designation, qualification, or specialization</label>
           <div className="relative">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-jain-muted"
@@ -64,7 +64,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
             onChange={(e) => setQuery(e.target.value)}
             id="faculty-search"
             placeholder="Search faculty by name, subject, or qualification..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+            className="w-full rounded border border-jain-border bg-jain-bone py-2.5 pl-10 pr-4 text-sm text-jain-ink placeholder:text-jain-muted focus:border-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
           />
           </div>
         </div>
@@ -74,10 +74,10 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
             type="button"
             aria-pressed={viewMode === 'cards'}
             onClick={() => setViewMode('cards')}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
+            className={`inline-flex items-center gap-2 rounded px-4 py-2 text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
               viewMode === 'cards'
-                ? 'bg-jain-navy text-white shadow-xs'
-                : 'border border-slate-300 bg-white text-slate-700 hover:bg-jain-ice hover:text-jain-navy'
+                ? 'bg-jain-navy text-white'
+                : 'border border-jain-border bg-white text-jain-navy hover:bg-jain-ice'
             }`}
           >
             <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -88,10 +88,10 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
             type="button"
             aria-pressed={viewMode === 'table'}
             onClick={() => setViewMode('table')}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
+            className={`inline-flex items-center gap-2 rounded px-4 py-2 text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
               viewMode === 'table'
-                ? 'bg-jain-navy text-white shadow-xs'
-                : 'border border-slate-300 bg-white text-slate-700 hover:bg-jain-ice hover:text-jain-navy'
+                ? 'bg-jain-navy text-white'
+                : 'border border-jain-border bg-white text-jain-navy hover:bg-jain-ice'
             }`}
           >
             <TableIcon className="h-4 w-4" aria-hidden="true" />
@@ -111,27 +111,27 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
           No faculty members matched &ldquo;{query}&rdquo;. Try clearing your search query.
         </div>
       ) : viewMode === 'cards' ? (
-        <div className="mt-6 grid grid-cols-1 gap-x-8 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredFaculty.map((member) => (
             <article
               key={member.id}
-              className="flex h-full flex-col border-t border-jain-border py-5"
+              className="flex h-full flex-col border border-jain-border bg-white p-5"
             >
               <div className="flex items-start gap-4">
                 {member.photo_url ? (
-                  <div className="relative h-24 w-20 shrink-0 overflow-hidden bg-jain-ice">
+                  <div className="relative h-28 w-24 shrink-0 overflow-hidden border border-jain-border bg-jain-ice">
                     <Image
                       src={member.photo_url}
                       alt={member.name}
                       fill
-                      sizes="80px"
-                      className="object-cover"
+                      sizes="96px"
+                      className="object-cover object-top"
                     />
                   </div>
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-jain-navy font-serif text-lg font-bold text-jain-ice"
+                    className="flex h-28 w-24 shrink-0 items-center justify-center bg-jain-navy font-display text-2xl font-bold text-jain-cta"
                   >
                     {getInitials(member.name)}
                   </div>
@@ -139,61 +139,59 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-serif text-lg font-bold text-jain-navy">{member.name}</h3>
+                    <h3 className="font-sans text-base font-extrabold leading-snug text-jain-navy">{member.name}</h3>
                     {member.is_hod && (
-                      <span className="rounded-full bg-jain-cta/20 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-jain-navy">
+                      <span className="bg-jain-cta/25 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-jain-navy">
                         HOD
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-sm font-semibold text-jain-royal">
+                  <p className="mt-0.5 text-xs font-bold text-jain-royal">
                     {member.designation}
                   </p>
+                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-jain-muted">
+                    {member.experience_years != null && (
+                      <span>
+                        <strong className="font-bold text-jain-navy">{member.experience_years}+ yrs</strong> exp
+                      </span>
+                    )}
+                    {member.joining_date && (
+                      <span>
+                        Joined <strong className="font-semibold text-jain-navy">{member.joining_date}</strong>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              <dl className="mt-5 flex-1 space-y-2.5 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <dl className="mt-4 flex-1 space-y-2 border-t border-jain-border/70 pt-3.5 text-xs text-jain-ink">
                 <div>
-                  <dt className="font-semibold uppercase tracking-wider text-jain-muted">
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
                     Qualification
                   </dt>
-                  <dd className="mt-0.5 font-medium text-slate-800">{member.qualification}</dd>
+                  <dd className="mt-0.5 font-semibold text-jain-navy">{member.qualification}</dd>
                 </div>
                 {member.specialization && (
                   <div>
-                    <dt className="font-semibold uppercase tracking-wider text-jain-muted">
+                    <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
                       Specialization
                     </dt>
-                    <dd className="mt-0.5 text-slate-700">{member.specialization}</dd>
+                    <dd className="mt-0.5 text-jain-muted">{member.specialization}</dd>
                   </div>
                 )}
-                <div>
-                  <dt className="font-semibold uppercase tracking-wider text-jain-muted">
-                    Experience
-                  </dt>
-                  <dd className="mt-0.5 font-tabular font-semibold text-jain-navy">
-                    {member.experience_years != null ? `${member.experience_years}+ yrs` : '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold uppercase tracking-wider text-jain-muted">
-                    Joined
-                  </dt>
-                  <dd className="mt-0.5 font-tabular font-semibold text-jain-navy">
-                    {member.joining_date ?? '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold uppercase tracking-wider text-jain-muted">
-                    AICTE Faculty ID
-                  </dt>
-                  <dd className="mt-0.5 font-tabular text-slate-600">
-                    {member.aicte_id && !member.aicte_id.startsWith('[') ? member.aicte_id : 'Awaiting publication'}
-                  </dd>
-                </div>
+                {member.aicte_id &&
+                  !member.aicte_id.startsWith('[') &&
+                  !/^not published$/i.test(member.aicte_id.trim()) && (
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
+                        AICTE Faculty ID
+                      </dt>
+                      <dd className="mt-0.5 font-semibold text-jain-navy">{member.aicte_id}</dd>
+                    </div>
+                  )}
               </dl>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-jain-border/70 pt-3.5">
                 {member.email ? (
                   <a
                     href={`mailto:${member.email}`}
@@ -227,7 +225,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
           ))}
         </div>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-jain-blue/15 bg-white shadow-xs">
+        <div className="mt-6 overflow-hidden border border-jain-border bg-white">
           <><p className="mb-2 text-sm text-jain-muted md:hidden" id="faculty-table-hint">Swipe or scroll the table sideways to see every column.</p><div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Faculty disclosure table" aria-describedby="faculty-table-hint">
             <table className="w-full border-collapse text-left text-sm">
               <thead>

@@ -91,8 +91,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const currentLabel = NAV_ITEMS.find((item) => item.href === pathname)?.label;
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-jain-navy text-white">
-      <div className="flex items-center justify-between border-b border-white/15 px-5 py-5">
+    <div className="flex h-full flex-col bg-jain-navy text-white border-r border-jain-powder/15">
+      <div className="flex items-center justify-between border-b border-jain-powder/15 px-5 py-5">
         <Link
           href="/admin"
           className="flex items-center gap-3"
@@ -100,10 +100,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         >
           <Image src="/images/brand/favicon.png" width={40} height={40} alt="" />
           <div>
-            <p className="font-serif text-base font-bold leading-tight text-white">
+            <p className="font-display text-lg font-bold uppercase tracking-wide leading-tight text-white">
               JAIN Hubli
             </p>
-            <p className="text-xs font-medium uppercase tracking-wider text-blue-200">
+            <p className="text-xs font-semibold uppercase tracking-wider text-jain-powder">
               Staff administration
             </p>
           </div>
@@ -132,8 +132,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
-                  ? 'bg-jain-blue text-white '
-                  : 'text-blue-100/90 hover:bg-white/10 hover:text-white'
+                  ? 'bg-jain-royal text-white font-bold'
+                  : 'text-jain-bone/85 hover:bg-jain-secondary hover:text-white'
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -171,7 +171,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={handleSignOut}
           disabled={signingOut}
-          className="flex w-full items-center gap-2.5 bg-white/10 px-3 py-2 text-xs font-semibold text-amber-300 transition hover:bg-white/15 disabled:opacity-60"
+          className="flex w-full items-center gap-2.5 bg-jain-secondary px-3 py-2 text-xs font-bold text-jain-cta transition hover:bg-jain-midnight disabled:opacity-60"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>{signingOut ? 'Signing Out…' : 'Sign Out'}</span>
@@ -181,7 +181,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen jgi-staff bg-white text-jain-ink">
+    <div className="flex min-h-screen jgi-staff bg-jain-bone text-jain-ink">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 lg:fixed lg:inset-y-0 lg:flex lg:flex-col">
         {sidebarContent}

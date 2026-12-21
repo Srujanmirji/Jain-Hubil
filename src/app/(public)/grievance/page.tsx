@@ -16,7 +16,13 @@ export default async function GrievancePage() {
 
   return (
     <>
-      <PublicPageHeader title="Online Grievance Redressal Portal" shortTitle="Online grievance" description="Submit a confidential report or track a ticket." />
+      <PublicPageHeader
+        variant="minimal"
+        title="Online Grievance Redressal Portal"
+        shortTitle="Online grievance"
+        eyebrow="SGRC Confidential Portal"
+        description="Submit a confidential or anonymous report to the Student Grievance Redressal Committee or track an existing ticket."
+      />
 
       <div className="jgi-wrap jgi-grievance-layout jgi-interior-section">
         <section aria-label="Grievance submission and status tracking"><GrievancePortal institution={institution} /></section>

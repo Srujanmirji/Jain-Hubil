@@ -46,7 +46,21 @@ export default async function AdmissionsPage() {
 
   return (
     <>
-      <PublicPageHeader title="BBA admissions" description={admissions.duration} actions={<><a href="#enquiry-form" className="jgi-button">Ask about admissions</a><a href="#brochure-calendar" className="jgi-text-link">Brochure and calendar</a></>} />
+      <PublicPageHeader
+        variant="split"
+        title="BBA admissions"
+        eyebrow="Admissions & Fees"
+        description={admissions.duration}
+        imageSrc="/images/client/albums/bba-orientation-2026-27/photo-1.jpg"
+        imageAlt="BBA students during orientation at JAIN College, Hubli"
+        imagePosition="center 35%"
+        actions={
+          <>
+            <a href="#enquiry-form" className="jgi-button">Ask about admissions</a>
+            <a href="#brochure-calendar" className="jgi-text-link">Brochure and calendar</a>
+          </>
+        }
+      />
 
       <nav aria-label="Admissions topics" className="jgi-wrap jgi-section-nav">
         <a href="#eligibility-heading">Eligibility</a><a href="#timeline-heading">Application steps</a><a href="#fees">Fees and refunds</a><a href="#scholarships">Scholarships</a>
@@ -59,37 +73,37 @@ export default async function AdmissionsPage() {
         <div className="jgi-wrap">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-6">
-              <div className="border border-jain-blue/15 bg-white p-6 sm:p-8">
+              <div className="bg-jain-navy p-6 text-white sm:p-8">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center bg-jain-ice text-jain-royal">
+                  <span className="inline-flex h-10 w-10 items-center justify-center bg-jain-secondary text-jain-cta">
                     <GraduationCap className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h2
                     id="eligibility-heading"
-                    className="font-serif text-2xl font-bold text-jain-navy"
+                    className="font-sans text-2xl font-extrabold text-white"
                   >
                     Eligibility &amp; Medium
                   </h2>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-700">
+                <p className="mt-4 text-sm leading-relaxed text-jain-bone/85">
                   {admissions.eligibility}
                 </p>
 
-                <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-jain-powder/20 pt-5 sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-powder">
                       Duration
                     </dt>
-                    <dd className="mt-1 text-sm font-semibold text-jain-navy">
+                    <dd className="mt-1 text-sm font-semibold text-white">
                       {admissions.duration}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-powder">
                       Medium of Instruction
                     </dt>
-                    <dd className="mt-1 text-sm font-semibold text-jain-navy">
+                    <dd className="mt-1 text-sm font-semibold text-white">
                       {admissions.mediumOfInstruction}
                     </dd>
                   </div>
@@ -205,7 +219,7 @@ export default async function AdmissionsPage() {
                 key={step.stepNumber}
                 className="relative flex min-w-0 flex-col border-t border-jain-border py-3"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-jain-navy font-tabular text-sm font-bold text-jain-ice ">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-jain-royal font-display text-base font-bold text-white">
                   {step.stepNumber}
                 </span>
                 <h3 className="mt-4 font-serif text-base font-bold text-jain-navy">{step.title}</h3>
