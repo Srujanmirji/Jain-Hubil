@@ -109,7 +109,12 @@ body {
   line-height: 0.94;
 }
 
+/* Gold on navy; cobalt on the light homepage chapters, where gold would be too faint. */
 .jgi-dot {
+  color: var(--jain-cta);
+}
+
+.jgi-chapter:not(.jgi-chapter-night) .jgi-dot {
   color: var(--jain-royal);
 }
 
@@ -128,7 +133,7 @@ body {
   display: inline-block;
   width: 2rem;
   height: 2px;
-  background: var(--jain-royal);
+  background: var(--jain-cta);
 }
 
 /* GIGW 3.0 Font Size Scaling Classes */
@@ -1346,8 +1351,10 @@ html.focus-highlight *:focus-visible {
 }
 
 /* Footer & Accessibility */
-.jgi-footer-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--jain-powder); }
-.jgi-footer-link:hover { color: var(--jain-cta); text-decoration: underline; }
+.jgi-footer-strip { background: var(--jain-paper); color: var(--jain-navy); }
+html.high-contrast .jgi-footer-strip { background: var(--contrast-black); color: var(--contrast-paper); }
+.jgi-footer-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--jain-navy); }
+.jgi-footer-link:hover { color: var(--jain-royal); text-decoration: underline; }
 .jgi-accessibility-panel {
   position: absolute;
   bottom: 100%;

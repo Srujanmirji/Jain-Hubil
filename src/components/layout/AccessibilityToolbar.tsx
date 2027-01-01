@@ -152,7 +152,7 @@ export function AccessibilityToolbar({ defaultOpen = false }: AccessibilityToolb
         aria-label="Accessibility options"
         className="jgi-footer-link gap-2 cursor-pointer"
       >
-        <Accessibility className="h-4 w-4 text-jain-ice" aria-hidden="true" />
+        <Accessibility className="h-4 w-4" aria-hidden="true" />
         <span className="inline">Accessibility</span>
       </button>
       {isOpen && (
