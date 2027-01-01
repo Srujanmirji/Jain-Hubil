@@ -35,7 +35,7 @@ export function CampusLocationMap({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-jain-border bg-jain-bone px-4 py-3">
         <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-jain-navy">
           <MapPin className="h-3.5 w-3.5 text-jain-royal" aria-hidden="true" />
-          <span>Campus Location Map — , Hubli</span>
+          <span>Campus Location Map, Hubli</span>
         </p>
         <a
           href={GOOGLE_MAPS_DIRECTIONS}
@@ -49,9 +49,9 @@ export function CampusLocationMap({
       </div>
 
       <div className="relative aspect-[16/10] w-full bg-jain-ice">
-        {/* Styled fallback always present underneath if iframe is loading or blocked */}
+        {/* Styled fallback while the iframe is loading or blocked; inert keeps its link out of the tab order once covered */}
         <div
-          aria-hidden={mapLoaded && !mapFailed}
+          inert={mapLoaded && !mapFailed}
           className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-jain-ice via-jain-bone to-jain-ice p-6 text-center"
         >
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-jain-navy text-jain-cta">

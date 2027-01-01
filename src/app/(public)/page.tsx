@@ -251,7 +251,7 @@ export default async function HomePage() {
                         {NOTICE_TYPE_LABELS[notice.type] ?? notice.type}
                       </span>
                       <span className="text-jain-powder/40" aria-hidden="true">·</span>
-                      <time dateTime={notice.date} className="font-mono text-[11px] font-medium text-jain-powder/80">
+                      <time dateTime={notice.date} className="font-mono text-[11px] font-medium text-jain-powder">
                         {formatNoticeDate(notice.date)}
                       </time>
                     </div>

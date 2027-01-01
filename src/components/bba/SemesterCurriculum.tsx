@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown, Download, FileClock } from 'lucide-react';
+import { publishedText } from '@/lib/published-text';
 import type { BbaSemester, BbaSubject, DocumentRecord } from '@/types/database';
 
 export interface SemesterCurriculumProps {
@@ -155,7 +156,7 @@ export function SemesterCurriculum({
                         {subject.code}
                       </td>
                       <td className="py-3 pr-4 font-medium text-slate-800">
-                        {subject.name}
+                        {publishedText(subject.name)}
                       </td>
                       <td className="whitespace-nowrap py-3 text-right">
                         <span

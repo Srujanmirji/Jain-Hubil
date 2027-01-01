@@ -358,7 +358,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
             <PhoneCall className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
             <span>Direct Admissions Desk</span>
           </div>
-          <p className="mt-1 font-tabular">
+          <p className="mt-1 text-sm">
             <AdmissionsContact institution={institution} />{institution.visitingHours ? ` (${institution.visitingHours})` : ''}
           </p>
         </div>

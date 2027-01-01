@@ -276,9 +276,9 @@ export function EnquiryForm({
             )}
           </button>
 
-          <p className="flex items-center justify-center gap-2 pt-1 text-xs text-slate-500">
+          <p className="flex items-center justify-center gap-2 pt-1 text-sm text-slate-500">
             <PhoneCall className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
-            <span className="font-tabular">
+            <span>
               <AdmissionsContact institution={institution} />
             </span>
           </p>

@@ -1,6 +1,17 @@
 /* JGI Oxford Royal · Cinematic Editorial Design System */
 @import "tailwindcss";
 
+/* Arial Bold scaled to Barlow Condensed's width, so headlines do not rewrap when the web font loads. */
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  font-weight: 600 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  size-adjust: 67%;
+  ascent-override: 149%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   --color-jain-navy: var(--jain-navy);
   --color-jain-midnight: var(--jain-midnight);
@@ -21,7 +32,7 @@
   --color-jain-marigold: var(--jain-cta);
 
   /* Barlow Condensed for oversized editorial display & stats; Manrope for headings, reading, and UI. */
-  --font-display: "Barlow Condensed", "Noto Sans Kannada Variable", sans-serif;
+  --font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Noto Sans Kannada Variable", sans-serif;
   --font-serif: "Manrope Variable", "Noto Sans Kannada Variable", system-ui, -apple-system, sans-serif;
   --font-sans: "Manrope Variable", "Noto Sans Kannada Variable", system-ui, -apple-system, sans-serif;
   --font-tabular: "Barlow Condensed", "Manrope Variable", sans-serif;
