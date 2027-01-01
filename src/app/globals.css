@@ -677,20 +677,16 @@ html.focus-highlight *:focus-visible {
    ========================================================================== */
 .jgi-hero {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(38rem, calc(100svh - 2.2rem), 56rem);
-  margin-top: -78px;
-  padding-top: 78px;
   background: var(--jain-navy);
-  isolation: isolate;
-  overflow: hidden;
+  color: #fff;
 }
 .jgi-hero-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* Reserve room for the header and keep the entire photograph in view on load. */
+  max-height: min(52svh, max(0px, calc(100svh - 160px)));
+  margin: 0;
   background: var(--jain-navy);
   overflow: hidden;
 }
@@ -698,30 +694,30 @@ html.focus-highlight *:focus-visible {
 .jgi-hero-photo video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: var(--hero-focus, center 45%);
-  filter: saturate(0.95) contrast(1.04);
-  animation: jgi-settle 1800ms var(--ease-out) both, jgi-appear 600ms ease both;
+  object-fit: contain;
+  object-position: center;
 }
-.jgi-hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgb(7 22 43 / 0.82) 0%, rgb(7 22 43 / 0.44) 38%, rgb(7 22 43 / 0.08) 68%, rgb(7 22 43 / 0.02) 100%),
-    linear-gradient(180deg, rgb(7 22 43 / 0.42) 0%, rgb(7 22 43 / 0) 24%, rgb(7 22 43 / 0.12) 72%, rgb(7 22 43 / 0.72) 100%);
+.jgi-hero-photo img.jgi-hero-slide {
+  opacity: 0;
+  animation: none;
+  transition: opacity 450ms ease;
+}
+.jgi-hero-photo img.jgi-hero-slide.is-active {
+  opacity: 1;
 }
 .jgi-hero-wrap {
-  position: relative;
-  padding-top: clamp(4rem, 10vh, 7rem);
-  padding-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
 }
 .jgi-hero-plate {
-  position: relative;
-  width: min(44rem, 100%);
-  color: #FFFFFF;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.5rem;
+  color: #fff;
 }
+.jgi-hero-plate .jgi-eyebrow-bar { width: 100%; }
+.jgi-hero-plate .jgi-hero-title { flex: 1; margin: 0; font-size: clamp(1.9rem, 4vw, 3.6rem); line-height: 1.05; }
+.jgi-hero-plate .jgi-hero-actions { margin: 0; }
 .jgi-hero-plate > * { animation: jgi-rise 780ms var(--ease-out) both; }
 .jgi-hero-plate > :nth-child(2) { animation-delay: 80ms; }
 .jgi-hero-plate > :nth-child(3) { animation-delay: 160ms; }
@@ -762,59 +758,16 @@ html.focus-highlight *:focus-visible {
 }
 .jgi-hero-actions a:not(.jgi-button):hover { color: var(--jain-cta); }
 
-/* Hero bottom bar: centered Scroll indicator + right-aligned film controls */
-.jgi-hero-footer {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1rem;
-  margin-top: clamp(3rem, 7vh, 5rem);
-  padding-top: 0.5rem;
-}
-.jgi-hero-scroll {
-  grid-column: 2;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: rgb(248 247 243 / 0.86);
-  transition: color 150ms ease;
-}
-.jgi-hero-scroll:hover { color: var(--jain-cta); }
 .jgi-hero-controls {
-  grid-column: 3;
-  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  background: var(--jain-navy);
 }
-.jgi-hero-progress-track {
-  position: relative;
-  width: clamp(5.5rem, 12vw, 9.5rem);
-  height: 3px;
-  background: rgb(248 247 243 / 0.25);
-  border-radius: 9999px;
-}
-.jgi-hero-progress-fill {
-  position: relative;
-  height: 100%;
-  background: var(--jain-cta);
-  border-radius: 9999px;
-  transition: width 350ms var(--ease-out);
-}
-.jgi-hero-progress-fill::after {
-  content: "";
-  position: absolute;
-  right: -5px;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background: #FFFFFF;
-  transform: translateY(-50%);
+@media (prefers-reduced-motion: reduce) {
+  .jgi-hero-photo img.jgi-hero-slide { transition: none; }
 }
 .jgi-hero-ctrl-btn {
   width: 44px;
@@ -1053,13 +1006,9 @@ html.focus-highlight *:focus-visible {
   .jgi-vep-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 45rem) {
-  .jgi-hero { min-height: clamp(32rem, calc(100svh - 2rem), 46rem); margin-top: -66px; padding-top: 66px; }
-  .jgi-hero-footer { grid-template-columns: 1fr; justify-items: center; }
-  .jgi-hero-scroll { grid-column: 1; order: 2; }
-  .jgi-hero-controls { grid-column: 1; justify-self: center; order: 1; }
-  .jgi-hero-photo::after {
-    background: linear-gradient(180deg, rgb(7 22 43 / 0.55) 0%, rgb(7 22 43 / 0.35) 35%, rgb(7 22 43 / 0.88) 72%, rgb(7 22 43 / 0.96) 100%);
-  }
+  .jgi-hero-photo { aspect-ratio: 4 / 3; }
+  .jgi-hero-plate { align-items: flex-start; flex-direction: column; }
+  .jgi-hero-plate .jgi-hero-actions { margin-top: 0.55rem; }
   .jgi-split { grid-template-columns: 1fr; }
   .jgi-facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
