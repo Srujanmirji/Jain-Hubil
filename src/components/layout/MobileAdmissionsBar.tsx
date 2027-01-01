@@ -23,7 +23,7 @@ export function MobileAdmissionsBar({
     <div
       role="region"
       aria-label="Quick admissions actions"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-jain-powder/20 bg-jain-navy/95 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-jain-powder/20 bg-jain-navy px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] md:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
         <a

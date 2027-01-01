@@ -1,4 +1,4 @@
-const unpublished = /\[(?:to be updated|pending official upload|pending upload)[^\]]*\]/gi;
+const unpublished = /\[(?:to be updated|[^\]]*pending (?:official )?upload)[^\]]*\]/gi;
 const internalInstructions = /[^.!?]*(?:via|in|through|from)\s+\/admin\b[^.!?]*[.!?]?/gi;
 // Placeholders the seed data uses for records the college has not published yet.
 const notPublished = /^(?:not published|the college has yet to publish[^.]*\.?)$/i;

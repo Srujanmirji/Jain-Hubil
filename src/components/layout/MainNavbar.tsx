@@ -107,6 +107,8 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
     if (search) searchInput.current?.focus();
   }, [search]);
 
+  // Two menus share /faculty, so only the first match is marked as the current page.
+  const currentIndex = navigation.findIndex(({ href }) => href === pathname);
   const term = query.trim().toLowerCase();
   const words = searchWords(term);
   const matching = words.length ? searchEntries.filter(([label]) => {
@@ -165,7 +167,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
                 type="button"
                 aria-expanded={active === index && !mobile}
                 aria-controls={`institutional-dropdown-${index}`}
-                data-current={pathname === item.href || active === index}
+                data-current={currentIndex === index || active === index}
                 onPointerEnter={(event) => {
                   if (
                     event.pointerType !== 'mouse' ||
