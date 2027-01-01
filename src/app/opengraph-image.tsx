@@ -197,7 +197,7 @@ export default async function OpenGraphImage() {
             <span>THE BUSINESS</span>
             <div style={{ display: 'flex', alignItems: 'baseline' }}>
               <span>OF TOMORROW</span>
-              <span style={{ color: '#2448C7' }}>.</span>
+              <span style={{ color: '#F7C347' }}>.</span>
             </div>
           </div>
 

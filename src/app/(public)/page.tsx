@@ -222,7 +222,7 @@ export default async function HomePage() {
                   id="campus-notices-heading"
                   className="mt-1 font-display text-3xl font-extrabold uppercase leading-none tracking-tight text-white md:text-4xl"
                 >
-                  Notices &amp; Announcements<span className="text-jain-royal" aria-hidden="true">.</span>
+                  Notices &amp; Announcements<span className="jgi-dot" aria-hidden="true">.</span>
                 </h2>
               </div>
               <Link

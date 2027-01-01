@@ -251,8 +251,8 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-jain-powder/15 bg-jain-midnight pb-20 md:pb-0">
-        <div className="jgi-wrap flex flex-col items-center justify-between gap-3 py-4 text-xs text-jain-powder/85 sm:flex-row">
+      <div className="jgi-footer-strip pb-20 md:pb-0">
+        <div className="jgi-wrap flex flex-col items-center justify-between gap-3 py-4 text-xs sm:flex-row">
           <p>
             © {new Date().getFullYear()} {institution.name} ({institution.trustName}). All rights reserved.
           </p>
