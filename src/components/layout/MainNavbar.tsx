@@ -158,11 +158,13 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
         </Link>
         <nav className="jgi-desktop-nav" aria-label="Primary navigation">
           {navigation.map((item, index) => (
-            <div key={item.name} className="jgi-nav-item">
+            <div key={item.name} className="jgi-nav-item" onPointerLeave={() => {
+              if (!pinned && !header.current?.querySelector('.jgi-menu-panel:focus-within')) setActive(null);
+            }}>
               <button
                 type="button"
                 aria-expanded={active === index && !mobile}
-                aria-controls="institutional-mega-menu"
+                aria-controls={`institutional-dropdown-${index}`}
                 data-current={pathname === item.href || active === index}
                 onPointerEnter={(event) => {
                   if (
@@ -189,48 +191,23 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
                 <ChevronDown size={14} aria-hidden="true" />
               </button>
               {active === index && !mobile && (
-                <div className="jgi-menu-panel" id="institutional-mega-menu">
-                  <div className="jgi-wrap jgi-menu-grid">
-                    <div className="jgi-menu-intro">
-                      <h2>{item.title}</h2>
-                      <p>{item.description}</p>
-                      <Link href={item.href} onClick={close}>
-                        {item.name} Overview{' '}
-                        <ArrowRight size={17} aria-hidden="true" />
-                      </Link>
-                    </div>
-                    {item.groups.map((group) => (
-                      <div key={group.name}>
-                        <h3>{group.name}</h3>
-                        {group.links.map(([label, href]) => (
-                          <Link
-                            className="jgi-menu-link"
-                            key={label}
-                            href={href}
-                            onClick={close}
-                          >
+                <div className="jgi-menu-panel" id={`institutional-dropdown-${index}`}>
+                  {item.groups.map((group) => (
+                    <ul key={group.name} className="jgi-dropdown-list">
+                      {group.links.map(([label, href]) => (
+                        <li key={label}>
+                          <Link className="jgi-menu-link" href={href} onClick={close}>
                             {label}
-                            <ArrowRight size={16} aria-hidden="true" />
                           </Link>
-                        ))}
-                      </div>
-                    ))}
-                    <div className="jgi-menu-cta">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          close();
-                          onApplyClick();
-                        }}
-                      >
-                        Ask about admissions{' '}
-                        <ArrowRight size={18} aria-hidden="true" />
-                      </button>
-                      {brochureUrl && <a href={brochureUrl}>
-                        <Download size={19} aria-hidden="true" /> {brochureLinkLabel(brochureUrl)}
-                      </a>}
-                    </div>
-                  </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                  {item.name === 'Admissions' && brochureUrl && (
+                    <a className="jgi-menu-link" href={brochureUrl} onClick={close}>
+                      {brochureLinkLabel(brochureUrl)} <Download size={16} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               )}
             </div>
