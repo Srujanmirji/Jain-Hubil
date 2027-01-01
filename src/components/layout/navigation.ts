@@ -22,12 +22,13 @@ export const navigation = [
           ['Director’s Message', '/about#leadership-heading'],
           ...(isGovernanceChartEnabled() ? [['Governance', governanceChartHref]] : []),
           ['Affiliations and Approvals', '/mandatory-disclosure'],
+          ['Infrastructure', '/campus-life#infrastructure'],
         ],
       },
     ],
   },
   {
-    name: 'BBA Programme',
+    name: 'Programs',
     title: 'Bachelor of Business Administration',
     description:
       'Explore the curriculum, learning outcomes and opportunities beyond the classroom.',
@@ -47,29 +48,6 @@ export const navigation = [
         links: [
           ['Value Enhancement Programmes', '/bba#veps'],
           ['Career Opportunities', '/placements'],
-        ],
-      },
-    ],
-  },
-  {
-    name: 'Academics',
-    title: 'Academics',
-    description: 'Find faculty, semester information and learning resources.',
-    href: '/faculty',
-    groups: [
-      {
-        name: 'Teaching and curriculum',
-        links: [
-          ['Faculty Directory', '/faculty'],
-          ['Academic Calendar', '/admissions#brochure-calendar'],
-          ['Curriculum and Syllabus', '/bba#curriculum'],
-        ],
-      },
-      {
-        name: 'Resources',
-        links: [
-          ['Library', '/campus-life#infrastructure'],
-          ['Learning Resources', '/bba#pedagogy'],
         ],
       },
     ],
@@ -101,7 +79,7 @@ export const navigation = [
     ],
   },
   {
-    name: 'Campus Life',
+    name: 'Students Corner',
     title: 'Life at JAIN College',
     description:
       'Explore the campus through its facilities, student activities and events.',
@@ -148,6 +126,84 @@ export const navigation = [
         ],
       },
     ],
+  },
+  {
+    name: 'Innovation',
+    title: 'Innovation and skills',
+    description: 'Explore practical learning and skill development.',
+    href: '/bba#veps',
+    groups: [{
+      name: 'Practical learning',
+      links: [
+        ['Value Enhancement Programmes', '/bba#veps'],
+        ['Teaching Methodology', '/bba#pedagogy'],
+        ['Industry Internships', '/placements#internships'],
+      ],
+    }],
+  },
+  {
+    name: 'Faculty & Research',
+    title: 'Faculty',
+    description: 'Explore faculty profiles and qualifications.',
+    href: '/faculty',
+    groups: [{
+      name: 'Faculty',
+      links: [
+        ['Faculty Directory', '/faculty'],
+        ['Faculty Qualifications and CVs', '/faculty#faculty-directory-heading'],
+      ],
+    }],
+  },
+  {
+    name: 'Academics',
+    title: 'Academics',
+    description: 'Find faculty, semester information and learning resources.',
+    href: '/faculty',
+    groups: [
+      {
+        name: 'Teaching and curriculum',
+        links: [
+          ['Academic Calendar', '/admissions#brochure-calendar'],
+          ['Curriculum and Syllabus', '/bba#curriculum'],
+        ],
+      },
+      {
+        name: 'Resources',
+        links: [
+          ['Library', '/campus-life#infrastructure'],
+          ['Learning Resources', '/bba#pedagogy'],
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Compliance',
+    title: 'Institutional compliance',
+    description: 'Official disclosures, committees and student support.',
+    href: '/mandatory-disclosure',
+    groups: [{
+      name: 'Statutory information',
+      links: [
+        ['AICTE Mandatory Disclosure', '/mandatory-disclosure'],
+        ['Official Documents', '/mandatory-disclosure#document-vault'],
+        ['Statutory Committees', '/committees'],
+        ['Anti-Ragging', '/committees#anti-ragging'],
+        ['Online Grievance', '/grievance'],
+      ],
+    }],
+  },
+  {
+    name: 'Contact',
+    title: 'Contact the college',
+    description: 'Find contact details and send an enquiry.',
+    href: '/contact',
+    groups: [{
+      name: 'Get in touch',
+      links: [
+        ['Contact Details', '/contact#contact-details-heading'],
+        ['Send an Enquiry', '/contact#contact-enquiry'],
+      ],
+    }],
   },
 ] as const;
 

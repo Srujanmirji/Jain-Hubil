@@ -477,116 +477,43 @@ html.focus-highlight *:focus-visible {
   box-shadow: 0 20px 44px rgba(7, 22, 43, 0.42);
   animation: jgi-menu-enter 240ms var(--ease-out) both;
 }
-.jgi-menu-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 0.95fr;
-  gap: clamp(1.25rem, 2.5vw, 2.5rem);
-  padding-block: 2rem 2.25rem;
+.jgi-nav-item { position: relative; }
+.jgi-menu-panel {
+  inset-inline: 0 auto;
+  width: 17rem;
+  max-height: min(70dvh, 30rem);
+  overflow-y: auto;
+  padding: 0.25rem 0;
+  border: 1px solid rgba(144, 180, 232, 0.24);
+  border-top: 2px solid var(--jain-cta);
+  background: var(--jain-navy);
 }
-.jgi-menu-intro {
-  border-inline-end: 1px solid rgba(144, 180, 232, 0.18);
-  padding-inline-end: 1.5rem;
-}
-.jgi-menu-intro h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
-  line-height: 1;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
-  color: #FFFFFF;
-}
-.jgi-menu-intro p {
-  margin-block: 0.75rem 0.5rem;
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: rgb(248 247 243 / 0.8);
-}
-.jgi-menu-intro a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--jain-cta);
-  transition: gap 220ms var(--ease-out), color 200ms ease;
-}
-.jgi-menu-intro a:hover { gap: 0.7rem; color: #FFFFFF; }
-.jgi-menu-grid h3 {
-  margin-bottom: 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--jain-powder);
-}
+.jgi-nav-item:nth-last-child(-n+3) .jgi-menu-panel { inset-inline: auto 0; }
+.jgi-dropdown-list { padding: 0; margin: 0; list-style: none; }
+.jgi-dropdown-list + .jgi-dropdown-list { border-top: 1px solid rgba(144, 180, 232, 0.24); }
 .jgi-menu-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
-  min-height: 44px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--jain-on-navy);
-  border-bottom: 1px solid rgba(144, 180, 232, 0.14);
-  transition: color 200ms ease, padding-left 220ms var(--ease-out), border-color 200ms ease;
-}
-.jgi-menu-link svg {
-  opacity: 0.55;
-  transition: transform 220ms var(--ease-out), opacity 200ms ease, color 200ms ease;
-}
-.jgi-menu-link:hover {
-  color: var(--jain-cta);
-  border-bottom-color: rgba(247, 195, 71, 0.4);
-  padding-left: 0.3rem;
-}
-.jgi-menu-link:hover svg {
-  opacity: 1;
-  color: var(--jain-cta);
-  transform: translateX(3px);
-}
-.jgi-menu-grid svg { flex: none; }
-.jgi-menu-cta {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-  background: rgba(19, 45, 80, 0.55);
-  border: 1px solid rgba(144, 180, 232, 0.22);
-  padding: 1.25rem;
-}
-.jgi-menu-cta button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 0.5rem;
-  width: 100%;
   min-height: 44px;
-  padding: 0.65rem 1rem;
-  background: var(--jain-cta);
-  color: var(--jain-navy);
-  border-radius: var(--radius-control);
-  font-weight: 700;
+  padding: 0.6rem 1rem;
   font-size: 0.875rem;
-  cursor: pointer;
-  transition: background-color 200ms ease;
+  line-height: 1.4;
+  color: var(--jain-on-navy);
+  border-bottom: 1px solid rgba(144, 180, 232, 0.10);
 }
-.jgi-menu-cta button:hover { background: var(--jain-cta-hover); }
-.jgi-menu-cta a {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--jain-powder);
-  transition: color 200ms ease;
+.jgi-menu-link:hover, .jgi-menu-link:focus-visible {
+  background: rgba(144, 180, 232, 0.14);
+  color: var(--jain-cta);
 }
-.jgi-menu-cta a:hover { color: var(--jain-cta); text-decoration: underline; }
+@media (min-width: 70.01rem) {
+  html { scroll-padding-top: 114px; }
+  .jgi-nav-row { display: grid; grid-template-columns: 1fr auto; gap: 0; padding-top: 0.35rem; }
+  .jgi-nav-actions { grid-column: 2; grid-row: 1; }
+  .jgi-desktop-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0.3rem; border-top: 1px solid rgba(144, 180, 232, 0.18); }
+}
 
-/* Site Search Panel — Oxford Blue Glass */
 .jgi-search {
   background: rgba(7, 22, 43, 0.95);
   backdrop-filter: blur(24px) saturate(160%);

@@ -40,13 +40,13 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
       }
     });
 
-    it('opens the BBA mega menu and restores focus on Escape', () => {
+    it('opens the Programs dropdown and restores focus on Escape', () => {
       render(<MainNavbar onApplyClick={vi.fn()} brochureUrl={institution.brochureUrl} />);
       const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
       expect(within(nav).getAllByRole('button').map((button) => button.textContent?.trim())).toEqual([
-        'About', 'BBA Programme', 'Academics', 'Admissions', 'Campus Life', 'Placements',
+        'About', 'Programs', 'Admissions', 'Students Corner', 'Placements', 'Innovation', 'Faculty & Research', 'Academics', 'Compliance', 'Contact',
       ]);
-      const bba = within(nav).getByRole('button', { name: 'BBA Programme' });
+      const bba = within(nav).getByRole('button', { name: 'Programs' });
       fireEvent.click(bba);
       expect(bba).toHaveAttribute('aria-expanded', 'true');
       expect(screen.getByRole('link', { name: 'Semester-wise Curriculum' })).toHaveAttribute('href', '/bba#curriculum');
@@ -59,7 +59,7 @@ describe('JAIN Hubli Layout Chrome & Accessibility', () => {
       render(<MainNavbar onApplyClick={vi.fn()} brochureUrl={institution.brochureUrl} />);
       fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
       const mobile = screen.getByRole('navigation', { name: 'Mobile navigation' });
-      fireEvent.click(within(mobile).getByRole('button', { name: 'Academics' }));
+      fireEvent.click(within(mobile).getByRole('button', { name: 'Faculty & Research' }));
       expect(within(mobile).getByRole('link', { name: 'Faculty Directory' })).toHaveAttribute('href', '/faculty');
       fireEvent.keyDown(mobile, { key: 'Escape' });
       expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
