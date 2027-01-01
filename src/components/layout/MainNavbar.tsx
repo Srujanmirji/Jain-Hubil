@@ -120,7 +120,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
     <header
       ref={header}
       className="jgi-header"
-      data-scrolled={scrolled || active !== null || search || mobile || undefined}
+      data-scrolled={scrolled || undefined}
       onBlur={(event) => {
         if (
           event.relatedTarget &&
