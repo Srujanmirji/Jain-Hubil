@@ -6,8 +6,8 @@ describe('JGI Oxford Royal design tokens & brand assets', () => {
   it('defines all required JGI Oxford Royal CSS variables in globals.css', () => {
     const css = fs.readFileSync(path.join(process.cwd(), 'src/app/globals.css'), 'utf8');
     expect(css).toContain('#00325B'); // Institutional blue
-    expect(css).toContain('#0B1933'); // Midnight Navy
-    expect(css).toContain('#132D50'); // Oxford Secondary
+    expect(css).toContain('--jain-midnight: var(--jain-navy)');
+    expect(css).toContain('--jain-secondary: var(--jain-navy)');
     expect(css).toContain('#2448C7'); // Royal Cobalt
     expect(css).toContain('#F7C347'); // Golden Yellow
     expect(css).toContain('#90B4E8'); // Powder Blue

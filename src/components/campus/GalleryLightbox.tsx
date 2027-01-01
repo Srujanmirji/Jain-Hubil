@@ -265,7 +265,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
               </button>
             </div>
 
-            <div className="relative aspect-[16/10] w-full bg-slate-950">
+            <div className="relative aspect-[16/10] w-full bg-jain-navy">
               <Image
                 src={currentPhoto.image_url}
                 alt={currentPhoto.caption || lightbox.albumTitle}

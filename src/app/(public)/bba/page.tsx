@@ -104,7 +104,7 @@ export default async function BbaPage() {
             {/* Optional HOD Intro Video Box or HOD Message Highlight */}
             <Reveal delay={0.1} className="mt-8">
               {bba.hodVideoUrl ? (
-                <div className="overflow-hidden border border-jain-border bg-slate-950 ">
+                <div className="overflow-hidden border border-jain-border bg-jain-navy ">
                   <div className="aspect-video w-full">
                     <iframe
                       src={bba.hodVideoUrl}
