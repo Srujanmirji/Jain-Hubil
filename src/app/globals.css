@@ -684,7 +684,8 @@ html.focus-highlight *:focus-visible {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 68svh;
+  /* Reserve room for the header and keep the entire photograph in view on load. */
+  max-height: min(52svh, max(0px, calc(100svh - 160px)));
   margin: 0;
   background: var(--jain-navy);
   overflow: hidden;
@@ -1005,7 +1006,7 @@ html.focus-highlight *:focus-visible {
   .jgi-vep-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 45rem) {
-  .jgi-hero-photo { aspect-ratio: 4 / 3; max-height: none; }
+  .jgi-hero-photo { aspect-ratio: 4 / 3; }
   .jgi-hero-plate { align-items: flex-start; flex-direction: column; }
   .jgi-hero-plate .jgi-hero-actions { margin-top: 0.55rem; }
   .jgi-split { grid-template-columns: 1fr; }
