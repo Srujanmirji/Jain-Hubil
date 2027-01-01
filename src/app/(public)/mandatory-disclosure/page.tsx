@@ -25,8 +25,7 @@ export default async function MandatoryDisclosurePage() {
         variant="minimal"
         title="AICTE Mandatory Disclosure"
         shortTitle="Mandatory disclosure"
-        eyebrow="AICTE Compliance"
-        description="Approval Process Handbook 2024–27 · Annexure 18 institutional disclosures and official document register."
+        description="Annexure 18 institutional disclosures under the AICTE Approval Process Handbook 2024–27, and the official document register."
         actions={<a href="#document-vault" className="jgi-button">Browse official documents</a>}
       />
       <div className="jgi-wrap jgi-disclosure-layout jgi-interior-section">

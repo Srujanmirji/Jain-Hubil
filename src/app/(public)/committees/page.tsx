@@ -21,7 +21,6 @@ export default async function CommitteesPage() {
         variant="minimal"
         title="Statutory Committees & Cells"
         shortTitle="Statutory committees"
-        eyebrow="Governance & Student Safety"
         description="Constitution, membership rosters, nodal officers and official compliance orders."
         parent={{ href: '/mandatory-disclosure', label: 'Mandatory disclosure' }}
       />

@@ -21,7 +21,6 @@ export default async function ContactPage() {
         variant="split"
         title={`Contact ${institution.name}`}
         shortTitle="Contact"
-        eyebrow="Campus"
         description="Visit our campus behind KIMS Hospital, call the admissions desk, or send an enquiry online."
         actions={
           <>
@@ -32,13 +31,11 @@ export default async function ContactPage() {
           </>
         }
         aside={
-          <div className="border border-jain-powder/20 bg-jain-secondary p-6 text-white">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-jain-powder">
-              Direct Admissions Desk
-            </p>
-            <div className="mt-4 space-y-3 text-sm">
-              <div className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
+          <div className="border-t border-jain-powder/40 pt-5 text-white">
+            <h2 className="text-xl font-bold text-white">Admissions desk</h2>
+            <div className="mt-3 space-y-1 text-base">
+              <div className="flex items-center gap-3">
+                <Phone className="h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
                 <div className="flex flex-wrap gap-x-3 gap-y-0.5 font-bold">
                   {institution.admissionsPhones.map((phone) => (
                     <a
@@ -51,8 +48,8 @@ export default async function ContactPage() {
                   ))}
                 </div>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
+              <div className="flex items-center gap-3">
+                <Mail className="h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
                 <a
                   href={`mailto:${institution.emails[0]}`}
                   className="text-jain-bone hover:text-jain-cta hover:underline"
@@ -60,8 +57,8 @@ export default async function ContactPage() {
                   {institution.emails[0]}
                 </a>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-jain-powder" aria-hidden="true" />
+              <div className="flex min-h-11 items-center gap-3">
+                <Clock className="h-4 w-4 shrink-0 text-jain-cta" aria-hidden="true" />
                 <span className="text-jain-bone/85">{institution.visitingHours}</span>
               </div>
             </div>
@@ -80,31 +77,25 @@ export default async function ContactPage() {
             {/* Left Contact Details & Interactive Map */}
             <div className="jgi-contact-details lg:col-span-5">
               <div className="border border-jain-border bg-white p-6">
-                <h3 className="font-sans text-2xl font-extrabold text-jain-navy">
+                <h3 className="text-2xl font-bold text-jain-navy">
                   {institution.campusName}
                 </h3>
 
-                <dl className="mt-5 space-y-4 text-sm text-jain-ink">
+                <dl className="mt-5 space-y-4 text-base text-jain-ink">
                   <div className="border-b border-jain-border pb-3">
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                      Campus Address
-                    </dt>
+                    <dt className="text-sm text-jain-muted">Campus address</dt>
                     <dd className="mt-0.5 font-medium text-jain-ink">{institution.address}</dd>
                   </div>
 
                   <div className="border-b border-jain-border pb-3">
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                      Office Landline
-                    </dt>
+                    <dt className="text-sm text-jain-muted">Office landline</dt>
                     <dd className="mt-0.5 font-semibold text-jain-navy">
                       {institution.landline}
                     </dd>
                   </div>
 
                   <div className="border-b border-jain-border pb-3">
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                      BBA Admissions Mobile
-                    </dt>
+                    <dt className="text-sm text-jain-muted">BBA admissions mobile</dt>
                     <dd className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold text-jain-navy">
                       {institution.admissionsPhones.map((phone) => (
                         <a
@@ -119,9 +110,7 @@ export default async function ContactPage() {
                   </div>
 
                   <div className="border-b border-jain-border pb-3">
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                      Official Emails
-                    </dt>
+                    <dt className="text-sm text-jain-muted">Official emails</dt>
                     <dd className="mt-0.5 flex flex-col gap-1 font-medium text-jain-royal">
                       {institution.emails.map((email) => (
                         <a
@@ -136,9 +125,7 @@ export default async function ContactPage() {
                   </div>
 
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
-                      Visiting Hours
-                    </dt>
+                    <dt className="text-sm text-jain-muted">Visiting hours</dt>
                     <dd className="mt-0.5 font-medium text-jain-ink">
                       {institution.visitingHours}
                     </dd>

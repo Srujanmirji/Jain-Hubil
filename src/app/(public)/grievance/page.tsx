@@ -20,7 +20,6 @@ export default async function GrievancePage() {
         variant="minimal"
         title="Online Grievance Redressal Portal"
         shortTitle="Online grievance"
-        eyebrow="SGRC Confidential Portal"
         description="Submit a confidential or anonymous report to the Student Grievance Redressal Committee or track an existing ticket."
       />
 

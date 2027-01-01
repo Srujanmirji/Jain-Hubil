@@ -1,22 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, Download, FileClock } from 'lucide-react';
+import { ChevronDown, Download } from 'lucide-react';
 import { publishedText } from '@/lib/published-text';
-import type { BbaSemester, BbaSubject, DocumentRecord } from '@/types/database';
+import type { BbaSemester, DocumentRecord } from '@/types/database';
 
 export interface SemesterCurriculumProps {
   semesters: BbaSemester[];
   syllabusDoc?: DocumentRecord | null;
 }
-
-const CATEGORY_BADGE_STYLES: Record<BbaSubject['category'], string> = {
-  Core: 'bg-jain-ice text-jain-navy border-jain-blue/20',
-  Language: 'bg-sky-50 text-sky-900 border-sky-200',
-  Elective: 'bg-indigo-50 text-indigo-900 border-indigo-200',
-  'Skill Enhancement': 'bg-amber-50 text-amber-900 border-amber-200',
-  Project: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-};
 
 const ROMAN_SEMESTERS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
@@ -46,12 +38,10 @@ export function SemesterCurriculum({
       {/* Header + Syllabus PDF button */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 bg-jain-ice/60 px-6 py-5 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
-            Karnataka University, Dharwad (KUD) Curriculum
-          </p>
-          <h3 className="mt-1 font-serif text-xl font-bold text-jain-navy">
+          <h3 className="font-serif text-xl font-bold text-jain-navy">
             Semester-Wise Subject Structure (Semesters I–VI)
           </h3>
+          <p className="mt-1 text-sm text-jain-muted">Karnataka University, Dharwad (KUD) curriculum</p>
         </div>
 
         {syllabusDoc?.file_url ? (
@@ -59,16 +49,15 @@ export function SemesterCurriculum({
             href={syllabusDoc.file_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-jain-navy px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
+            className="inline-flex shrink-0 items-center gap-2 rounded bg-jain-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-2"
           >
             <Download className="h-4 w-4 text-white" aria-hidden="true" />
             <span>Official syllabus{syllabusDoc.academic_year ? ` (${syllabusDoc.academic_year})` : ''} (PDF)</span>
           </a>
         ) : (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900">
-            <FileClock className="h-4 w-4 text-amber-700" aria-hidden="true" />
-            <span>Official syllabus awaiting publication. <a href="/admissions#enquiry-form" className="underline">Ask admissions</a>.</span>
-          </span>
+          <p className="text-sm text-jain-muted sm:max-w-[16rem] sm:text-right">
+            Official syllabus awaiting publication. <a href="/admissions#enquiry-form" className="font-semibold text-jain-royal underline">Ask admissions</a>.
+          </p>
         )}
       </div>
 
@@ -123,18 +112,18 @@ export function SemesterCurriculum({
             />
           </summary>
           <div className="px-4 pb-5 sm:px-6">
-            <p className="text-sm text-jain-muted">
-              {semester.title}
-              {semester.credits != null ? ` · ${semester.credits} credits` : ''}
+            <p className="flex flex-wrap justify-between gap-x-6 text-sm text-jain-muted">
+              <span>{semester.title}</span>
+              {semester.credits != null && <span>{semester.credits} credits</span>}
             </p>
             <div
               className="mt-4 overflow-x-auto"
               tabIndex={0}
               aria-label="Semester subjects"
             >
-              <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
+              <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <tr className="border-b border-slate-200 text-sm font-semibold text-jain-muted">
                     <th scope="col" className="py-2.5 pr-4">
                       Code
                     </th>
@@ -152,21 +141,14 @@ export function SemesterCurriculum({
                       key={`${semester.id}-${subject.code}`}
                       className="hover:bg-slate-50/70"
                     >
-                      <td className="whitespace-nowrap py-3 pr-4 font-tabular text-xs font-bold text-jain-royal">
+                      <td className="whitespace-nowrap py-3 pr-4 text-sm font-semibold tabular-nums text-jain-muted">
                         {subject.code}
                       </td>
                       <td className="py-3 pr-4 font-medium text-slate-800">
                         {publishedText(subject.name)}
                       </td>
-                      <td className="whitespace-nowrap py-3 text-right">
-                        <span
-                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                            CATEGORY_BADGE_STYLES[subject.category] ??
-                            CATEGORY_BADGE_STYLES.Core
-                          }`}
-                        >
-                          {subject.category}
-                        </span>
+                      <td className="py-3 text-right text-sm text-jain-muted">
+                        {subject.category}
                       </td>
                     </tr>
                   ))}

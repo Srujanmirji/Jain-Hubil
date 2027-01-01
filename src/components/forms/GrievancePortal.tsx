@@ -6,7 +6,6 @@ import {
   ClipboardCopy,
   FileUp,
   Loader2,
-  Lock,
   Search,
   Send,
   ShieldCheck,
@@ -307,19 +306,13 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
             </div>
           ) : (
             <form onSubmit={handleLodgeSubmit} noValidate className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div>
+              <div className="border-b border-slate-100 pb-4">
                   <h2 className="font-serif text-2xl font-bold text-jain-navy">
                     Submit an Official Grievance
                   </h2>
-                  <p className="mt-1 text-xs text-slate-600">
+                  <p className="mt-1 text-sm text-slate-600">
                     The Student Grievance Redressal Committee (SGRC) reviews your report and any file you attach.
                   </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-jain-ice px-3 py-1 text-xs font-semibold text-jain-royal">
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Reviewed by the SGRC</span>
-                </span>
               </div>
 
               {form.is_anonymous && (
@@ -638,7 +631,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <p className="text-sm text-slate-500">
                     Ticket ID
                   </p>
                   <p className="mt-0.5 font-tabular text-lg font-extrabold text-jain-navy">
@@ -662,7 +655,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
 
               <dl className="mt-4 grid grid-cols-1 gap-4 border-t border-jain-blue/15 pt-4 sm:grid-cols-2">
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <dt className="text-sm text-slate-500">
                     Last Updated
                   </dt>
                   <dd className="mt-1 font-tabular text-sm font-medium text-slate-800">
@@ -673,7 +666,7 @@ export function GrievancePortal({ institution }: GrievancePortalProps) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <dt className="text-sm text-slate-500">
                     Committee Resolution Note
                   </dt>
                   <dd className="mt-1 text-sm text-slate-800">

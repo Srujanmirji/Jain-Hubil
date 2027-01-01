@@ -14,7 +14,6 @@ export default function PrivacyPage() {
       <PublicPageHeader
         variant="minimal"
         title="Website privacy"
-        eyebrow="Policy"
         description="How JAIN College, Hubli uses information submitted through this website."
       />
       <div className="jgi-wrap jgi-interior-section jgi-prose space-y-8">

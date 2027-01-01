@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Calendar, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import type { GalleryAlbumWithPhotos, GalleryPhoto } from '@/types/database';
 
 export interface GalleryLightboxProps {
@@ -116,10 +116,10 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                 setSelectedCategory(category);
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
+              className={`rounded px-4 py-2 text-sm font-semibold transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
                 isActive
                   ? 'bg-jain-navy text-white '
-                  : 'border border-jain-blue/20 bg-white text-jain-navy hover:bg-jain-ice'
+                  : 'border border-jain-border bg-white text-jain-navy hover:bg-jain-ice'
               }`}
             >
               {category}
@@ -166,7 +166,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
                   alt={coverPhoto.caption || album.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  className="object-cover"
                 />
                 <span aria-hidden="true" className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-jain-navy/90 px-2.5 py-1 text-xs font-bold text-white">
                   <Expand className="h-3.5 w-3.5 text-jain-cta" /> {photoAction}
@@ -174,23 +174,13 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
               </button>
 
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-jain-royal">
-                    {album.category}
-                  </span>
-                  {album.event_date && (
-                    <p className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-jain-muted">
-                      <Calendar className="h-3 w-3 text-jain-royal" aria-hidden="true" />
-                      <span>{album.event_date}</span>
-                    </p>
-                  )}
-                </div>
-
-                <h3 className="mt-2 font-sans text-lg font-extrabold leading-snug text-jain-navy">
-                  {album.title}
-                </h3>
+                <h3 className="text-lg font-bold leading-snug text-jain-navy">{album.title}</h3>
+                <p className="mt-1 flex justify-between gap-3 text-sm text-jain-muted">
+                  <span>{album.category}</span>
+                  {album.event_date && <span className="shrink-0">{album.event_date}</span>}
+                </p>
                 {album.description && (
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-jain-muted">
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-jain-muted">
                     {album.description}
                   </p>
                 )}
@@ -203,7 +193,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
       {/* Pagination / Load More */}
       {filteredAlbums.length > PAGE_SIZE && (
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-jain-border pt-6 sm:flex-row">
-          <p className="text-xs font-semibold text-jain-muted">
+          <p className="text-sm text-jain-muted">
             Showing <strong className="text-jain-navy">{visibleAlbums.length}</strong> of{' '}
             <strong className="text-jain-navy">{filteredAlbums.length}</strong> campus albums
           </p>

@@ -18,7 +18,6 @@ export function Breadcrumbs({ current, parent }: { current: string; parent?: { h
 export function PublicPageHeader({
   title,
   shortTitle = title,
-  eyebrow,
   description,
   actions,
   id,
@@ -26,13 +25,11 @@ export function PublicPageHeader({
   imageSrc,
   imageAlt = '',
   imagePosition = 'center 35%',
-  heroStat,
   variant = 'cinematic',
   aside,
 }: {
   title: string;
   shortTitle?: string;
-  eyebrow?: string;
   description?: ReactNode;
   actions?: ReactNode;
   id?: string;
@@ -40,7 +37,6 @@ export function PublicPageHeader({
   imageSrc?: string;
   imageAlt?: string;
   imagePosition?: string;
-  heroStat?: { value: string; label: string };
   variant?: 'cinematic' | 'split' | 'minimal' | 'stat';
   aside?: ReactNode;
 }) {
@@ -73,8 +69,7 @@ export function PublicPageHeader({
         {variant === 'split' ? (
           <div className="mt-3 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              {eyebrow && <p className="jgi-eyebrow-bar !mt-0">{eyebrow}</p>}
-              <h1 className="jgi-page-title mt-2">
+              <h1 className="jgi-page-title">
                 {title}
                 <span className="jgi-dot" aria-hidden="true">.</span>
               </h1>
@@ -106,23 +101,10 @@ export function PublicPageHeader({
         ) : (
           <div className="jgi-inner-heading">
             <div>
-              {eyebrow && <p className="jgi-eyebrow-bar !mt-0">{eyebrow}</p>}
-              {heroStat ? (
-                <div className="mt-3">
-                  <div className="jgi-display text-7xl text-white sm:text-8xl">
-                    {heroStat.value}
-                    <span className="block text-4xl text-white sm:text-5xl lg:text-6xl">
-                      {heroStat.label}
-                    </span>
-                  </div>
-                  <h1 className="sr-only">{title}</h1>
-                </div>
-              ) : (
-                <h1 className="jgi-page-title mt-2">
-                  {title}
-                  <span className="jgi-dot" aria-hidden="true">.</span>
-                </h1>
-              )}
+              <h1 className="jgi-page-title">
+                {title}
+                <span className="jgi-dot" aria-hidden="true">.</span>
+              </h1>
               {description && <p>{description}</p>}
               {actions && <div className="jgi-page-actions">{actions}</div>}
             </div>

@@ -4,17 +4,7 @@ import { AdmissionsContact } from '@/components/forms/AdmissionsContact';
 import { publishedText } from '@/lib/published-text';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Link from 'next/link';
-import {
-  Calendar,
-  CheckCircle2,
-  Download,
-  FileClock,
-  FileText,
-  GraduationCap,
-  IndianRupee,
-  Languages,
-  ShieldCheck,
-} from 'lucide-react';
+import { Calendar, Download } from 'lucide-react';
 import { getDocuments, getSiteSettings } from '@/lib/data';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import { Reveal } from '@/components/motion/Reveal';
@@ -49,7 +39,6 @@ export default async function AdmissionsPage() {
       <PublicPageHeader
         variant="split"
         title="BBA admissions"
-        eyebrow="Admissions & Fees"
         description={admissions.duration}
         imageSrc="/images/client/albums/bba-orientation-2026-27/photo-1.jpg"
         imageAlt="BBA students during orientation at JAIN College, Hubli"
@@ -71,130 +60,72 @@ export default async function AdmissionsPage() {
       {/* Eligibility, Part-I Languages & Required Documents (Ice-Blue Band) */}
       <section className="bg-jain-ice jgi-interior-section" aria-labelledby="eligibility-heading">
         <div className="jgi-wrap">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
-              <div className="bg-jain-navy p-6 text-white sm:p-8">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center bg-jain-secondary text-jain-cta">
-                    <GraduationCap className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h2
-                    id="eligibility-heading"
-                    className="font-sans text-2xl font-extrabold text-white"
-                  >
-                    Eligibility &amp; Medium
-                  </h2>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6">
+              <h2 id="eligibility-heading" className="jgi-section-title">
+                Eligibility &amp; Medium
+              </h2>
+              <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-slate-700">
+                {admissions.eligibility}
+              </p>
+
+              <dl className="mt-6 divide-y divide-jain-powder/50 border-t border-jain-powder/50 text-base">
+                <div className="grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                  <dt className="text-jain-muted">Duration</dt>
+                  <dd className="font-semibold text-jain-navy">{admissions.duration}</dd>
                 </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-jain-bone/85">
-                  {admissions.eligibility}
-                </p>
-
-                <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-jain-powder/20 pt-5 sm:grid-cols-2">
-                  <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-powder">
-                      Duration
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-white">
-                      {admissions.duration}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-powder">
-                      Medium of Instruction
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-white">
-                      {admissions.mediumOfInstruction}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="border border-jain-blue/15 bg-white p-6 sm:p-8">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center bg-jain-ice text-jain-royal">
-                    <Languages className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-serif text-xl font-bold text-jain-navy">
-                    Part-I Languages Offered
-                  </h3>
+                <div className="grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                  <dt className="text-jain-muted">Medium of instruction</dt>
+                  <dd className="font-semibold text-jain-navy">{admissions.mediumOfInstruction}</dd>
                 </div>
-                <p className="mt-2 text-xs text-slate-600">
-                  As prescribed under Karnataka University, Dharwad (KUD) BBA regulations:
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {admissions.partILanguages.map((lang) => (
-                    <span
-                      key={lang}
-                      className="rounded-full border border-jain-blue/20 bg-jain-ice px-3.5 py-1.5 text-xs font-semibold text-jain-navy"
-                    >
-                      {lang}
+                <div className="grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                  <dt className="text-jain-muted">Part-I languages offered</dt>
+                  <dd>
+                    <span className="font-semibold text-jain-navy">{admissions.partILanguages.join(', ')}</span>
+                    <span className="mt-0.5 block text-sm text-jain-muted">
+                      As prescribed under Karnataka University, Dharwad (KUD) BBA regulations.
                     </span>
-                  ))}
+                  </dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="flex h-full flex-col border border-jain-blue/15 bg-white p-6 sm:p-8">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center bg-jain-navy text-jain-ice">
-                    <FileText className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-2xl font-bold text-jain-navy">
-                      Required Documents Checklist
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Bring originals for verification along with photocopies
-                    </p>
-                  </div>
-                </div>
+            <div className="border border-jain-border bg-white p-6 sm:p-8 lg:col-span-6">
+              <h3 className="font-serif text-2xl font-bold text-jain-navy">Required documents</h3>
+              <p className="mt-1 text-sm text-jain-muted">
+                Bring originals for verification along with photocopies.
+              </p>
 
-                <ul className="mt-6 flex-1 space-y-3">
-                  {admissions.requiredDocuments.map((doc) => (
-                    <li
-                      key={doc}
-                      className="flex items-start gap-2.5 bg-slate-50 p-3 text-sm text-slate-700"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-jain-blue"
-                        aria-hidden="true"
-                      />
-                      <span>{doc}</span>
-                    </li>
-                  ))}
-                </ul>
+              <ul className="mt-4 divide-y divide-jain-border border-t border-jain-border">
+                {admissions.requiredDocuments.map((doc) => (
+                  <li key={doc} className="py-3 text-base text-slate-700">{doc}</li>
+                ))}
+              </ul>
 
-                {/* Academic Calendar & Brochure Downloads */}
-                <div
-                  id="brochure-calendar"
-                  className="mt-6 flex scroll-mt-24 flex-wrap items-center gap-3 border-t border-slate-100 pt-5"
-                >
-                  {brochures.map((brochure) => (
-                    <a key={brochure.id} href={brochure.file_url} className="jgi-text-link">
-                      <Download size={17} aria-hidden="true" />
-                      BBA brochure{brochure.academic_year ? ` (${brochure.academic_year})` : ''} (PDF)
-                    </a>
-                  ))}
-                  {brochures.length === 0 && <p>A brochure has yet to be published.</p>}
-                  {calendarDoc?.file_url ? (
-                    <a
-                      href={calendarDoc.file_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-jain-navy/20 bg-jain-ice px-4 py-2.5 text-xs font-semibold text-jain-navy transition hover:bg-jain-navy hover:text-white"
-                    >
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Academic calendar{calendarDoc.academic_year ? ` (${calendarDoc.academic_year})` : ''} (PDF)</span>
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
-                      <FileClock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Academic calendar awaiting publication. {office} for current dates.</span>
-                    </span>
-                  )}
-                </div>
+              {/* Academic Calendar & Brochure Downloads */}
+              <div id="brochure-calendar" className="scroll-mt-24 border-t border-jain-border pt-3">
+                {brochures.map((brochure) => (
+                  <a key={brochure.id} href={brochure.file_url} className="jgi-text-link">
+                    <Download size={17} aria-hidden="true" />
+                    BBA brochure{brochure.academic_year ? ` (${brochure.academic_year})` : ''} (PDF)
+                  </a>
+                ))}
+                {brochures.length === 0 && <p>A brochure has yet to be published.</p>}
+                {calendarDoc?.file_url ? (
+                  <a
+                    href={calendarDoc.file_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="jgi-text-link ml-6"
+                  >
+                    <Calendar size={17} aria-hidden="true" />
+                    Academic calendar{calendarDoc.academic_year ? ` (${calendarDoc.academic_year})` : ''} (PDF)
+                  </a>
+                ) : (
+                  <p className="text-sm text-jain-muted">
+                    Academic calendar awaiting publication. {office} for current dates.
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -217,13 +148,13 @@ export default async function AdmissionsPage() {
             {admissions.steps.map((step) => (
               <li
                 key={step.stepNumber}
-                className="relative flex min-w-0 flex-col border-t border-jain-border py-3"
+                className="min-w-0 border-t border-jain-navy/25 pt-4"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-jain-royal font-display text-base font-bold text-white">
+                <span className="font-display text-4xl font-bold leading-none text-jain-navy">
                   {step.stepNumber}
                 </span>
-                <h3 className="mt-4 font-serif text-base font-bold text-jain-navy">{step.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-700">{step.description}</p>
+                <h3 className="mt-3 text-balance text-base font-bold leading-snug text-jain-navy">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -233,24 +164,20 @@ export default async function AdmissionsPage() {
       {/* Official Fee Structure & AICTE/UGC Fee Refund Policy (White Band) */}
       <section
         id="fees"
-        className="scroll-mt-24 bg-white jgi-interior-section"
+        className="scroll-mt-24 border-t border-jain-border bg-white jgi-interior-section"
         aria-labelledby="fees-heading"
       >
         <div className="jgi-wrap">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                <IndianRupee className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>AICTE APH 2024–27 Fee Transparency</span>
-              </p>
               <h2
                 id="fees-heading"
                 className="jgi-section-title"
               >
                 Fees and refunds
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Sanctioned Intake: <strong className="font-tabular text-jain-navy">{publishedText(fees.sanctionedIntake, 'Awaiting publication')}</strong>
+              <p className="mt-3 text-base text-slate-700">
+                Sanctioned intake: <strong className="text-jain-navy">{publishedText(fees.sanctionedIntake, 'Awaiting publication')}</strong>
               </p>
             </div>
 
@@ -267,14 +194,14 @@ export default async function AdmissionsPage() {
             ) : null}
           </div>
 
-          <p className="mt-4 text-sm">
+          <p className="mt-3 max-w-[70ch] text-base">
             {hasFeeAmounts ? `Fee figures shown are for ${fees.academicYear || 'the published year'}.` : 'Fee amounts for the current intake have yet to be published.'} {office} for current figures.
           </p>
           {hasFeeAmounts && <div className="mt-8 overflow-hidden border border-jain-blue/15 ">
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
+                  <tr className="bg-jain-navy text-sm font-semibold text-white">
                     <th scope="col" className="px-5 py-3.5">
                       Fee Component
                     </th>
@@ -306,30 +233,22 @@ export default async function AdmissionsPage() {
             </div>
           </div>}
 
-          <p className="mt-3 text-xs text-slate-500">{publishedText(fees.note, '')}</p>
+          <p className="mt-2 text-sm text-slate-500">{publishedText(fees.note, '')}</p>
 
-          {/* AICTE / UGC Fee Refund Policy */}
-          <div id="refund-policy" className="mt-10 border border-jain-blue/15 bg-jain-ice/60 p-6 sm:p-8">
-            <div className="flex items-start gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-jain-navy text-jain-ice">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="font-serif text-2xl font-bold text-jain-navy">
-                  {fees.refundPolicyTitle}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-700">
-                  {feePolicyDoc ? fees.refundPolicySummary : <>A signed fee and refund circular is awaiting publication. {office} for the applicable policy.</>}
-                </p>
-              </div>
-            </div>
+          <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-2">
+            {/* AICTE / UGC Fee Refund Policy */}
+            <div id="refund-policy" className="border-t border-jain-navy/25 pt-5">
+              <h3 className="font-serif text-2xl font-bold text-jain-navy">{fees.refundPolicyTitle}</h3>
+              <p className="mt-2 text-base leading-relaxed text-slate-700">
+                {feePolicyDoc ? fees.refundPolicySummary : <>A signed fee and refund circular is awaiting publication. {office} for the applicable policy.</>}
+              </p>
 
             {feePolicyDoc && fees.refundSlabs.length > 0 && (
               <div className="mt-6 overflow-hidden border border-slate-200 bg-white">
                 <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                      <tr className="border-b border-slate-200 bg-slate-50 text-sm font-semibold text-slate-600">
                         <th scope="col" className="px-5 py-3">
                           Point of Time when Notice of Withdrawal is Received
                         </th>
@@ -352,15 +271,14 @@ export default async function AdmissionsPage() {
                 </div>
               </div>
             )}
-          </div>
-        </div>
-      </section>
+            </div>
 
-      <section id="scholarships" className="jgi-interior-section bg-jain-ice">
-        <div className="jgi-wrap">
-          <h2 className="jgi-section-title">Scholarships</h2>
-          <p className="mt-3 text-jain-muted">Contact the admissions office for current scholarship information and eligibility.</p>
-          <Link href="/contact" className="jgi-text-link">Contact admissions</Link>
+            <div id="scholarships" className="border-t border-jain-navy/25 pt-5">
+              <h3 className="font-serif text-2xl font-bold text-jain-navy">Scholarships</h3>
+              <p className="mt-2 text-base leading-relaxed text-slate-700">Contact the admissions office for current scholarship information and eligibility.</p>
+              <Link href="/contact" className="jgi-text-link">Contact admissions</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -375,21 +293,19 @@ export default async function AdmissionsPage() {
             <div className="text-white lg:col-span-5">
               <h2
                 id="admissions-enquiry-heading"
-                className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl"
+                className="font-serif text-3xl font-bold text-white sm:text-4xl"
               >
                 Speak with Our BBA Admissions Counsellors
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-blue-100/90">
+              <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-blue-100">
                 Have questions about eligibility, Karnataka University registration, Value
                 Enhancement Programmes, or campus visits? Fill out the enquiry form or walk in to
                 our campus during visiting hours ({institution.visitingHours}).
               </p>
-              <div className="mt-6 border border-white/15 bg-white/10 p-4 text-xs text-blue-100">
-                <p className="font-semibold text-white">{institution.campusName}</p>
+              <div className="mt-6 border-t border-white/25 pt-5 text-base text-blue-100">
+                <p className="font-bold text-white">{institution.campusName}</p>
                 <p className="mt-1">{institution.address}</p>
-                <p className="mt-2 font-tabular font-semibold text-jain-ice">
-                  Admissions: {institution.admissionsPhones.join(' · ')}
-                </p>
+                <p className="mt-2">Admissions: {institution.admissionsPhones.join(', ')}</p>
               </div>
             </div>
 

@@ -2,17 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {
-  Download,
-  ExternalLink,
-  FileClock,
-  Mail,
-  Phone,
-  Scale,
-  ShieldAlert,
-  UserCheck,
-  Users,
-} from 'lucide-react';
+import { Download, ExternalLink, FileClock } from 'lucide-react';
 import { publishedText } from '@/lib/published-text';
 import type { CommitteeWithMembers } from '@/types/database';
 
@@ -132,10 +122,10 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
       >
         <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 lg:flex-row lg:items-start">
           <div className="max-w-3xl">
-            <h2 className="mt-1.5 font-serif text-2xl font-bold text-jain-navy sm:text-3xl">
+            <h2 className="font-serif text-2xl font-bold text-jain-navy sm:text-3xl">
               {activeCommittee.name}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700">
+            <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-slate-700">
               {activeCommittee.description}
             </p>
           </div>
@@ -165,25 +155,16 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
         </div>
 
         {/* Nodal Officer + Helpline / Ombudsman Cards */}
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="border border-jain-blue/15 bg-jain-ice/50 p-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-royal">
-              <UserCheck className="h-4 w-4" aria-hidden="true" />
-              <span>Nodal Officer / Chairperson</span>
-            </div>
-            <p className="mt-2 font-serif text-base font-bold text-jain-navy">
+        <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
+          <div>
+            <h3 className="text-sm font-semibold text-jain-muted">Nodal officer / Chairperson</h3>
+            <p className="mt-1 text-lg font-bold text-jain-navy">
               {publishedText(activeCommittee.nodal_officer)}
             </p>
-            <div className="mt-2 space-y-1 text-xs text-slate-700">
-              {activeCommittee.nodal_phone && (
-                <p className="flex items-center gap-1.5 font-tabular">
-                  <Phone className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
-                  <span>{activeCommittee.nodal_phone}</span>
-                </p>
-              )}
+            <div className="mt-1 text-base text-slate-700">
+              {activeCommittee.nodal_phone && <p>{activeCommittee.nodal_phone}</p>}
               {activeCommittee.nodal_email && (
-                <p className="flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
+                <p>
                   <a
                     href={`mailto:${activeCommittee.nodal_email}`}
                     className="underline decoration-jain-blue/40 hover:text-jain-royal"
@@ -196,16 +177,11 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
           </div>
 
           {activeCommittee.helpline && (
-            <div className="border border-amber-200 bg-amber-50/70 p-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
-                <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                <span>Helpline &amp; Reporting</span>
-              </div>
-              <p className="mt-2 font-tabular text-sm font-bold text-jain-navy">
-                {activeCommittee.helpline}
-              </p>
+            <div>
+              <h3 className="text-sm font-semibold text-jain-muted">Helpline and reporting</h3>
+              <p className="mt-1 text-lg font-bold text-jain-navy">{activeCommittee.helpline}</p>
               {activeCommittee.slug === 'anti-ragging' && (
-                <p className="mt-1.5 text-xs text-slate-700">
+                <p className="mt-1 text-base text-slate-700">
                   Submit mandatory Anti-Ragging Affidavit online at{' '}
                   <a
                     href="https://www.antiragging.in/"
@@ -224,12 +200,9 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
 
         {/* KUD Ombudsman Info (for SGRC) */}
         {activeCommittee.ombudsman_info && (
-          <div className="mt-4 border border-jain-navy/15 bg-jain-navy p-4 text-white">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
-              <Scale className="h-4 w-4" aria-hidden="true" />
-              <span>University Appointed Ombudsman</span>
-            </div>
-            <p className="mt-1.5 text-sm leading-relaxed text-blue-100">
+          <div className="mt-6">
+            <h3 className="text-sm font-semibold text-jain-muted">University-appointed ombudsman</h3>
+            <p className="mt-1 max-w-[70ch] text-base leading-relaxed text-slate-700">
               {publishedText(activeCommittee.ombudsman_info)}
             </p>
           </div>
@@ -237,12 +210,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
 
         {/* Member Roster Table */}
         <div className="mt-8">
-          <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-jain-blue" aria-hidden="true" />
-            <h3 className="font-serif text-lg font-bold text-jain-navy">
-              Committee Member Roster
-            </h3>
-          </div>
+          <h3 className="font-serif text-xl font-bold text-jain-navy">Committee members</h3>
 
           <div className="mt-3 overflow-hidden border border-slate-200">
             <p className="border-b border-jain-border bg-jain-bone px-3 py-1.5 text-xs text-jain-muted sm:hidden">
@@ -251,7 +219,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
+                  <tr className="bg-jain-navy text-sm font-semibold text-white">
                     <th scope="col" className="px-4 py-3">
                       Member Name
                     </th>
@@ -272,7 +240,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                       <td className="px-4 py-3 font-semibold text-jain-navy">{publishedText(member.name)}</td>
                       <td className="px-4 py-3 text-slate-700">{member.role}</td>
                       <td className="px-4 py-3 text-slate-600">{publishedText(member.designation, '—')}</td>
-                      <td className="px-4 py-3 font-tabular text-xs text-slate-600">
+                      <td className="px-4 py-3 text-slate-600">
                         {member.phone || member.email ? (
                           <div className="space-y-0.5">
                             {member.phone && <p>{member.phone}</p>}
@@ -292,7 +260,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
 
         {/* Linked Committee PDFs */}
         <div className="mt-8 border-t border-slate-100 pt-6">
-          <h3 className="font-serif text-lg font-bold text-jain-navy">
+          <h3 className="font-serif text-xl font-bold text-jain-navy">
             Official Constitution Orders &amp; Minutes
           </h3>
           {activeCommittee.documents.length === 0 ? (
@@ -300,20 +268,20 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
               No documents attached to this committee yet.
             </p>
           ) : (
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-3 divide-y divide-slate-200 border-t border-slate-200">
               {activeCommittee.documents.map((doc) => {
                 const isPublished = doc.status === 'published' && Boolean(doc.file_url);
                 return (
                   <li
                     key={doc.id}
-                    className="flex flex-col justify-between gap-3 border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-jain-navy">{doc.title}</p>
-                      <p className="mt-0.5 text-xs text-slate-600">
-                        AY {doc.academic_year}
-                        {publishedText(doc.notes, '') ? ` · ${publishedText(doc.notes, '')}` : ''}
-                      </p>
+                      <p className="text-base font-semibold text-jain-navy">{doc.title}</p>
+                      <p className="mt-0.5 text-sm text-slate-600">Academic year {doc.academic_year}</p>
+                      {publishedText(doc.notes, '') && (
+                        <p className="mt-0.5 text-sm text-slate-600">{publishedText(doc.notes, '')}</p>
+                      )}
                     </div>
 
                     {isPublished && doc.file_url ? (

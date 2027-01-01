@@ -3,17 +3,7 @@ import { isPublishedDocument } from '@/lib/document-availability';
 import { publishedText } from '@/lib/published-text';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  CheckCircle2,
-  ClipboardCheck,
-  GraduationCap,
-  PlayCircle,
-  Sparkles,
-  Target,
-} from 'lucide-react';
+import { ArrowRight, PlayCircle } from 'lucide-react';
 import { getBbaSemesters, getDocuments, getSiteSettings } from '@/lib/data';
 import { SemesterCurriculum } from '@/components/bba/SemesterCurriculum';
 import { Reveal } from '@/components/motion/Reveal';
@@ -58,9 +48,7 @@ export default async function BbaPage() {
       <PublicPageHeader
         title={bba.programName}
         shortTitle="BBA programme"
-        eyebrow={bba.programName}
-        heroStat={{ value: '03', label: 'YEARS' }}
-        description={`${bba.duration} · ${institution.affiliation}`}
+        description={`${bba.duration}, affiliated to ${bba.affiliatingUniversity}`}
         imageSrc="/images/client/albums/infinity-fest-2025-26/photo-3.jpg"
         imagePosition="center 40%"
         actions={
@@ -72,7 +60,7 @@ export default async function BbaPage() {
       />
 
       {/* Mobile & Tablet Horizontal Jump Nav (Desktop uses sticky left sidebar) */}
-      <nav aria-label="BBA sections" className="jgi-wrap jgi-section-nav lg:hidden">
+      <nav aria-label="BBA sections" className="jgi-wrap jgi-section-nav lg:!hidden">
         {GUIDE_LINKS.map((item) => (
           <a key={item.href} href={item.href}>
             {item.label}
@@ -94,11 +82,11 @@ export default async function BbaPage() {
               >
                 <h2
                   id="about-bba-heading"
-                  className="mt-2 font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
+                  className="font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
                 >
                   About the BBA Programme
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-700">{bba.overview}</p>
+                <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-slate-700">{bba.overview}</p>
               </section>
 
             {/* Optional HOD Intro Video Box or HOD Message Highlight */}
@@ -114,34 +102,21 @@ export default async function BbaPage() {
                       allowFullScreen
                     />
                   </div>
-                  <div className="flex items-center gap-2 bg-jain-royal/60 px-4 py-3 text-xs font-semibold text-blue-100">
-                    <PlayCircle className="h-4 w-4 text-jain-blue" aria-hidden="true" />
-                    <span>HOD Programme Introduction — {hodMessage?.name ?? 'Department of BBA'}</span>
+                  <div className="flex items-center gap-2 px-4 py-3 text-sm font-semibold text-white">
+                    <PlayCircle className="h-4 w-4 text-jain-powder" aria-hidden="true" />
+                    <span>HOD programme introduction: {hodMessage?.name ?? 'Department of BBA'}</span>
                   </div>
                 </div>
               ) : hodMessage ? (
-                <div className="border border-jain-border bg-jain-ice p-6 ">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-blue">
-                    <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                    <span>From the faculty</span>
-                  </div>
-                  <blockquote className="mt-3 font-serif text-lg italic leading-relaxed text-jain-navy">
-                    &ldquo;
-                    {hodMessage.quote}
-                    &rdquo;
+                <figure className="max-w-[70ch]">
+                  <blockquote className="text-pretty text-xl font-semibold leading-snug text-jain-navy sm:text-2xl">
+                    &ldquo;{hodMessage.quote}&rdquo;
                   </blockquote>
-                  <p className="mt-3 text-xs leading-relaxed text-jain-muted">
-                    {hodMessage?.message}
-                  </p>
-                  <div className="mt-4 border-t border-jain-border pt-3">
-                    <p className="text-sm font-bold text-jain-navy">
-                      {hodMessage.name}
-                    </p>
-                    <p className="text-xs text-jain-muted">
-                      {hodMessage.role}
-                    </p>
-                  </div>
-                </div>
+                  <p className="mt-4 text-base leading-relaxed text-jain-muted">{hodMessage.message}</p>
+                  <figcaption className="mt-4 text-sm text-jain-muted">
+                    <span className="font-bold text-jain-navy">{hodMessage.name}</span>, {hodMessage.role}
+                  </figcaption>
+                </figure>
               ) : null}
             </Reveal>
 
@@ -152,62 +127,31 @@ export default async function BbaPage() {
                 className="scroll-mt-24 space-y-6"
               >
                 <div className="border-t border-jain-border pt-5 sm:pt-7">
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex h-9 w-9 items-center justify-center bg-jain-ice text-jain-royal">
-                      <Target className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
-                        9 Programme Educational Objectives
-                      </p>
-                      <h2
-                        id="objectives-outcomes-heading"
-                        className="font-serif text-2xl font-bold text-jain-navy"
-                      >
-                        Programme Objectives
-                      </h2>
-                    </div>
-                  </div>
-                  <ol className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <h2
+                    id="objectives-outcomes-heading"
+                    className="font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
+                  >
+                    Programme Objectives
+                  </h2>
+                  <ol className="mt-5 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
                     {bba.objectives.map((obj, idx) => (
                       <li
                         key={obj}
-                        className="flex items-start gap-3 border-t border-jain-border py-2.5 text-sm leading-relaxed text-slate-700"
+                        className="flex items-start gap-3 py-2.5 text-base leading-relaxed text-slate-700"
                       >
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-jain-navy font-tabular text-xs font-bold text-jain-ice">
-                          {idx + 1}
-                        </span>
+                        <span className="w-5 shrink-0 font-bold tabular-nums text-jain-navy">{idx + 1}.</span>
                         <span>{obj}</span>
                       </li>
                     ))}
                   </ol>
                 </div>
 
-                <div className="border border-jain-blue/15 bg-jain-ice/70 p-6 sm:p-8">
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex h-9 w-9 items-center justify-center bg-jain-navy text-jain-ice">
-                      <Award className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
-                        7 Graduate Attributes
-                      </p>
-                      <h3 className="font-serif text-2xl font-bold text-jain-navy">
-                        Programme Outcomes
-                      </h3>
-                    </div>
-                  </div>
-                  <ul className="mt-5 space-y-3">
+                <div className="bg-jain-ice p-6 sm:p-8">
+                  <h3 className="font-serif text-2xl font-bold text-jain-navy">Programme Outcomes</h3>
+                  <ul className="mt-3 divide-y divide-jain-powder/50">
                     {bba.outcomes.map((outcome) => (
-                      <li
-                        key={outcome}
-                        className="flex items-start gap-2.5 bg-white p-3.5 text-sm leading-relaxed text-slate-700 "
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-jain-blue"
-                          aria-hidden="true"
-                        />
-                        <span>{outcome}</span>
+                      <li key={outcome} className="py-3 text-base leading-relaxed text-slate-700 last:pb-0">
+                        {outcome}
                       </li>
                     ))}
                   </ul>
@@ -216,52 +160,35 @@ export default async function BbaPage() {
 
               {/* Value Enhancement Programmes */}
               <section id="veps" aria-labelledby="veps-heading" className="scroll-mt-24">
-                <div className="mb-5">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                    <Sparkles className="h-3.5 w-3.5 text-jain-ice" aria-hidden="true" />
-                    <span>Skills alongside the degree</span>
-                  </p>
-                  <h2
-                    id="veps-heading"
-                    className="mt-1 font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
-                  >
-                    {bba.valueEnhancementPrograms.length} Integrated Value Enhancement Programmes (VEPs)
-                  </h2>
-                </div>
+                <h2
+                  id="veps-heading"
+                  className="font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
+                >
+                  {bba.valueEnhancementPrograms.length} Integrated Value Enhancement Programmes (VEPs)
+                </h2>
 
-                <StaggerGrid className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {bba.valueEnhancementPrograms.map((vep, idx) => (
-                    <StaggerItem key={vep.id} className="h-full">
-                      <article className="flex h-full flex-col border-t border-jain-border py-4 ">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-jain-ice px-2.5 py-0.5 font-tabular text-xs font-bold text-jain-navy">
-                            VEP 0{idx + 1}
-                          </span>
-                          {vep.focusArea && (
-                            <span className="text-xs font-semibold text-jain-royal">{vep.focusArea}</span>
-                          )}
-                        </div>
-                        <h3 className="mt-3 font-serif text-lg font-bold text-jain-navy">
+                <StaggerGrid className="mt-5 grid grid-cols-1 border-y border-jain-navy/25 sm:grid-cols-3">
+                  {bba.valueEnhancementPrograms.map((vep) => (
+                    <StaggerItem
+                      key={vep.id}
+                      className="h-full border-jain-navy/25 max-sm:[&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:pl-6"
+                    >
+                      <article className="flex h-full flex-col py-5 sm:pr-6">
+                        <h3 className="font-display text-3xl font-bold leading-none text-jain-navy">
                           {vep.title}
                         </h3>
+                        {vep.focusArea && (
+                          <p className="mt-2 text-sm font-semibold text-jain-muted">{vep.focusArea}</p>
+                        )}
                         {vep.description && (
                           <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{vep.description}</p>
                         )}
                         {vep.outcomes.length > 0 && (
-                        <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3">
-                          {vep.outcomes.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-center gap-2 text-xs font-medium text-slate-700"
-                            >
-                              <CheckCircle2
-                                className="h-3.5 w-3.5 shrink-0 text-jain-blue"
-                                aria-hidden="true"
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
+                          <ul className="mt-4 list-disc space-y-1.5 pl-4 text-sm text-slate-700 marker:text-jain-muted">
+                            {vep.outcomes.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
                         )}
                       </article>
                     </StaggerItem>
@@ -285,36 +212,23 @@ export default async function BbaPage() {
               >
                 <h2
                   id="pedagogy-heading"
-                  className="mt-1 font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
+                  className="font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
                 >
                   Pedagogy &amp; Assessment Structure
                 </h2>
 
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="mt-4 divide-y divide-jain-border">
                   {bba.pedagogy.map((item) => (
-                    <div
-                      key={item.title}
-                      className="border border-jain-blue/15 bg-jain-ice/40 p-4"
-                    >
-                      <div className="flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-jain-royal" aria-hidden="true" />
-                        <h3 className="font-serif text-base font-bold text-jain-navy">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                        {item.description}
-                      </p>
+                    <div key={item.title} className="grid gap-x-8 gap-y-1.5 py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                      <h3 className="text-balance text-base font-bold leading-snug text-jain-navy">{item.title}</h3>
+                      <p className="text-base leading-relaxed text-slate-700">{item.description}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-6 border border-jain-navy/15 bg-jain-navy p-5 text-white">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-ice">
-                    <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
-                    <span>Examination &amp; Continuous Assessment</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-blue-100">
+                <div className="mt-4 bg-jain-navy p-6 text-white sm:p-8">
+                  <h3 className="text-lg font-bold text-white">Examination &amp; Continuous Assessment</h3>
+                  <p className="mt-2 max-w-[70ch] text-base leading-relaxed text-blue-100">
                     {bba.assessmentStructure}
                   </p>
                 </div>
@@ -326,20 +240,17 @@ export default async function BbaPage() {
                 {/* Programme Guide Jump Nav */}
                 <nav
                   aria-label="On this page"
-                  className="border-y border-jain-border py-3"
+                  className="border-y border-jain-border py-4 max-lg:hidden"
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                    Programme Guide
-                  </p>
+                  <p className="text-base font-bold text-jain-navy">Programme guide</p>
                   <ul className="mt-2">
                     {GUIDE_LINKS.map((item) => (
                       <li key={item.href}>
                         <a
                           href={item.href}
-                          className="flex items-center justify-between px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-jain-ice hover:text-jain-navy focus-visible:ring-2 focus-visible:ring-jain-cta"
+                          className="flex min-h-11 items-center text-sm font-medium text-slate-700 hover:text-jain-royal hover:underline"
                         >
-                          <span>{item.label}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-jain-blue" aria-hidden="true" />
+                          {item.label}
                         </a>
                       </li>
                     ))}
@@ -348,16 +259,12 @@ export default async function BbaPage() {
 
                 {/* Quick Facts Card */}
                 <div id="course-structure" className="bg-jain-navy p-6 text-white">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-ice">
-                    Quick Facts
-                  </p>
+                  <p className="text-base font-bold text-white">Quick facts</p>
                   <dl className="mt-4 divide-y divide-white/15 text-sm">
                     {quickFacts.map((fact) => (
                       <div key={fact.label} className="py-3 first:pt-0 last:pb-0">
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-blue-200">
-                          {fact.label}
-                        </dt>
-                        <dd className="mt-0.5 font-medium text-white">{publishedText(fact.value, 'Awaiting publication')}</dd>
+                        <dt className="text-sm text-blue-200">{fact.label}</dt>
+                        <dd className="mt-0.5 font-semibold text-white">{publishedText(fact.value, 'Awaiting publication')}</dd>
                       </div>
                     ))}
                   </dl>
@@ -372,7 +279,7 @@ export default async function BbaPage() {
                     </Link>
                     <Link
                       href="/admissions#fees"
-                      className="inline-flex w-full items-center justify-center border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-jain-cta"
+                      className="inline-flex w-full items-center justify-center px-2 text-center text-sm font-bold text-white underline underline-offset-4 hover:text-jain-cta"
                     >
                       View Fee Structure &amp; Refund Policy
                     </Link>

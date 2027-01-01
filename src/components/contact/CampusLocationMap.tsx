@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ExternalLink, MapPin, Navigation } from 'lucide-react';
+import { ExternalLink, Navigation } from 'lucide-react';
 
 interface CampusLocationMapProps {
   address: string;
@@ -32,16 +32,13 @@ export function CampusLocationMap({
 
   return (
     <div id="campus-map" className="mt-6 overflow-hidden border border-jain-border bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-jain-border bg-jain-bone px-4 py-3">
-        <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-jain-navy">
-          <MapPin className="h-3.5 w-3.5 text-jain-royal" aria-hidden="true" />
-          <span>Campus Location Map, Hubli</span>
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-jain-border px-4 py-3">
+        <p className="text-base font-bold text-jain-navy">Campus Location Map, Hubli</p>
         <a
           href={GOOGLE_MAPS_DIRECTIONS}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-jain-royal hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-jain-royal hover:underline"
         >
           <span>Open in Maps</span>
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -52,17 +49,10 @@ export function CampusLocationMap({
         {/* Styled fallback while the iframe is loading or blocked; inert keeps its link out of the tab order once covered */}
         <div
           inert={mapLoaded && !mapFailed}
-          className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-jain-ice via-jain-bone to-jain-ice p-6 text-center"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-jain-ice p-6 text-center"
         >
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-jain-navy text-jain-cta">
-            <MapPin className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <p className="mt-3 font-sans text-base font-extrabold text-jain-navy">
-            {campusName}
-          </p>
-          <p className="mt-1 max-w-sm text-xs leading-relaxed text-jain-muted">
-            {address}
-          </p>
+          <p className="text-base font-bold text-jain-navy">{campusName}</p>
+          <p className="mt-1 max-w-sm text-sm leading-relaxed text-jain-muted">{address}</p>
           <a
             href={GOOGLE_MAPS_DIRECTIONS}
             target="_blank"
@@ -89,18 +79,9 @@ export function CampusLocationMap({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-jain-border bg-white px-4 py-2.5 text-xs text-jain-muted">
-        <span>Behind KIMS Hospital, Bailappanavar Nagar</span>
-        <a
-          href={GOOGLE_MAPS_DIRECTIONS}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-bold text-jain-royal hover:underline"
-        >
-          <span>Google Maps Directions</span>
-          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-        </a>
-      </div>
+      <p className="border-t border-jain-border px-4 py-3 text-sm text-jain-muted">
+        Behind KIMS Hospital, Bailappanavar Nagar
+      </p>
     </div>
   );
 }

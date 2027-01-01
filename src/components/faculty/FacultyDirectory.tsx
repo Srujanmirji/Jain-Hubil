@@ -4,14 +4,7 @@ import { formatFacultyExperience } from '@/lib/faculty-experience';
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
-import {
-  FileText,
-  GraduationCap,
-  LayoutGrid,
-  Mail,
-  Search,
-  Table as TableIcon,
-} from 'lucide-react';
+import { FileText, LayoutGrid, Search, Table as TableIcon } from 'lucide-react';
 import type { FacultyMember } from '@/types/database';
 
 export interface FacultyDirectoryProps {
@@ -26,6 +19,15 @@ function getInitials(name: string): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? '')
     .join('');
+}
+
+const hasExperienceSplit = (member: FacultyMember): boolean =>
+  member.corporate_experience_years != null || member.academic_experience_years != null;
+
+/** The missing corporate/academic split is stated once above the list, not on every profile. */
+function experienceText(member: FacultyMember): string {
+  if (hasExperienceSplit(member) || member.experience_years == null) return formatFacultyExperience(member);
+  return `${member.experience_years} ${member.experience_years === 1 ? 'year' : 'years'} of experience`;
 }
 
 export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
@@ -54,7 +56,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
       {/* Controls bar */}
       <div className="flex flex-col justify-between gap-4 border border-jain-border bg-white p-4 sm:flex-row sm:items-end">
         <div className="flex-1 sm:max-w-md">
-          <label htmlFor="faculty-search" className="mb-1 block text-xs font-bold uppercase tracking-wider text-jain-muted">Search faculty by name, designation, qualification, or specialization</label>
+          <label htmlFor="faculty-search" className="mb-1.5 block text-sm font-semibold text-jain-navy">Search faculty</label>
           <div className="relative">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-jain-muted"
@@ -65,7 +67,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             id="faculty-search"
-            placeholder="Search faculty by name, subject, or qualification..."
+            placeholder="Name, designation, qualification or subject"
             className="w-full rounded border border-jain-border bg-jain-bone py-2.5 pl-10 pr-4 text-sm text-jain-ink placeholder:text-jain-muted focus:border-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
           />
           </div>
@@ -102,14 +104,14 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
         </div>
       </div>
 
-      <p className="mt-4 text-xs font-medium text-slate-500">
-        Showing <span className="font-tabular font-bold text-jain-navy">{filteredFaculty.length}</span>{' '}
-        of <span className="font-tabular font-bold text-jain-navy">{faculty.length}</span> BBA
-        faculty members
+      <p className="mt-4 text-sm text-slate-500">
+        Showing {filteredFaculty.length} of {faculty.length} BBA faculty members.
+        {faculty.some((member) => member.experience_years != null && !hasExperienceSplit(member)) &&
+          ' Where only total experience is shown, the corporate and academic split has not been published.'}
       </p>
 
       {filteredFaculty.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-600">
+        <div className="mt-6 border border-jain-border bg-white p-10 text-center text-base text-slate-600">
           No faculty members matched &ldquo;{query}&rdquo;. Try clearing your search query.
         </div>
       ) : viewMode === 'cards' ? (
@@ -141,69 +143,54 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-sans text-base font-extrabold leading-snug text-jain-navy">{member.name}</h3>
+                    <h3 className="text-lg font-bold leading-snug text-jain-navy">{member.name}</h3>
                     {member.is_hod && (
-                      <span className="bg-jain-cta/25 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-jain-navy">
+                      <span className="text-sm font-semibold text-jain-muted">
                         HOD
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs font-bold text-jain-royal">
-                    {member.designation}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-jain-muted">
-                    {(member.experience_years != null || member.corporate_experience_years != null || member.academic_experience_years != null) && (
-                      <span>
-                        <strong className="font-bold text-jain-navy">{formatFacultyExperience(member)}</strong>
-                      </span>
-                    )}
-                    {member.joining_date && (
-                      <span>
-                        Joined <strong className="font-semibold text-jain-navy">{member.joining_date}</strong>
-                      </span>
-                    )}
-                  </div>
+                  <p className="mt-1 text-sm font-semibold text-jain-ink">{member.designation}</p>
+                  {(member.experience_years != null || hasExperienceSplit(member)) && (
+                    <p className="mt-2 text-sm text-jain-muted">{experienceText(member)}</p>
+                  )}
+                  {member.joining_date && (
+                    <p className="text-sm text-jain-muted">Joined {member.joining_date}</p>
+                  )}
                 </div>
               </div>
 
-              <dl className="mt-4 flex-1 space-y-2 border-t border-jain-border/70 pt-3.5 text-xs text-jain-ink">
+              <dl className="mt-4 flex-1 space-y-2.5 border-t border-jain-border pt-4 text-sm">
                 <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
-                    Qualification
-                  </dt>
-                  <dd className="mt-0.5 font-semibold text-jain-navy">{member.qualification}</dd>
+                  <dt className="text-jain-muted">Qualification</dt>
+                  <dd className="font-semibold text-jain-navy">{member.qualification}</dd>
                 </div>
                 {member.specialization && (
                   <div>
-                    <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
-                      Specialization
-                    </dt>
-                    <dd className="mt-0.5 text-jain-muted">{member.specialization}</dd>
+                    <dt className="text-jain-muted">Specialization</dt>
+                    <dd className="text-jain-ink">{member.specialization}</dd>
                   </div>
                 )}
                 {member.aicte_id &&
                   !member.aicte_id.startsWith('[') &&
                   !/^not published$/i.test(member.aicte_id.trim()) && (
                     <div>
-                      <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
-                        AICTE Faculty ID
-                      </dt>
-                      <dd className="mt-0.5 font-semibold text-jain-navy">{member.aicte_id}</dd>
+                      <dt className="text-jain-muted">AICTE Faculty ID</dt>
+                      <dd className="font-semibold text-jain-navy">{member.aicte_id}</dd>
                     </div>
                   )}
               </dl>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-jain-border/70 pt-3.5">
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-jain-border pt-3">
                 {member.email ? (
                   <a
                     href={`mailto:${member.email}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-jain-royal hover:underline focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 rounded"
+                    className="min-w-0 break-all text-sm font-medium text-jain-royal hover:underline focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 rounded"
                   >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="truncate max-w-[160px]">{member.email}</span>
+                    {member.email}
                   </a>
                 ) : (
-                  <span className="text-xs text-jain-muted">Email on request</span>
+                  <span className="text-sm text-jain-muted">Email on request</span>
                 )}
 
                 {member.cv_pdf_url ? (
@@ -211,16 +198,13 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                     href={member.cv_pdf_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-jain-ice px-3 py-1.5 text-xs font-semibold text-jain-navy transition hover:bg-jain-navy hover:text-white focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                    className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-jain-navy underline underline-offset-4 hover:text-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>CV PDF</span>
                   </a>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-xs text-jain-muted">
-                    <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>CV Pending</span>
-                  </span>
+                  <span className="shrink-0 text-sm text-jain-muted">CV Pending</span>
                 )}
               </div>
             </article>
@@ -231,7 +215,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
           <><p className="mb-2 text-sm text-jain-muted md:hidden" id="faculty-table-hint">Swipe or scroll the table sideways to see every column.</p><div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Faculty disclosure table" aria-describedby="faculty-table-hint">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-jain-navy text-xs font-semibold uppercase tracking-wider text-white">
+                <tr className="bg-jain-navy text-sm font-semibold text-white">
                   <th scope="col" className="px-4 py-3.5">
                     Name
                   </th>
@@ -268,13 +252,13 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                     </td>
                     <td className="px-4 py-3.5 text-slate-800">{member.designation}</td>
                     <td className="px-4 py-3.5 text-slate-700">{member.qualification}</td>
-                    <td className="px-4 py-3.5 font-tabular text-slate-700 whitespace-nowrap">
+                    <td className="px-4 py-3.5 tabular-nums text-slate-700 whitespace-nowrap">
                       {member.joining_date ?? '—'}
                     </td>
-                    <td className="px-4 py-3.5 font-tabular font-semibold text-jain-navy whitespace-nowrap">
-                      {formatFacultyExperience(member)}
+                    <td className="px-4 py-3.5 font-semibold tabular-nums text-jain-navy whitespace-nowrap">
+                      {experienceText(member)}
                     </td>
-                    <td className="px-4 py-3.5 font-tabular text-xs text-slate-600">
+                    <td className="px-4 py-3.5 tabular-nums text-slate-600">
                       {member.aicte_id && !member.aicte_id.startsWith('[') ? member.aicte_id : 'Awaiting publication'}
                     </td>
                     <td className="px-4 py-3.5 text-right whitespace-nowrap">
@@ -283,7 +267,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                           href={member.cv_pdf_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-md bg-jain-ice px-2.5 py-1.5 text-xs font-semibold text-jain-navy transition hover:bg-jain-navy hover:text-white focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-jain-navy underline underline-offset-4 hover:text-jain-royal focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                         >
                           <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Download</span>

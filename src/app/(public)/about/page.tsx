@@ -4,18 +4,7 @@ import { isGovernanceChartEnabled } from '@/lib/governance-chart';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  Compass,
-  MapPin,
-  Network,
-  Phone,
-  Quote,
-  ShieldCheck,
-  Target,
-} from 'lucide-react';
+import { ArrowRight, MapPin, Phone } from 'lucide-react';
 import { getSiteSettings } from '@/lib/data';
 import { Reveal } from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
@@ -45,8 +34,7 @@ export default async function AboutPage() {
       <PublicPageHeader
         title={`About ${institution.name}`}
         shortTitle="About"
-        eyebrow="Jain Group of Institutions"
-        description="Campus · Affiliated to Karnataka University, Dharwad"
+        description="Part of the Jain Group of Institutions and affiliated to Karnataka University, Dharwad."
         imageSrc="/images/client/highlights/campus-group.jpg"
         imagePosition="center 40%"
         actions={
@@ -83,8 +71,7 @@ export default async function AboutPage() {
                   href="/mandatory-disclosure"
                   className="jgi-text-link !mt-0"
                 >
-                  <span>AICTE Mandatory Disclosure</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  AICTE Mandatory Disclosure
                 </Link>
               </div>
             </Reveal>
@@ -118,40 +105,27 @@ export default async function AboutPage() {
             </div>
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Reveal>
-              <div className="flex h-full flex-col bg-jain-navy p-8 text-white ">
-                <div className="inline-flex h-11 w-11 items-center justify-center bg-white/10 text-jain-ice">
-                  <Compass className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-serif text-2xl font-bold text-white">Our Vision</h3>
-                <p className="mt-3 text-lg leading-relaxed text-blue-100">{about.vision}</p>
+          <Reveal className="mt-8">
+            <div className="grid grid-cols-1 border border-jain-border bg-white lg:grid-cols-12">
+              <div className="bg-jain-navy p-6 text-white sm:p-8 lg:col-span-5 lg:p-10">
+                <h3 className="text-xl font-bold text-white">Our Vision</h3>
+                <p className="mt-5 text-pretty text-2xl font-semibold leading-snug text-white lg:text-[1.75rem]">
+                  {about.vision}
+                </p>
               </div>
-            </Reveal>
 
-            <Reveal delay={0.08}>
-              <div className="flex h-full flex-col border border-jain-blue/15 bg-white p-8 ">
-                <div className="inline-flex h-11 w-11 items-center justify-center bg-jain-ice text-jain-royal">
-                  <Target className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-serif text-2xl font-bold text-jain-navy">Our Mission</h3>
-                <ul className="mt-4 space-y-3">
+              <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
+                <h3 className="text-xl font-bold text-jain-navy">Our Mission</h3>
+                <ul className="mt-3 divide-y divide-jain-border">
                   {about.mission.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-jain-blue"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
+                    <li key={point} className="py-3.5 text-base leading-relaxed text-slate-700 last:pb-0">
+                      {point}
                     </li>
                   ))}
                 </ul>
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -169,50 +143,43 @@ export default async function AboutPage() {
             </div>
           </Reveal>
 
-          <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <StaggerGrid className="mt-8">
             {about.leadershipMessages.map((leader) => (
-              <StaggerItem key={leader.id} className="h-full">
-                <article className="flex h-full flex-col border border-jain-border bg-white p-6">
-                  <div className="flex items-center gap-4">
+              <StaggerItem key={leader.id}>
+                <article className="grid gap-5 border-t border-jain-powder/60 py-8 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-10 lg:py-10">
+                  <div className="flex items-start gap-4">
                     {leader.photoUrl ? (
-                      <div className="relative h-24 w-20 shrink-0 overflow-hidden border border-jain-border bg-jain-ice">
+                      <div className="relative h-36 w-28 shrink-0 overflow-hidden bg-white">
                         <Image
                           src={leader.photoUrl}
                           alt={leader.name}
                           fill
-                          sizes="80px"
+                          sizes="112px"
                           className="object-cover object-top"
                         />
                       </div>
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="flex h-24 w-20 shrink-0 items-center justify-center bg-jain-navy font-display text-2xl font-bold text-jain-cta"
+                        className="flex h-36 w-28 shrink-0 items-center justify-center bg-jain-navy font-display text-3xl font-bold text-jain-cta"
                       >
                         {getInitials(leader.name)}
                       </div>
                     )}
 
                     <div className="min-w-0">
-                      <h3 className="font-sans text-lg font-extrabold text-jain-navy">
-                        {leader.name}
-                      </h3>
-                      <p className="text-sm font-bold text-jain-royal">{leader.role}</p>
-                      <p className="mt-0.5 text-xs font-medium text-jain-muted">{leader.organization}</p>
+                      <h3 className="text-lg font-bold leading-snug text-jain-navy">{leader.name}</h3>
+                      <p className="mt-1 text-sm font-semibold text-jain-ink">{leader.role}</p>
+                      <p className="mt-0.5 text-sm text-jain-muted">{leader.organization}</p>
                     </div>
                   </div>
 
-                  <blockquote className="mt-5 flex items-start gap-2.5 border-l-2 border-jain-royal bg-jain-bone px-4 py-3 text-sm font-semibold italic text-jain-navy">
-                    <Quote
-                      className="mt-0.5 h-4 w-4 shrink-0 text-jain-royal/60"
-                      aria-hidden="true"
-                    />
-                    <span>&ldquo;{leader.quote}&rdquo;</span>
-                  </blockquote>
-
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-jain-muted">
-                    {leader.message}
-                  </p>
+                  <div className="max-w-[65ch]">
+                    <blockquote className="text-pretty text-xl font-semibold leading-snug text-jain-navy lg:text-2xl">
+                      &ldquo;{leader.quote}&rdquo;
+                    </blockquote>
+                    <p className="mt-4 text-base leading-relaxed text-jain-muted">{leader.message}</p>
+                  </div>
                 </article>
               </StaggerItem>
             ))}
@@ -229,13 +196,9 @@ export default async function AboutPage() {
           <div className="jgi-wrap">
             <Reveal>
               <div className="max-w-3xl">
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-ice">
-                  <Network className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>AICTE Governance Transparency</span>
-                </p>
                 <h2
                   id="org-chart-heading"
-                  className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl"
+                  className="font-serif text-3xl font-bold text-white sm:text-4xl"
                 >
                   Organizational Chart &amp; Governance Hierarchy
                 </h2>
@@ -250,10 +213,10 @@ export default async function AboutPage() {
               {about.orgChart.map((node, index) => (
                 <li
                   key={node.title}
-                  className="flex flex-col justify-between gap-2 border border-white/15 bg-white/5 px-6 py-5 backdrop-blur-sm sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-2 border-t border-white/25 py-5 sm:flex-row sm:items-center"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jain-blue font-tabular text-sm font-bold text-white">
+                    <span className="w-6 shrink-0 text-lg font-bold tabular-nums text-jain-powder">
                       {index + 1}
                     </span>
                     <div>
@@ -278,68 +241,50 @@ export default async function AboutPage() {
         <div className="jgi-wrap">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <div className="border border-jain-blue/15 bg-white p-8 ">
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-jain-blue">
-                  <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{institution.campusName}</span>
-                </p>
-                <h2
-                  id="campus-profile-heading"
-                  className="mt-2 font-serif text-3xl font-bold text-jain-navy"
-                >
-                  Campus Profile
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-slate-700">
-                  {about.campusProfile}
-                </p>
+              <h2 id="campus-profile-heading" className="jgi-section-title">
+                Campus Profile
+              </h2>
+              <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-slate-700">
+                {about.campusProfile}
+              </p>
 
-                <div className="mt-6 space-y-3 border-t border-slate-100 pt-5 text-sm text-slate-700">
-                  <p className="flex items-start gap-2.5">
-                    <MapPin
-                      className="mt-0.5 h-4 w-4 shrink-0 text-jain-royal"
-                      aria-hidden="true"
-                    />
-                    <span>{institution.address}</span>
-                  </p>
-                  <p className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 shrink-0 text-jain-royal" aria-hidden="true" />
-                    <span>
-                      {institution.landline} · Admissions: {institution.admissionsPhones.join(', ')}
+              <div className="mt-6 space-y-3 text-base text-slate-700">
+                <p className="flex items-start gap-2.5">
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-jain-royal" aria-hidden="true" />
+                  <span>{institution.address}</span>
+                </p>
+                <p className="flex items-start gap-2.5">
+                  <Phone className="mt-1 h-4 w-4 shrink-0 text-jain-royal" aria-hidden="true" />
+                  <span>
+                    <span className="block">Office: {institution.landline}</span>
+                    <span className="block">
+                      Admissions:{' '}
+                      {institution.admissionsPhones.map((phone) => phone.replace(/ /g, '\u00a0')).join(', ')}
                     </span>
-                  </p>
-                </div>
+                  </span>
+                </p>
               </div>
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="flex h-full flex-col justify-between bg-jain-navy p-8 text-white ">
-                <div>
-                  <div className="inline-flex h-10 w-10 items-center justify-center bg-white/10 text-jain-ice">
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-serif text-2xl font-bold text-white">
-                    Statutory Compliance &amp; Committees
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-blue-100/90">
-                    Inspect our AICTE APH 2024–27 Mandatory Disclosure, Anti-Ragging Squad, SGRC
-                    &amp; KUD Ombudsman, ICC (POSH), SC/ST Cell, and IQAC records.
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-col gap-3">
-                  <Link
-                    href="/mandatory-disclosure"
-                    className="jgi-button w-full justify-between"
-                  >
+              <div className="bg-jain-navy p-6 text-white sm:p-8">
+                <h3 className="text-2xl font-bold text-white">
+                  Statutory Compliance &amp; Committees
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-blue-100">
+                  Inspect our AICTE APH 2024–27 Mandatory Disclosure, Anti-Ragging Squad, SGRC
+                  &amp; KUD Ombudsman, ICC (POSH), SC/ST Cell, and IQAC records.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <Link href="/mandatory-disclosure" className="jgi-button">
                     <span>AICTE Mandatory Disclosure</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/committees"
-                    className="inline-flex items-center justify-between border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                    className="inline-flex items-center text-sm font-bold text-white underline underline-offset-4 hover:text-jain-cta"
                   >
-                    <span>Statutory Committees</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    Statutory Committees
                   </Link>
                 </div>
               </div>
