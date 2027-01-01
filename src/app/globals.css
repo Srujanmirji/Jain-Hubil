@@ -287,23 +287,21 @@ html.focus-highlight *:focus-visible {
 .jgi-utility a:first-child::before { visibility: hidden; }
 .jgi-utility a:hover { color: var(--jain-cta); text-decoration: none; }
 
-/* Main Navigation — Oxford Blue Glass System */
+/* Solid institutional header */
 .jgi-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 25, 51, 0.65);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  color: var(--jain-on-navy);
-  border-bottom: 1px solid rgba(144, 180, 232, 0.20);
+  background: var(--jain-paper);
+  color: var(--jain-navy);
+  border-bottom: 1px solid var(--jain-border);
+  box-shadow: 0 2px 8px rgb(7 22 43 / 0.08);
   transition:
     background-color 300ms var(--ease-out),
     border-color 300ms var(--ease-out);
 }
 .jgi-header[data-scrolled="true"] {
-  background: rgba(7, 22, 43, 0.93);
-  border-bottom-color: rgba(144, 180, 232, 0.26);
+  box-shadow: 0 4px 12px rgb(7 22 43 / 0.12);
 }
 .jgi-nav-row {
   display: flex;
@@ -321,7 +319,7 @@ html.focus-highlight *:focus-visible {
   flex: none;
   gap: 0.7rem;
   align-items: center;
-  color: #FFFFFF;
+  color: var(--jain-navy);
   min-height: 44px;
 }
 .jgi-brand img {
@@ -347,14 +345,14 @@ html.focus-highlight *:focus-visible {
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.03em;
-  color: #FFFFFF;
+  color: var(--jain-navy);
 }
 .jgi-brand small {
   font-size: clamp(0.66rem, 0.72vw, 0.74rem);
   font-weight: 500;
   line-height: 1.25;
   margin-top: 0.2rem;
-  color: var(--jain-powder);
+  color: var(--jain-muted);
 }
 .jgi-desktop-nav, .jgi-nav-actions { display: flex; align-items: center; }
 .jgi-desktop-nav { gap: clamp(0.18rem, 0.65vw, 0.9rem); }
@@ -369,7 +367,7 @@ html.focus-highlight *:focus-visible {
   font-size: clamp(0.8125rem, 0.78vw, 0.875rem);
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: rgb(248 247 243 / 0.92);
+  color: var(--jain-navy);
   white-space: nowrap;
   cursor: pointer;
   transition: color 240ms var(--ease-out);
@@ -380,7 +378,7 @@ html.focus-highlight *:focus-visible {
   inset-inline: 0.35rem;
   bottom: 0.35rem;
   height: 2px;
-  background: var(--jain-cta);
+  background: var(--jain-royal);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 280ms var(--ease-out);
@@ -388,7 +386,7 @@ html.focus-highlight *:focus-visible {
 .jgi-nav-item > button:hover,
 .jgi-nav-item > button:focus-visible,
 .jgi-nav-item > button[data-current="true"] {
-  color: #FFFFFF;
+  color: var(--jain-royal);
 }
 .jgi-nav-item > button:hover::after,
 .jgi-nav-item > button:focus-visible::after,
@@ -402,11 +400,11 @@ html.focus-highlight *:focus-visible {
 .jgi-nav-item > button:hover svg,
 .jgi-nav-item > button[data-current="true"] svg {
   opacity: 1;
-  color: var(--jain-cta);
+  color: var(--jain-royal);
 }
 .jgi-nav-item > button[aria-expanded="true"] svg {
   transform: rotate(180deg);
-  color: var(--jain-cta);
+  color: var(--jain-royal);
 }
 .jgi-icon-button, .jgi-button {
   display: inline-flex;
@@ -418,7 +416,7 @@ html.focus-highlight *:focus-visible {
   cursor: pointer;
 }
 .jgi-icon-button {
-  color: var(--jain-on-navy);
+  color: var(--jain-navy);
   border-radius: var(--radius-control);
   border: 1px solid transparent;
   transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
@@ -426,7 +424,7 @@ html.focus-highlight *:focus-visible {
 .jgi-icon-button:hover {
   background-color: rgba(144, 180, 232, 0.14);
   border-color: rgba(144, 180, 232, 0.24);
-  color: var(--jain-cta);
+  color: var(--jain-royal);
 }
 
 /* Golden Yellow Primary CTA Button — exclusively #F7C347 with dark Oxford Blue text */
@@ -466,15 +464,13 @@ html.focus-highlight *:focus-visible {
 .jgi-mobile-toggle, .jgi-mobile-nav { display: none; }
 .jgi-menu-panel, .jgi-search { position: absolute; inset-inline: 0; top: 100%; z-index: 30; }
 
-/* Dark Oxford Blue Glass Mega Dropdown (~95% opacity) */
+/* Solid light dropdown surfaces */
 .jgi-menu-panel {
-  background: rgba(7, 22, 43, 0.95);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  color: var(--jain-on-navy);
+  background: var(--jain-paper);
+  color: var(--jain-navy);
   border-top: 1px solid rgba(144, 180, 232, 0.18);
   border-bottom: 1px solid rgba(144, 180, 232, 0.24);
-  box-shadow: 0 20px 44px rgba(7, 22, 43, 0.42);
+  box-shadow: 0 12px 28px rgb(7 22 43 / 0.16);
   animation: jgi-menu-enter 240ms var(--ease-out) both;
 }
 .jgi-nav-item { position: relative; }
@@ -485,8 +481,8 @@ html.focus-highlight *:focus-visible {
   overflow-y: auto;
   padding: 0.25rem 0;
   border: 1px solid rgba(144, 180, 232, 0.24);
-  border-top: 2px solid var(--jain-cta);
-  background: var(--jain-navy);
+  border-top: 2px solid var(--jain-royal);
+  background: var(--jain-paper);
 }
 .jgi-nav-item:nth-last-child(-n+3) .jgi-menu-panel { inset-inline: auto 0; }
 .jgi-dropdown-list { padding: 0; margin: 0; list-style: none; }
@@ -500,12 +496,12 @@ html.focus-highlight *:focus-visible {
   padding: 0.6rem 1rem;
   font-size: 0.875rem;
   line-height: 1.4;
-  color: var(--jain-on-navy);
-  border-bottom: 1px solid rgba(144, 180, 232, 0.10);
+  color: var(--jain-navy);
+  border-bottom: 1px solid var(--jain-border);
 }
 .jgi-menu-link:hover, .jgi-menu-link:focus-visible {
-  background: rgba(144, 180, 232, 0.14);
-  color: var(--jain-cta);
+  background: var(--jain-ice);
+  color: var(--jain-royal);
 }
 @media (min-width: 70.01rem) {
   html { scroll-padding-top: 114px; }
@@ -515,10 +511,8 @@ html.focus-highlight *:focus-visible {
 }
 
 .jgi-search {
-  background: rgba(7, 22, 43, 0.95);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  color: var(--jain-on-navy);
+  background: var(--jain-paper);
+  color: var(--jain-navy);
   border-top: 1px solid rgba(144, 180, 232, 0.18);
   border-bottom: 1px solid rgba(247, 195, 71, 0.4);
   padding-block: 1.5rem;
@@ -531,33 +525,33 @@ html.focus-highlight *:focus-visible {
   margin-bottom: 0.45rem;
   font-weight: 700;
   font-size: 0.875rem;
-  color: var(--jain-powder);
+  color: var(--jain-muted);
 }
 .jgi-search input {
   border: 1px solid rgba(144, 180, 232, 0.32);
-  background: rgba(11, 25, 51, 0.85);
-  color: #FFFFFF;
+  background: var(--jain-paper);
+  color: var(--jain-navy);
   min-height: 44px;
   width: min(100%, 36rem);
   padding: 0.55rem 0.85rem;
   border-radius: var(--radius-control);
 }
-.jgi-search input::placeholder { color: rgba(144, 180, 232, 0.65); }
-.jgi-search p { margin-top: 0.75rem; font-size: 0.875rem; color: var(--jain-powder); }
+.jgi-search input::placeholder { color: var(--jain-muted); }
+.jgi-search p { margin-top: 0.75rem; font-size: 0.875rem; color: var(--jain-muted); }
 .jgi-search a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  color: var(--jain-on-navy);
+  color: var(--jain-navy);
   font-weight: 600;
 }
-.jgi-search a:hover { color: var(--jain-cta); text-decoration: underline; }
+.jgi-search a:hover { color: var(--jain-royal); text-decoration: underline; }
 
 @keyframes jgi-appear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes jgi-menu-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
-/* Mobile Full-Screen Oxford Blue Glass Navigation */
+/* Solid mobile navigation */
 @media (max-width: 70rem) {
   .jgi-desktop-nav, .jgi-desktop-apply, .jgi-menu-panel { display: none; }
   .jgi-mobile-toggle { display: inline-flex; }
@@ -570,10 +564,8 @@ html.focus-highlight *:focus-visible {
     max-height: calc(100dvh - 64px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: rgba(7, 22, 43, 0.96);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    color: var(--jain-on-navy);
+    background: var(--jain-paper);
+    color: var(--jain-navy);
     padding-block: 0.75rem 2rem;
     border-top: 1px solid rgba(144, 180, 232, 0.2);
     animation: jgi-menu-enter 240ms var(--ease-out) both;
@@ -592,7 +584,7 @@ html.focus-highlight *:focus-visible {
     font-weight: 700;
     padding-inline: 0.5rem;
     text-align: left;
-    color: #FFFFFF;
+    color: var(--jain-navy);
     cursor: pointer;
     transition: background-color 200ms ease, color 200ms ease;
   }
@@ -600,17 +592,17 @@ html.focus-highlight *:focus-visible {
     transition: transform 240ms var(--ease-out);
   }
   .jgi-mobile-nav > div > button[aria-expanded="true"] {
-    background: rgba(19, 45, 80, 0.65);
-    color: var(--jain-cta);
+    background: var(--jain-ice);
+    color: var(--jain-royal);
   }
-  .jgi-mobile-nav > div > button[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--jain-cta); }
+  .jgi-mobile-nav > div > button[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--jain-royal); }
   .jgi-mobile-nav a {
     padding-inline: 1rem;
     font-size: 0.9375rem;
-    color: rgb(248 247 243 / 0.88);
+    color: var(--jain-navy);
     border-bottom: 1px solid rgba(144, 180, 232, 0.1);
   }
-  .jgi-mobile-nav a:hover { color: var(--jain-cta); }
+  .jgi-mobile-nav a:hover { color: var(--jain-royal); }
   .jgi-mobile-nav > .jgi-button { margin-top: 1.25rem; width: 100%; }
 }
 
@@ -1421,7 +1413,7 @@ html.high-contrast .jgi-site :focus-visible { outline: 2px solid var(--contrast-
 .jgi-admin-create > summary { cursor: pointer; min-height: 44px; padding: 0.65rem 0.85rem; font-weight: 700; font-size: 0.875rem; color: var(--jain-royal); background: var(--jain-ice); }
 .jgi-interior-form { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--jain-border); }
 .jgi-interior-form :is(input, select, textarea) { font-size: 1rem; }
-.jgi-mobile-link-group > p { padding: 0.6rem 1rem 0.2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jain-powder); }
+.jgi-mobile-link-group > p { padding: 0.6rem 1rem 0.2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jain-muted); }
 .jgi-record-tools[hidden] { display: none; }
 
 @media (max-width: 639px) {
