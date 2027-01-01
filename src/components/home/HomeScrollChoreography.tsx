@@ -34,6 +34,45 @@ export function HomeScrollChoreography({ children }: { children: ReactNode }) {
         );
       }
 
+      // 2. Refined Hero Scroll Depth (smooth scrubbed scale + lift out of THE BUSINESS OF TOMORROW.)
+      const heroSection = rootRef.current?.querySelector<HTMLElement>('.jgi-hero');
+      const heroMedia = rootRef.current?.querySelector<HTMLElement>('.jgi-hero-photo');
+      const heroPlate = rootRef.current?.querySelector<HTMLElement>('.jgi-hero-plate');
+      if (heroSection && heroMedia) {
+        gsap.fromTo(
+          heroMedia,
+          { yPercent: 0, scale: 1 },
+          {
+            yPercent: 16,
+            scale: 1.09,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.45,
+            },
+          },
+        );
+      }
+      if (heroSection && heroPlate) {
+        gsap.fromTo(
+          heroPlate,
+          { y: 0, opacity: 1 },
+          {
+            y: -46,
+            opacity: 0.3,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.45,
+            },
+          },
+        );
+      }
+
       // 3. Scrubbed Editorial Photo Parallax (scale 1.12 -> 1 + gentle vertical parallax continuously on scroll)
       const photos = gsap.utils.toArray<HTMLElement>('[data-gsap-photo]');
       for (const el of photos) {
