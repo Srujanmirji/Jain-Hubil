@@ -1,7 +1,8 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { SEED_DATA } from '@/data/seed';
+import { HeroSection } from '@/components/home/HeroSection';
 import HomePage from '@/app/(public)/page';
 import AboutPage from '@/app/(public)/about/page';
 
@@ -26,6 +27,25 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
   });
 
   describe('Homepage (/)', () => {
+    it('automatically rotates campus photographs and supports manual navigation and pause', () => {
+      vi.useFakeTimers();
+      try {
+        render(<HeroSection hero={SEED_DATA.siteSettings.hero} />);
+        expect(screen.getByRole('img', { name: /campus entrance/i })).toBeInTheDocument();
+        act(() => vi.advanceTimersByTime(6500));
+        expect(screen.getByRole('img', { name: /Infinity Management Fest/i })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Pause slideshow' }));
+        act(() => vi.advanceTimersByTime(13000));
+        expect(screen.getByRole('img', { name: /Infinity Management Fest/i })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Next image' }));
+        expect(screen.getByRole('img', { name: /Cavalcade valedictory/i })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Previous image' }));
+        expect(screen.getByRole('img', { name: /Infinity Management Fest/i })).toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     it('renders the college hero, programme stats, VEPs, campus showcase and admissions CTA', async () => {
       const { container } = render(await HomePage());
 
