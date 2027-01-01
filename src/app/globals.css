@@ -36,9 +36,9 @@
 
 :root {
   /* JGI Oxford Royal Design System Tokens */
-  --jain-navy: #07162B;         /* Oxford Blue: dark sections, hero overlays, footer */
-  --jain-midnight: #0B1933;     /* Midnight Navy: navigation & secondary dark surfaces */
-  --jain-secondary: #132D50;    /* Oxford Secondary: elevated dark panels */
+  --jain-navy: #102440;         /* Oxford Blue: dark sections, hero overlays, footer */
+  --jain-midnight: #173253;     /* Midnight Navy: navigation & secondary dark surfaces */
+  --jain-secondary: #214267;    /* Oxford Secondary: elevated dark panels */
   --jain-royal: #2448C7;        /* Royal Cobalt: links, punctuation accents, interactive highlights */
   --jain-blue: #2448C7;         /* Royal Cobalt alias for existing components */
   --jain-blue-bright: #2448C7;
@@ -54,8 +54,8 @@
 
   --jain-paper: #FFFFFF;
   --jain-on-navy: #F8F7F3;
-  --jain-focus-shadow: rgb(7 22 43 / 32%);
-  --jain-night-rgb: 7 22 43;
+  --jain-focus-shadow: rgb(var(--jain-night-rgb) / 32%);
+  --jain-night-rgb: 16 36 64;
   --jain-paper-rgb: 255 255 255;
   --contrast-black: #000000;
   --contrast-coal: #111111;
@@ -223,8 +223,8 @@ html.focus-highlight *:focus-visible {
 .jgi-utility {
   position: relative;
   z-index: 41;
-  background: var(--jain-navy);
-  color: rgb(248 247 243 / 0.85);
+  background: var(--jain-midnight);
+  color: var(--jain-on-navy);
   border-bottom: 1px solid rgb(247 195 71 / 0.34);
 }
 .jgi-utility-inner {
@@ -273,7 +273,7 @@ html.focus-highlight *:focus-visible {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: rgb(248 247 243 / 0.84);
+  color: var(--jain-on-navy);
   transition: color 220ms ease;
 }
 .jgi-utility a:last-child { padding-inline-end: 0; }
@@ -287,14 +287,12 @@ html.focus-highlight *:focus-visible {
 .jgi-utility a:first-child::before { visibility: hidden; }
 .jgi-utility a:hover { color: var(--jain-cta); text-decoration: none; }
 
-/* Main Navigation — Oxford Blue Glass System */
+/* Main navigation — opaque blue gradient */
 .jgi-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 25, 51, 0.65);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: linear-gradient(110deg, var(--jain-midnight), var(--jain-secondary));
   color: var(--jain-on-navy);
   border-bottom: 1px solid rgba(144, 180, 232, 0.20);
   transition:
@@ -302,7 +300,6 @@ html.focus-highlight *:focus-visible {
     border-color 300ms var(--ease-out);
 }
 .jgi-header[data-scrolled="true"] {
-  background: rgba(7, 22, 43, 0.93);
   border-bottom-color: rgba(144, 180, 232, 0.26);
 }
 .jgi-nav-row {
@@ -466,11 +463,9 @@ html.focus-highlight *:focus-visible {
 .jgi-mobile-toggle, .jgi-mobile-nav { display: none; }
 .jgi-menu-panel, .jgi-search { position: absolute; inset-inline: 0; top: 100%; z-index: 30; }
 
-/* Dark Oxford Blue Glass Mega Dropdown (~95% opacity) */
+/* Opaque blue dropdowns */
 .jgi-menu-panel {
-  background: rgba(7, 22, 43, 0.95);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  background: var(--jain-midnight);
   color: var(--jain-on-navy);
   border-top: 1px solid rgba(144, 180, 232, 0.18);
   border-bottom: 1px solid rgba(144, 180, 232, 0.24);
@@ -486,7 +481,6 @@ html.focus-highlight *:focus-visible {
   padding: 0.25rem 0;
   border: 1px solid rgba(144, 180, 232, 0.24);
   border-top: 2px solid var(--jain-cta);
-  background: var(--jain-navy);
 }
 .jgi-nav-item:nth-last-child(-n+3) .jgi-menu-panel { inset-inline: auto 0; }
 .jgi-dropdown-list { padding: 0; margin: 0; list-style: none; }
@@ -515,9 +509,7 @@ html.focus-highlight *:focus-visible {
 }
 
 .jgi-search {
-  background: rgba(7, 22, 43, 0.95);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  background: var(--jain-midnight);
   color: var(--jain-on-navy);
   border-top: 1px solid rgba(144, 180, 232, 0.18);
   border-bottom: 1px solid rgba(247, 195, 71, 0.4);
@@ -535,7 +527,7 @@ html.focus-highlight *:focus-visible {
 }
 .jgi-search input {
   border: 1px solid rgba(144, 180, 232, 0.32);
-  background: rgba(11, 25, 51, 0.85);
+  background: var(--jain-navy);
   color: #FFFFFF;
   min-height: 44px;
   width: min(100%, 36rem);
@@ -557,7 +549,7 @@ html.focus-highlight *:focus-visible {
 @keyframes jgi-appear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes jgi-menu-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
-/* Mobile Full-Screen Oxford Blue Glass Navigation */
+/* Opaque mobile navigation */
 @media (max-width: 70rem) {
   .jgi-desktop-nav, .jgi-desktop-apply, .jgi-menu-panel { display: none; }
   .jgi-mobile-toggle { display: inline-flex; }
@@ -570,9 +562,7 @@ html.focus-highlight *:focus-visible {
     max-height: calc(100dvh - 64px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: rgba(7, 22, 43, 0.96);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    background: var(--jain-midnight);
     color: var(--jain-on-navy);
     padding-block: 0.75rem 2rem;
     border-top: 1px solid rgba(144, 180, 232, 0.2);
@@ -600,7 +590,7 @@ html.focus-highlight *:focus-visible {
     transition: transform 240ms var(--ease-out);
   }
   .jgi-mobile-nav > div > button[aria-expanded="true"] {
-    background: rgba(19, 45, 80, 0.65);
+    background: var(--jain-secondary);
     color: var(--jain-cta);
   }
   .jgi-mobile-nav > div > button[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--jain-cta); }
@@ -774,7 +764,7 @@ html.focus-highlight *:focus-visible {
   height: 44px;
   border-radius: 9999px;
   border: 1px solid rgb(248 247 243 / 0.35);
-  background: rgb(7 22 43 / 0.5);
+  background: rgb(var(--jain-night-rgb) / 0.5);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -1053,15 +1043,15 @@ html.focus-highlight *:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--jain-navy) 0%, rgb(7 22 43 / 0.72) 22%, rgb(7 22 43 / 0.18) 54%, rgb(7 22 43 / 0.06) 100%),
-    linear-gradient(180deg, rgb(7 22 43 / 0.22) 0%, rgb(7 22 43 / 0.35) 100%);
+    linear-gradient(90deg, var(--jain-navy) 0%, rgb(var(--jain-night-rgb) / 0.72) 22%, rgb(var(--jain-night-rgb) / 0.18) 54%, rgb(var(--jain-night-rgb) / 0.06) 100%),
+    linear-gradient(180deg, rgb(var(--jain-night-rgb) / 0.22) 0%, rgb(var(--jain-night-rgb) / 0.35) 100%);
 }
 @media (max-width: 48rem) {
   .jgi-inner-header-media {
     inset: 0;
   }
   .jgi-inner-header-media::after {
-    background: linear-gradient(180deg, rgb(7 22 43 / 0.56) 0%, rgb(7 22 43 / 0.72) 55%, rgb(7 22 43 / 0.92) 100%);
+    background: linear-gradient(180deg, rgb(var(--jain-night-rgb) / 0.56) 0%, rgb(var(--jain-night-rgb) / 0.72) 55%, rgb(var(--jain-night-rgb) / 0.92) 100%);
   }
 }
 
@@ -1505,7 +1495,7 @@ html.high-contrast .jgi-site :focus-visible { outline: 2px solid var(--contrast-
   background: var(--jain-navy);
   color: var(--jain-on-navy);
 }
-.gallery-dialog::backdrop { background: rgb(7 22 43 / 0.88); }
+.gallery-dialog::backdrop { background: rgb(var(--jain-night-rgb) / 0.88); }
 
 @media (max-width: 42rem) {
   .jgi-utility-desktop { display: none !important; }
@@ -1535,7 +1525,7 @@ html.high-contrast .jgi-site :focus-visible { outline: 2px solid var(--contrast-
   background: var(--jain-paper);
   color: var(--jain-ink);
 }
-.jgi-confirm-dialog::backdrop { background: rgb(7 22 43 / 0.65); }
+.jgi-confirm-dialog::backdrop { background: rgb(var(--jain-night-rgb) / 0.65); }
 .jgi-danger { min-height: 44px; padding: 0.35rem 0.8rem; background: var(--color-red-800); color: var(--jain-paper); }
 .jgi-staff :is(.jgi-admin-secondary, .jgi-danger):disabled {
   color: var(--jain-muted);
