@@ -153,7 +153,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-jain-navy/60 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

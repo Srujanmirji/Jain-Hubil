@@ -37,8 +37,8 @@
 :root {
   /* JGI Oxford Royal Design System Tokens */
   --jain-navy: #00325B;         /* Oxford Blue: dark sections, hero overlays, footer */
-  --jain-midnight: #0B1933;     /* Midnight Navy: navigation & secondary dark surfaces */
-  --jain-secondary: #132D50;    /* Oxford Secondary: elevated dark panels */
+  --jain-midnight: var(--jain-navy); /* Shared institutional blue for dark surfaces */
+  --jain-secondary: var(--jain-navy); /* Matching blue for elevated panels */
   --jain-royal: #2448C7;        /* Royal Cobalt: links, punctuation accents, interactive highlights */
   --jain-blue: #2448C7;         /* Royal Cobalt alias for existing components */
   --jain-blue-bright: #2448C7;
@@ -1074,7 +1074,7 @@ html.focus-highlight *:focus-visible {
 }
 .jgi-inner-header--minimal {
   padding-block: 1rem clamp(1.85rem, 3.2vw, 2.75rem);
-  background: linear-gradient(135deg, var(--jain-navy) 0%, var(--jain-midnight) 60%, var(--jain-secondary) 100%);
+  background: var(--jain-navy);
 }
 .jgi-inner-header--split {
   padding-block: 1.15rem clamp(2.25rem, 4vw, 3.5rem);
