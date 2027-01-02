@@ -74,6 +74,13 @@ describe('JAIN Hubballi BBA Homepage & About Page', () => {
       expect(screen.getByRole('heading', { name: /Our Mission/i })).toBeInTheDocument();
       expect(screen.getByText(SEED_DATA.siteSettings.about_content.vision)).toBeInTheDocument();
 
+      // College overview sits between Vision & Mission and the leadership messages
+      const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+      const position = headings.indexOf('JAIN College Hubballi overview');
+      expect(headings[position - 1]).toBe('Vision & Mission');
+      expect(headings[position + 1]).toBe('Messages from Our Leadership');
+      expect(container).toHaveTextContent(/Our core values: Achievement, Integrity, Fairness/);
+
       // Current leadership messages
       expect(screen.getAllByText(/Dr\. Chenraj Roychand/i).length).toBeGreaterThanOrEqual(1);
       expect(container).not.toHaveTextContent(/Dinesh Nilkant|Vidyanagar|JGI Group/i);

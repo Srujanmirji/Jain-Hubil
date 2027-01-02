@@ -27,6 +27,14 @@ export const metadata: Metadata = {
     'Learn about JAIN College, Hubballi, Jain Group of Institutions legacy, Vision & Mission, Leadership Messages, and AICTE compliance.',
 };
 
+// Supplied by the college; shown word for word.
+const HUBBALLI_OVERVIEW = [
+  "Jain college Hubballi caters to students' need of academics and touches their lives by adding to their personality development. Education is nothing but being humble, positive and developing positive attitude leading to positive results. Our college is a platform to support the youth and equip them with good education which in turn builds a strong nation.",
+  'The pride of student hood is experienced on this platform; where students showcase their skills in event management, practical learning from live projects in corporates. Our students impress their parents & teachers with their humble attitude and with their knowledge, skills, innovative ideas and creativity, new projects and ventures. Our students have brought laurels to the Institute on various occasions & brought up the name of Jain College in this part of North Karnataka.',
+  'We at Jain College Hubballi give free of cost value added programs which ensure weight age to the degree program & train the students to be employed in corporate with confidence. We also make sure to give practical knowledge by live projects & academic activities. It is a top-notch Institute in this part of North Karnataka supported by close monitoring & guidance by head office at Bangalore.',
+  'Our core values: Achievement, Integrity, Fairness, Respect, Care and Team work, Tolerance, Transparency. These form the foundations on which we perform our work. These are the values we hold on to and extend to our students each and every day and in every possible way.',
+];
+
 function getInitials(name: string): string {
   const cleaned = name.replace(/^(Dr\.|Prof\.|Mrs\.|Mr\.|Ms\.)\s+/i, '');
   return cleaned
@@ -173,6 +181,36 @@ export default async function AboutPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* JAIN College Hubballi overview (White Band) */}
+      <section className="bg-white jgi-interior-section" aria-labelledby="hubballi-overview-heading">
+        <div className="jgi-wrap">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <Reveal className="lg:col-span-7">
+              <h2 id="hubballi-overview-heading" className="jgi-section-title">
+                JAIN College Hubballi overview
+              </h2>
+              {HUBBALLI_OVERVIEW.map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-base leading-relaxed text-slate-700">
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
+
+            <Reveal delay={0.1} className="lg:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden border border-jain-border bg-jain-ice">
+                <Image
+                  src="/images/client/albums/industrial-visit-2024-25/photo-1.jpg"
+                  alt="JAIN College, Hubballi students and staff on an industrial visit"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
               </div>
             </Reveal>
           </div>
