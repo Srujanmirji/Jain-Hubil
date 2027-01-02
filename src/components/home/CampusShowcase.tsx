@@ -193,7 +193,7 @@ export function CampusShowcase({ albums }: { albums: GalleryAlbumWithPhotos[] })
               </Link>
 
               <div className="flex items-center gap-3">
-                <span className="font-display text-sm font-bold tracking-widest text-jain-powder">
+                <span className="text-sm font-bold text-jain-powder">
                   {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
                 </span>
                 <div className="relative h-0.5 w-28 rounded-full bg-white/20" aria-hidden="true">

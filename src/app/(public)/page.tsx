@@ -215,7 +215,7 @@ export default async function HomePage() {
           <div className="jgi-wrap">
             <div className="flex flex-col gap-3 border-b border-jain-powder/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-jain-powder">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-jain-powder">
                   Campus Desk
                 </p>
                 <h2
@@ -245,13 +245,13 @@ export default async function HomePage() {
                     key={notice.id}
                     className="group border-l-2 border-jain-powder/25 pl-4 transition-colors hover:border-jain-cta"
                   >
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em]">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-bold uppercase tracking-[0.12em]">
                       <span className={notice.is_pinned ? 'inline-flex items-center gap-1 text-jain-cta' : 'text-jain-powder'}>
                         {notice.is_pinned && <Pin className="h-3 w-3 shrink-0" aria-hidden="true" />}
                         {NOTICE_TYPE_LABELS[notice.type] ?? notice.type}
                       </span>
                       <span className="text-jain-powder/40" aria-hidden="true">·</span>
-                      <time dateTime={notice.date} className="font-mono text-[11px] font-medium text-jain-powder">
+                      <time dateTime={notice.date} className="font-tabular text-xs font-medium text-jain-powder">
                         {formatNoticeDate(notice.date)}
                       </time>
                     </div>

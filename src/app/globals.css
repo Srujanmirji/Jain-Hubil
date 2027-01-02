@@ -35,7 +35,9 @@
   --font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Noto Sans Kannada Variable", sans-serif;
   --font-serif: "Manrope Variable", "Noto Sans Kannada Variable", system-ui, -apple-system, sans-serif;
   --font-sans: "Manrope Variable", "Noto Sans Kannada Variable", system-ui, -apple-system, sans-serif;
-  --font-tabular: "Barlow Condensed", "Manrope Variable", sans-serif;
+  /* Body font: the condensed display font is hard to read at these sizes. */
+  --font-tabular: "Manrope Variable", "Noto Sans Kannada Variable", system-ui, sans-serif;
+  --text-xs: 0.8125rem;
 
   /* Warm neutral ramp aligned with Warm White #F8F7F3 */
   --color-slate-50: #F4F3EE;
@@ -256,7 +258,7 @@ html.focus-highlight *:focus-visible {
   gap: 0.4rem;
   flex: none;
   white-space: nowrap;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.025em;
   color: var(--jain-powder);
@@ -286,7 +288,7 @@ html.focus-highlight *:focus-visible {
   white-space: nowrap;
   min-height: 34px;
   padding-inline: 0.85rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: rgb(248 247 243 / 0.84);
@@ -364,7 +366,7 @@ html.focus-highlight *:focus-visible {
   color: var(--jain-navy);
 }
 .jgi-brand small {
-  font-size: clamp(0.66rem, 0.72vw, 0.74rem);
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25;
   margin-top: 0.2rem;
@@ -1073,7 +1075,12 @@ html.focus-highlight *:focus-visible {
   }
   .jgi-facts li { padding-inline-end: 0.65rem; }
   .jgi-facts strong { font-size: clamp(2rem, 7vw, 2.5rem); }
-  .jgi-facts li > span { font-size: 0.66rem; letter-spacing: 0.04em; }
+  .jgi-facts li > span { font-size: 0.75rem; letter-spacing: 0.04em; }
+}
+
+@media (max-width: 23rem) {
+  .jgi-facts li { padding-inline-end: 0.35rem; }
+  .jgi-facts li > span { letter-spacing: 0; text-transform: none; }
 }
 
 /* ==========================================================================
