@@ -1,4 +1,5 @@
-import type { SiteSettingsMap } from '@/types/database';
+import { SEED_DATA } from '@/data/seed';
+import type { AboutContentSettings, SiteSettingsMap } from '@/types/database';
 
 const isMaya = (name: string) => /\bMaya Kulhalli\b/i.test(name);
 const isTanuja = (name: string) => /\bTanuja B\b/i.test(name);
@@ -49,10 +50,27 @@ export function updatedDesignation(name: string, designation: string): string {
   return designation;
 }
 
+// The About page only: the BBA page still shows Dr. Tanuja B's introduction.
+export function aboutLeadershipMessages(
+  messages: AboutContentSettings['leadershipMessages'],
+): AboutContentSettings['leadershipMessages'] {
+  return messages
+    .filter(({ name }) => !isTanuja(name))
+    .map((message) => (isMaya(message.name) ? { ...message, role: 'Principal and Director' } : message));
+}
+
+// Stored rows still holding the previous default text get the new one; staff edits are kept.
+const PREVIOUS_OVERVIEW =
+  'JAIN College, Hubballi offers a three-year BBA in Hubballi. The college is part of the Jain Group of Institutions and is affiliated to Karnatak University, Dharwad.';
+const PREVIOUS_LEGACY =
+  'Dr. Chenraj Roychand founded the Jain Group of Institutions. Its Hubballi college offers undergraduate management education.';
+
 export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
   const updated = updatePublicContent(settings);
   updated.institution.mapEmbedUrl = updated.institution.mapEmbedUrl?.replace(/(?:\+|%20)Vidyanagar\b/gi, '') ?? '';
   const about = updated.about_content;
+  if (about.overview === PREVIOUS_OVERVIEW) about.overview = SEED_DATA.siteSettings.about_content.overview;
+  if (about.jgiLegacy === PREVIOUS_LEGACY) about.jgiLegacy = '';
   const originalChart = about.orgChart;
   const previousDirector = originalChart.find((node) => isDinesh(node.holder));
   const removedTitle = previousDirector?.title;

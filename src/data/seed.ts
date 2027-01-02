@@ -601,10 +601,14 @@ export const SEED_DATA: SeedData = {
       ],
     },
     about_content: {
-      overview:
-        'JAIN College, Hubballi offers a three-year BBA in Hubballi. The college is part of the Jain Group of Institutions and is affiliated to Karnatak University, Dharwad.',
-      jgiLegacy:
-        'Dr. Chenraj Roychand founded the Jain Group of Institutions. Its Hubballi college offers undergraduate management education.',
+      overview: [
+        "The Jain Group of Institutions made its foray into educations sector in the year 1990 with its first institution Sri Bhagawan Mahaveer Jain College in Bangalore. The Jain Group of Institutions' evolution of learning has been distinct from the stereotyped version of education people are used to. The Jain Group of Institutions represent a cluster of 85 vibrant educational establishment. In 24 years, the group has grown to serve over 45000 students and 4500 staff members engaged at the p-12, undergraduates & postgraduates levels across 64 campuses and centers of excellence.",
+        '[Jain degree college](https://jaindegreecollege.ac.in/), Belgaum shines prominently as another pearl in the Jain Group of Institutions. Jain degree college has always been at the forefront in imparting qualitative and creative learning. Jain degree college has come a long way in a short span of time. Jain degree college has a dynamic learning environment, focusing and stimulating student mind. Our students come from different places across India seeking a space where they can learn from highly qualified faculty while engaging in challenging curriculum.',
+        'Choosing the college that is right for you is the first step towards the career of your choice, it is an important decision and we are delighted that you are joining Jain degree college, Belgaum as the important years of your life.',
+        'Jain degree college has a single idea at the core of its identity, an idea that energizes and motivates all who are associated with it; an idea that goes right back to yester years and that continues to be vital in the 21st century. It is the idea that education, co-curricular activities and work are all inter-related. This reputation, together with our excellent link with industry, ensures our students are highly sought after for placement. You will not only value the academic quality of our programs and our excellent facilities, but also the friendly atmosphere and relaxed environment in which you will study.',
+        'When you leave, you will have developed the skills to become a leader in whatever field you choose. We look forward to welcoming you to the campus soon.',
+      ].join('\n\n'),
+      jgiLegacy: '',
       vision:
         'To foster human development through excellence in quality management education, entrepreneurship, and ethical leadership.',
       mission: [

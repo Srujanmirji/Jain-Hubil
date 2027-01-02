@@ -16,6 +16,15 @@ describe('college names and qualifications', () => {
     }
   });
 
+  it('replaces the previous default overview but keeps staff edits', () => {
+    const settings = structuredClone(SEED_DATA.siteSettings);
+    settings.about_content.overview =
+      'JAIN College, Hubli offers a three-year BBA in Hubli. The college is part of the Jain Group of Institutions and is affiliated to Karnataka University, Dharwad.';
+    expect(updateSiteSettings(settings).about_content.overview).toBe(SEED_DATA.siteSettings.about_content.overview);
+    settings.about_content.overview = 'Written by staff.';
+    expect(updateSiteSettings(settings).about_content.overview).toBe('Written by staff.');
+  });
+
   it('removes every bracket from qualifications', () => {
     expect(withoutBrackets('(PhD), MCom, MBA (Finance & Marketing)')).toBe('PhD, MCom, MBA Finance & Marketing');
     expect(SEED_DATA.faculty.filter((member) => /[()[\]]/.test(member.qualification))).toEqual([]);

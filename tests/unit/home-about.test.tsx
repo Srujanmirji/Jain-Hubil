@@ -78,7 +78,13 @@ describe('JAIN Hubballi BBA Homepage & About Page', () => {
       expect(screen.getAllByText(/Dr\. Chenraj Roychand/i).length).toBeGreaterThanOrEqual(1);
       expect(container).not.toHaveTextContent(/Dinesh Nilkant|Vidyanagar|JGI Group/i);
       expect(screen.getAllByText(/Maya Kulhalli/i).length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText(/Dr\. Tanuja B/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText('Principal and Director')).toBeInTheDocument();
+      expect(container).not.toHaveTextContent(/Tanuja/i);
+      expect(screen.getByRole('link', { name: 'Jain degree college' })).toHaveAttribute(
+        'href',
+        'https://jaindegreecollege.ac.in/',
+      );
+      expect(container).toHaveTextContent(/welcoming you to the campus soon\./);
 
       expect(screen.queryByRole('heading', { name: /Organizational Chart/i })).not.toBeInTheDocument();
       expect(screen.queryByText('AICTE Governance Transparency')).not.toBeInTheDocument();

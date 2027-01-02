@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Target,
 } from 'lucide-react';
+import { aboutLeadershipMessages } from '@/lib/college-content';
 import { getSiteSettings } from '@/lib/data';
 import { Reveal } from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
@@ -34,6 +35,26 @@ function getInitials(name: string): string {
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('');
+}
+
+// Staff can write links as [label](https://address).
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/).map((part) => {
+    const link = /^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/.exec(part);
+    return link ? (
+      <a
+        key={part}
+        href={link[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-jain-royal underline"
+      >
+        {link[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
 }
 
 export default async function AboutPage() {
@@ -60,7 +81,7 @@ export default async function AboutPage() {
       {/* Institutional Overview & JGI Legacy (White Band) */}
       <section className="bg-white jgi-interior-section" aria-labelledby="overview-heading">
         <div className="jgi-wrap">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <Reveal className="lg:col-span-7">
               <h2
                 id="overview-heading"
@@ -68,8 +89,11 @@ export default async function AboutPage() {
               >
                 Institutional overview
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-700">{about.overview}</p>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">{about.jgiLegacy}</p>
+              {[...about.overview.split(/\n\s*\n/), about.jgiLegacy].filter(Boolean).map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-base leading-relaxed text-slate-700">
+                  {withLinks(paragraph)}
+                </p>
+              ))}
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
@@ -170,7 +194,7 @@ export default async function AboutPage() {
           </Reveal>
 
           <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {about.leadershipMessages.map((leader) => (
+            {aboutLeadershipMessages(about.leadershipMessages).map((leader) => (
               <StaggerItem key={leader.id} className="h-full">
                 <article className="flex h-full flex-col border border-jain-border bg-white p-6">
                   <div className="flex items-center gap-4">
