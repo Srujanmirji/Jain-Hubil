@@ -143,7 +143,7 @@ describe('resilient data layer fallback', () => {
     const result = (await getSiteSettings()).about_content;
     expect(result.leadershipMessages.find(({ id }) => id === 'principal')).toMatchObject({
       name: 'Dr. Maya Kulhalli',
-      role: 'Director and Principal',
+      role: 'Principal and Director',
       quote: 'Welcome to the campus.',
     });
     expect(result.leadershipMessages.some(({ id }) => id === 'director')).toBe(false);

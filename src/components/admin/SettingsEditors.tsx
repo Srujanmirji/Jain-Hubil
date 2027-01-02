@@ -907,6 +907,10 @@ export function DisclosureMetaEditor({
         <h3 className="text-sm font-bold text-jain-navy">
           AICTE APH 18-Point Disclosure Sections ({value.sections.length})
         </h3>
+        <p className="text-sm text-slate-600">
+          The public page shows 18.1 to 18.5 only. 18.1 to 18.4 come from the 2026-27 AICTE approval letter and are
+          fixed in the website code; 18.5 comes from Committees. Edits here are saved but not shown.
+        </p>
         {value.sections.map((section, idx) => (
           <details
             key={section.sectionNumber}

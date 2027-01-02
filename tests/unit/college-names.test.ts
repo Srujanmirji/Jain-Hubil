@@ -38,7 +38,7 @@ describe('college names and qualifications', () => {
     ];
     expect(updateSiteSettings(settings).disclosure_meta.sections[0].details.map(({ value }) => value)).toEqual([
       'Dr. Tanuja B, PhD, MCom, MBA',
-      'Dr. Maya Kulhalli (Director and Principal)',
+      'Dr. Maya Kulhalli (Principal and Director)',
     ]);
   });
 });

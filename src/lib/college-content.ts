@@ -11,6 +11,7 @@ export function updateCollegeCopy(value: string): string {
     .replace(/Centre (?:for|of) Management Studies/gi, 'Jain Group of Institutions')
     .replace(/\bKarnataka University\b/gi, 'Karnatak University')
     .replace(/\bHubli\b/g, 'Hubballi')
+    .replace(/\bDirector (?:and|&) Principal\b/g, 'Principal and Director')
     .replace(/\bHUBLI\b/g, 'HUBBALLI')
     .replace(/Recognised by Govt\. of Karnataka & AICTE/gi, 'Approved by AICTE')
     .replace(/,\s*Vidyanagar\b/gi, '')
@@ -45,7 +46,7 @@ export function updatePublicContent<T>(value: T): T {
 }
 
 export function updatedDesignation(name: string, designation: string): string {
-  if (isMaya(name)) return 'Director and Principal';
+  if (isMaya(name)) return 'Principal and Director';
   if (isTanuja(name)) return 'Professor';
   return designation;
 }
@@ -54,9 +55,7 @@ export function updatedDesignation(name: string, designation: string): string {
 export function aboutLeadershipMessages(
   messages: AboutContentSettings['leadershipMessages'],
 ): AboutContentSettings['leadershipMessages'] {
-  return messages
-    .filter(({ name }) => !isTanuja(name))
-    .map((message) => (isMaya(message.name) ? { ...message, role: 'Principal and Director' } : message));
+  return messages.filter(({ name }) => !isTanuja(name));
 }
 
 // Stored rows still holding the previous default text get the new one; staff edits are kept.
@@ -88,9 +87,9 @@ export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
     .map((node) => {
       let reportsTo = node.reportsTo;
       if (reportsTo && reportsTo === removedTitle) {
-        reportsTo = isMaya(node.holder) ? previousDirector?.reportsTo : 'Director and Principal';
+        reportsTo = isMaya(node.holder) ? previousDirector?.reportsTo : 'Principal and Director';
       } else if (reportsTo && (reportsTo === originalMayaTitle || reportsTo === originalTanujaTitle)) {
-        reportsTo = 'Director and Principal';
+        reportsTo = 'Principal and Director';
       }
       return { ...node, title: updatedDesignation(node.holder, node.title), reportsTo };
     });

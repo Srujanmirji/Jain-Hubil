@@ -342,48 +342,52 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
   });
 
   describe('Public Compliance Pages & Components', () => {
-    it('renders Mandatory Disclosure page with all 18 Annexure-18 sections, DocumentVault, and AICTE Feedback CTA', async () => {
-      const ui = await MandatoryDisclosurePage();
-      render(ui);
+    it('renders only 18.1 to 18.5 on the Mandatory Disclosure page', async () => {
+      const { container } = render(await MandatoryDisclosurePage());
 
       expect(
         screen.getByRole('heading', { level: 1, name: /AICTE Mandatory Disclosure/i }),
       ).toBeInTheDocument();
+      const numbers = [...container.querySelectorAll('.jgi-annexure-number')].map((node) => node.textContent);
+      expect(numbers).toEqual(['18.1', '18.2', '18.3', '18.4', '18.5']);
+      expect(container).not.toHaveTextContent(/AICTE feedback|Vice Chancellor/i);
 
-      // Check AICTE Feedback external CTA
-      const feedbackLinks = screen.getAllByRole('link', { name: /AICTE.*Feedback Portal/i });
-      expect(feedbackLinks.length).toBeGreaterThan(0);
-      expect(feedbackLinks[0]).toHaveAttribute('href', 'https://www.aicte-india.org/feedback/');
-
-      const summaries = [...document.querySelectorAll('.jgi-annexure-list summary')];
-      expect(summaries.map((summary) => summary.querySelector('span')?.textContent)).toEqual(
-        Array.from({ length: 18 }, (_, index) => `18.${index + 1}`),
-      );
-      expect(summaries[12]).toHaveTextContent('List of applicants');
-      expect(summaries[14]).toHaveTextContent('Infrastructure and other resources');
-      expect(summaries[17]).toHaveTextContent('Industry memoranda of understanding');
-      const governanceDisclosure = document.getElementById('annexure-18-5');
-      expect(governanceDisclosure).toHaveTextContent('Governance');
-      expect(governanceDisclosure?.querySelector('a[href="/about#governance"]')).toBeNull();
-      expect(governanceDisclosure?.querySelector('a[href="/committees"]')).toBeInTheDocument();
+      const section = (number: number) => document.getElementById(`annexure-18-${number}`)!;
+      expect(section(1)).toHaveTextContent('Trust Jain College of B.B.A');
+      expect(section(1)).toHaveTextContent('Private-Self Financing');
+      expect(section(1)).toHaveTextContent('2009');
+      expect(section(2)).toHaveTextContent('Easwari Mansion, Avenue Road');
+      expect(section(3)).toHaveTextContent('Principal and DirectorDr. Maya Kulhalli');
+      expect(section(3)).not.toHaveTextContent('Tanuja');
+      for (const committee of SEED_DATA.committees) {
+        expect(section(5)).toHaveTextContent(committee.name);
+        expect(section(5).querySelector(`a[href="/committees#${committee.slug}"]`)).toBeInTheDocument();
+      }
+      expect(section(5)).not.toHaveTextContent('Not published');
     });
 
-    it('filters documents by search query and category in DocumentVault', () => {
-      render(React.createElement(DocumentVault, { documents: SEED_DATA.documents }));
-
-      expect(screen.getByText(/BBA Institutional Brochure/i)).toBeInTheDocument();
-
+    it('lists documents only after the visitor selects or searches', () => {
+      const { container } = render(React.createElement(DocumentVault, { documents: SEED_DATA.documents }));
+      const rows = () => container.querySelectorAll('article').length;
+      const type = screen.getByRole('combobox', { name: 'Document type' });
       const searchInput = screen.getByRole('searchbox', { name: /Search official documents/i });
+
+      expect(rows()).toBe(0);
+      expect(screen.getByRole('status')).toHaveTextContent('No documents are shown until you make a selection.');
+
       fireEvent.change(searchInput, { target: { value: 'Brochure' } });
       expect(screen.getByText(/BBA Institutional Brochure/i)).toBeInTheDocument();
-      expect(
-        screen.queryByText(/Audited Financial Statements/i),
-      ).not.toBeInTheDocument();
-
+      expect(screen.queryByText(/Audited Financial Statements/i)).not.toBeInTheDocument();
       fireEvent.change(searchInput, { target: { value: '' } });
-      fireEvent.click(screen.getByRole('button', { name: /^Awaiting publication/ }));
+      expect(rows()).toBe(0);
+
+      fireEvent.change(type, { target: { value: 'audit' } });
       expect(screen.getByText(/Audited Financial Statements/i)).toBeInTheDocument();
       expect(screen.queryByText(/BBA Institutional Brochure/i)).not.toBeInTheDocument();
+      fireEvent.change(type, { target: { value: 'all' } });
+      expect(rows()).toBe(SEED_DATA.documents.length);
+      fireEvent.change(type, { target: { value: '' } });
+      expect(rows()).toBe(0);
     });
 
     it('renders Committees page and switches between all 5 statutory cells with Anti-Ragging helpline', async () => {
