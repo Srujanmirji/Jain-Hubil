@@ -27,7 +27,6 @@ export function PublicPageHeader({
   imageAlt = '',
   imagePosition = 'center 35%',
   variant = 'cinematic',
-  isPhotoFull = false,
   aside,
 }: {
   title: string;
@@ -41,8 +40,6 @@ export function PublicPageHeader({
   imageAlt?: string;
   imagePosition?: string;
   variant?: 'cinematic' | 'split' | 'minimal' | 'stat';
-  /** The photo fills the whole header, edge to edge, in a taller section. */
-  isPhotoFull?: boolean;
   aside?: ReactNode;
 }) {
   const showFullBleedBg = Boolean(imageSrc) && (variant === 'cinematic' || variant === 'stat');
@@ -51,7 +48,7 @@ export function PublicPageHeader({
       ? 'jgi-inner-header--minimal'
       : variant === 'split'
         ? 'jgi-inner-header--split'
-        : isPhotoFull
+        : showFullBleedBg
           ? 'jgi-inner-header--photo'
           : '';
 
@@ -64,7 +61,7 @@ export function PublicPageHeader({
             alt={imageAlt}
             fill
             priority
-            sizes={isPhotoFull ? '100vw' : '(max-width: 768px) 100vw, 72vw'}
+            sizes="100vw"
             style={{ objectPosition: imagePosition }}
           />
         </div>

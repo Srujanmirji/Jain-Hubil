@@ -52,7 +52,6 @@ export default async function AdmissionsPage() {
         description={admissions.duration}
         imageSrc="/images/events/infinity-fest-2025-26/10.webp"
         imagePosition="center 40%"
-        isPhotoFull
         actions={
           <>
             <a href="#enquiry-form" className="jgi-button">Ask about admissions</a>

@@ -76,8 +76,7 @@ export default async function BbaPage() {
         eyebrow={bba.programName}
         description={`${bba.duration} · ${institution.affiliation}`}
         imageSrc="/images/events/bba-freshers-2026-27/1.webp"
-        imagePosition="center 74%"
-        isPhotoFull
+        imagePosition="center 50%"
         actions={
           <>
             <Link href="/admissions" className="jgi-button">BBA admissions</Link>

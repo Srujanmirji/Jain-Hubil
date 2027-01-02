@@ -58,7 +58,7 @@ export default async function PlacementsPage() {
         eyebrow="Placements & Careers"
         description="Corporate readiness, industry exposure and career opportunities for BBA students."
         imageSrc="/images/events/career-opportunity-2025-26/1.webp"
-        imagePosition="center 35%"
+        imagePosition="center 78%"
         actions={
           <a href="#placement-records" className="jgi-button">
             <span>Placement records</span>
