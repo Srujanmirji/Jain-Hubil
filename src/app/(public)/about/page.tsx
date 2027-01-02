@@ -37,26 +37,6 @@ function getInitials(name: string): string {
     .join('');
 }
 
-// Staff can write links as [label](https://address).
-function withLinks(text: string) {
-  return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/).map((part) => {
-    const link = /^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/.exec(part);
-    return link ? (
-      <a
-        key={part}
-        href={link[2]}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-semibold text-jain-royal underline"
-      >
-        {link[1]}
-      </a>
-    ) : (
-      part
-    );
-  });
-}
-
 export default async function AboutPage() {
   const settings = await getSiteSettings();
   const { institution, about_content: about } = settings;
@@ -91,7 +71,7 @@ export default async function AboutPage() {
               </h2>
               {[...about.overview.split(/\n\s*\n/), about.jgiLegacy].filter(Boolean).map((paragraph) => (
                 <p key={paragraph} className="mt-4 text-base leading-relaxed text-slate-700">
-                  {withLinks(paragraph)}
+                  {paragraph}
                 </p>
               ))}
 

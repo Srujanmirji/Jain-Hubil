@@ -80,10 +80,7 @@ describe('JAIN Hubballi BBA Homepage & About Page', () => {
       expect(screen.getAllByText(/Maya Kulhalli/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText('Principal and Director')).toBeInTheDocument();
       expect(container).not.toHaveTextContent(/Tanuja/i);
-      expect(screen.getByRole('link', { name: 'Jain degree college' })).toHaveAttribute(
-        'href',
-        'https://jaindegreecollege.ac.in/',
-      );
+      expect(container).not.toHaveTextContent(/Belgaum|Jain degree college/i);
       expect(container).toHaveTextContent(/welcoming you to the campus soon\./);
 
       expect(screen.queryByRole('heading', { name: /Organizational Chart/i })).not.toBeInTheDocument();
