@@ -2,20 +2,22 @@ import type { Metadata } from 'next';
 import { isPublishedDocument } from '@/lib/document-availability';
 import { publishedText } from '@/lib/published-text';
 import { PublicPageHeader } from '@/components/layout/PublicPageHeader';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
   Award,
-  BookOpen,
   CheckCircle2,
-  ClipboardCheck,
   GraduationCap,
   PlayCircle,
   Sparkles,
   Target,
 } from 'lucide-react';
 import { getBbaSemesters, getDocuments, getSiteSettings } from '@/lib/data';
+import { CourseStructure } from '@/components/bba/CourseStructure';
+import { ProgrammeGraphic } from '@/components/bba/ProgrammeGraphic';
 import { SemesterCurriculum } from '@/components/bba/SemesterCurriculum';
+import { BBA_SECTIONS } from '@/components/layout/navigation';
 import { Reveal } from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 
@@ -25,13 +27,27 @@ export const metadata: Metadata = {
     'Explore the 3-Year (6-Semester) Bachelor of Business Administration (BBA) at JAIN College, Hubballi — affiliated to Karnatak University, Dharwad with integrated Value Enhancement Programmes.',
 };
 
-const GUIDE_LINKS = [
-  { href: '#about-bba', label: 'About BBA' },
-  { href: '#objectives-outcomes', label: 'Objectives & Outcomes' },
-  { href: '#veps', label: 'Value Enhancement Programmes' },
-  { href: '#curriculum', label: 'Semester I–VI Curriculum' },
-  { href: '#pedagogy', label: 'Pedagogy & Assessment' },
-];
+const GUIDE_LINKS = BBA_SECTIONS.map(([label, href]) => ({ label, href: href.replace('/bba', '') }));
+
+// College photos for the Skill Development topics, matched by title.
+const SKILL_PHOTOS: Record<string, { src: string; alt: string }> = {
+  'AI & Business Analytics + Case Studies': {
+    src: '/images/client/albums/motilal-oswal-investment-2024-25/photo-3.jpg',
+    alt: 'Students watching a presentation in the college seminar hall',
+  },
+  'Current News Awareness (CNA) & Weekly Management Activities': {
+    src: '/images/client/albums/b-plan-2026-27/photo-2.jpg',
+    alt: 'A student team presenting charts at the B-Plan competition',
+  },
+  'Entrepreneurial Talks & Industrial Visits': {
+    src: '/images/client/albums/industrial-visit-2024-25/photo-3.jpg',
+    alt: 'Students listening to a guide inside a warehouse on an industrial visit',
+  },
+  'Soft Skills Program, Mandatory Industry Internship & Merit Scholarships': {
+    src: '/images/client/albums/connect-to-career-2024-25/photo-2.jpg',
+    alt: 'A student in a one-to-one interview at Connect to Career',
+  },
+};
 
 export default async function BbaPage() {
   const [settings, semesters, syllabusDocs] = await Promise.all([
@@ -183,7 +199,7 @@ export default async function BbaPage() {
                   </ol>
                 </div>
 
-                <div className="border border-jain-blue/15 bg-jain-ice/70 p-6 sm:p-8">
+                <div id="programme-outcomes" className="scroll-mt-24 border border-jain-blue/15 bg-jain-ice/70 p-6 sm:p-8">
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex h-9 w-9 items-center justify-center bg-jain-navy text-jain-ice">
                       <Award className="h-5 w-5" aria-hidden="true" />
@@ -229,11 +245,12 @@ export default async function BbaPage() {
                   </h2>
                 </div>
 
-                <StaggerGrid className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <StaggerGrid className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                   {bba.valueEnhancementPrograms.map((vep, idx) => (
                     <StaggerItem key={vep.id} className="h-full">
                       <article className="flex h-full flex-col border-t border-jain-border py-4 ">
-                        <div className="flex items-center justify-between gap-2">
+                        <ProgrammeGraphic programmeId={vep.id} />
+                        <div className="mt-4 flex items-center justify-between gap-2">
                           <span className="rounded-full bg-jain-ice px-2.5 py-0.5 font-tabular text-xs font-bold text-jain-navy">
                             VEP 0{idx + 1}
                           </span>
@@ -269,6 +286,8 @@ export default async function BbaPage() {
                 </StaggerGrid>
               </section>
 
+              <CourseStructure />
+
               {/* Interactive Semester I-VI Curriculum Tabs */}
               <section id="curriculum" aria-labelledby="curriculum-heading" className="scroll-mt-24">
                 <h2 id="curriculum-heading" className="sr-only">
@@ -277,46 +296,39 @@ export default async function BbaPage() {
                 <SemesterCurriculum semesters={semesters} syllabusDoc={syllabusDoc} />
               </section>
 
-              {/* Pedagogy & Assessment */}
               <section
-                id="pedagogy"
-                aria-labelledby="pedagogy-heading"
+                id="skill-development"
+                aria-labelledby="skill-development-heading"
                 className="scroll-mt-24 border-t border-jain-border pt-5 sm:pt-7"
               >
                 <h2
-                  id="pedagogy-heading"
+                  id="skill-development-heading"
                   className="mt-1 font-serif text-2xl font-bold text-jain-navy sm:text-3xl"
                 >
-                  Pedagogy &amp; Assessment Structure
+                  Skill Development
                 </h2>
 
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {bba.pedagogy.map((item) => (
-                    <div
-                      key={item.title}
-                      className="border border-jain-blue/15 bg-jain-ice/40 p-4"
-                    >
-                      <div className="flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-jain-royal" aria-hidden="true" />
-                        <h3 className="font-serif text-base font-bold text-jain-navy">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                        {item.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-6 border border-jain-navy/15 bg-jain-navy p-5 text-white">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-ice">
-                    <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
-                    <span>Examination &amp; Continuous Assessment</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-blue-100">
-                    {bba.assessmentStructure}
-                  </p>
+                <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
+                  {bba.pedagogy.map((item) => {
+                    const photo = SKILL_PHOTOS[item.title];
+                    return (
+                      <article key={item.title}>
+                        {photo && (
+                          <div className="relative aspect-[16/10] overflow-hidden bg-jain-ice">
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 50vw, 100vw"
+                              className="object-cover"
+                            />
+                          </div>
+                        )}
+                        <h3 className="mt-4 font-serif text-lg font-bold text-jain-navy">{item.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.description}</p>
+                      </article>
+                    );
+                  })}
                 </div>
               </section>
             </div>
@@ -347,7 +359,7 @@ export default async function BbaPage() {
                 </nav>
 
                 {/* Quick Facts Card */}
-                <div id="course-structure" className="bg-jain-navy p-6 text-white">
+                <div className="bg-jain-navy p-6 text-white">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-jain-ice">
                     Quick Facts
                   </p>

@@ -1317,17 +1317,6 @@ export function BbaContentEditor({
         programmes={value.valueEnhancementPrograms ?? []}
         onChange={(valueEnhancementPrograms) => onChange({ ...value, valueEnhancementPrograms })}
       />
-
-      <div>
-        <label className={LABEL_CLASS}>Assessment Structure
-          <textarea
-            rows={2}
-            className={INPUT_CLASS}
-            value={value.assessmentStructure}
-            onChange={(e) => onChange({ ...value, assessmentStructure: e.target.value })}
-          />
-        </label>
-      </div>
     </div>
   );
 }

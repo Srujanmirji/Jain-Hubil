@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, Download, FileClock } from 'lucide-react';
+import { ChevronDown, Download, ExternalLink } from 'lucide-react';
+import { KUD_SYLLABUS_URL } from '@/data/kud-bba-curriculum';
 import { publishedText } from '@/lib/published-text';
 import type { BbaSemester, BbaSubject, DocumentRecord } from '@/types/database';
 
@@ -15,6 +16,8 @@ const CATEGORY_BADGE_STYLES: Record<BbaSubject['category'], string> = {
   Language: 'bg-sky-50 text-sky-900 border-sky-200',
   Elective: 'bg-indigo-50 text-indigo-900 border-indigo-200',
   'Skill Enhancement': 'bg-amber-50 text-amber-900 border-amber-200',
+  Specialisation: 'bg-indigo-50 text-indigo-900 border-indigo-200',
+  Compulsory: 'bg-slate-50 text-slate-800 border-slate-200',
   Project: 'bg-emerald-50 text-emerald-900 border-emerald-200',
 };
 
@@ -65,10 +68,15 @@ export function SemesterCurriculum({
             <span>Official syllabus{syllabusDoc.academic_year ? ` (${syllabusDoc.academic_year})` : ''} (PDF)</span>
           </a>
         ) : (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900">
-            <FileClock className="h-4 w-4 text-amber-700" aria-hidden="true" />
-            <span>Official syllabus awaiting publication. <a href="/admissions#enquiry-form" className="underline">Ask admissions</a>.</span>
-          </span>
+          <a
+            href={KUD_SYLLABUS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-jain-royal underline"
+          >
+            <span>Official syllabus on the university website</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
         )}
       </div>
 
@@ -141,6 +149,9 @@ export function SemesterCurriculum({
                     <th scope="col" className="py-2.5 pr-4">
                       Course / Subject Title
                     </th>
+                    <th scope="col" className="py-2.5 pr-4 text-center">
+                      Credits
+                    </th>
                     <th scope="col" className="py-2.5 text-right">
                       Category
                     </th>
@@ -149,15 +160,16 @@ export function SemesterCurriculum({
                 <tbody className="divide-y divide-slate-100">
                   {semester.subjects.map((subject) => (
                     <tr
-                      key={`${semester.id}-${subject.code}`}
+                      key={`${semester.id}-${subject.code}-${subject.name}`}
                       className="hover:bg-slate-50/70"
                     >
                       <td className="whitespace-nowrap py-3 pr-4 font-tabular text-xs font-bold text-jain-royal">
-                        {subject.code}
+                        {subject.code || '–'}
                       </td>
                       <td className="py-3 pr-4 font-medium text-slate-800">
                         {publishedText(subject.name)}
                       </td>
+                      <td className="py-3 pr-4 text-center font-tabular text-slate-700">{subject.credits ?? '–'}</td>
                       <td className="whitespace-nowrap py-3 text-right">
                         <span
                           className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${

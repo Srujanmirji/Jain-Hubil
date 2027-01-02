@@ -57,8 +57,8 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
       expect(groups).toHaveLength(6);
       expect(groups[0].open).toBe(true);
       expect(groups.slice(1).every((group) => !group.open)).toBe(true);
-      ['Management Principles & Practice', 'Organisational Behaviour', 'Principles of Marketing',
-        'Financial Management', 'Entrepreneurship Development Programme', 'International Business'].forEach((subject, index) => {
+      ['Principles of Management', 'Elements of Marketing', 'Cost and Management Accounting',
+        'Organizational Behaviour', 'Research Methodology', 'Strategic Management'].forEach((subject, index) => {
         expect(groups[index]).toHaveTextContent(subject);
       });
     });

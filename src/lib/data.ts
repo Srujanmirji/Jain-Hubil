@@ -1,5 +1,6 @@
 import { updatePublicContent, updateSiteSettings, updatedDesignation, withCurrentCommittees, withoutBrackets } from '@/lib/college-content';
 import { updateLegacyProgrammes } from '@/data/value-enhancement';
+import { withCurrentSemesters } from '@/data/kud-bba-curriculum';
 import { SEED_DATA } from '@/data/seed';
 import {
   createPublicSupabaseClient,
@@ -208,7 +209,7 @@ export async function getBbaSemesters(): Promise<BbaSemester[]> {
       return SEED_DATA.bbaSemesters;
     }
 
-    return updatePublicContent(data as BbaSemester[]);
+    return withCurrentSemesters(updatePublicContent(data as BbaSemester[]));
   } catch {
     return SEED_DATA.bbaSemesters;
   }

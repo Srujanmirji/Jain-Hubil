@@ -1,4 +1,5 @@
 import { COMMITTEES_2026_27 } from './committees-2026-27';
+import { KUD_BBA_SEMESTERS } from './kud-bba-curriculum';
 import { CURRENT_VALUE_ENHANCEMENT_PROGRAMMES } from './value-enhancement';
 import type { SeedData } from '@/types/database';
 
@@ -946,115 +947,7 @@ export const SEED_DATA: SeedData = {
     },
   ].sort((a, b) => a.sort_order - b.sort_order),
   documents: SEED_DOCUMENTS,
-  bbaSemesters: [
-    {
-      id: '66666666-6666-4666-8666-666666666601',
-      semester_number: 1,
-      title: 'Semester I — Foundations of Management',
-      credits: 24,
-      subjects: [
-        { code: 'BBA-101', name: 'Management Principles & Practice', category: 'Core' },
-        { code: 'BBA-102', name: 'Fundamentals of Financial Accounting', category: 'Core' },
-        { code: 'BBA-103', name: 'Business Economics (Microeconomics)', category: 'Core' },
-        { code: 'BBA-104', name: 'Business Communication & English', category: 'Language' },
-        { code: 'BBA-105', name: 'Modern Indian Language (Kannada / Hindi / Addl. English)', category: 'Language' },
-        {
-          code: 'VEP-101',
-          name: 'Value Enhancement Module & Orientation [Official KUD 2025-26 Syllabus Pending Upload]',
-          category: 'Skill Enhancement',
-        },
-      ],
-    },
-    {
-      id: '66666666-6666-4666-8666-666666666602',
-      semester_number: 2,
-      title: 'Semester II — Organisational & Quantitative Core',
-      credits: 24,
-      subjects: [
-        { code: 'BBA-201', name: 'Organisational Behaviour', category: 'Core' },
-        { code: 'BBA-202', name: 'Corporate Accounting', category: 'Core' },
-        { code: 'BBA-203', name: 'Business Statistics & Mathematics', category: 'Core' },
-        { code: 'BBA-204', name: 'Business Environment & Macroeconomics', category: 'Core' },
-        { code: 'BBA-205', name: 'Part-I Language Papers (English & MIL)', category: 'Language' },
-        {
-          code: 'VEP-201',
-          name: 'Digital Marketing Foundations [Official KUD 2025-26 Syllabus Pending Upload]',
-          category: 'Skill Enhancement',
-        },
-      ],
-    },
-    {
-      id: '66666666-6666-4666-8666-666666666603',
-      semester_number: 3,
-      title: 'Semester III — Functional Management I',
-      credits: 24,
-      subjects: [
-        { code: 'BBA-301', name: 'Principles of Marketing', category: 'Core' },
-        { code: 'BBA-302', name: 'Human Resource Management', category: 'Core' },
-        { code: 'BBA-303', name: 'Fundamentals of Cost Accounting', category: 'Core' },
-        { code: 'BBA-304', name: 'Business Law & Regulatory Framework', category: 'Core' },
-        { code: 'BBA-305', name: 'IT for Managers & Business Spreadsheets', category: 'Skill Enhancement' },
-        {
-          code: 'VEP-301',
-          name: 'Stock Market Operations Workshop [Official KUD 2025-26 Syllabus Pending Upload]',
-          category: 'Skill Enhancement',
-        },
-      ],
-    },
-    {
-      id: '66666666-6666-4666-8666-666666666604',
-      semester_number: 4,
-      title: 'Semester IV — Functional Management II',
-      credits: 24,
-      subjects: [
-        { code: 'BBA-401', name: 'Financial Management', category: 'Core' },
-        { code: 'BBA-402', name: 'Management Accounting', category: 'Core' },
-        { code: 'BBA-403', name: 'Production & Operations Management', category: 'Core' },
-        { code: 'BBA-404', name: 'Business Research Methodology', category: 'Core' },
-        { code: 'BBA-405', name: 'Banking & Insurance Operations', category: 'Elective' },
-        {
-          code: 'VEP-401',
-          name: 'Event Management Practicum [Official KUD 2025-26 Syllabus Pending Upload]',
-          category: 'Skill Enhancement',
-        },
-      ],
-    },
-    {
-      id: '66666666-6666-4666-8666-666666666605',
-      semester_number: 5,
-      title: 'Semester V — Specialisations & Strategy',
-      credits: 24,
-      subjects: [
-        { code: 'BBA-501', name: 'Entrepreneurship Development Programme', category: 'Core' },
-        { code: 'BBA-502', name: 'Income Tax & Direct Taxation Basics', category: 'Core' },
-        { code: 'BBA-503', name: 'Consumer Behaviour & Services Marketing', category: 'Elective' },
-        { code: 'BBA-504', name: 'Retail Management & Supply Chain', category: 'Elective' },
-        { code: 'BBA-505', name: 'Financial Services & Investment Management', category: 'Elective' },
-        {
-          code: 'VEP-501',
-          name: 'Advertising & Branding Lab [Official KUD 2025-26 Syllabus Pending Upload]',
-          category: 'Skill Enhancement',
-        },
-      ],
-    },
-    {
-      id: '66666666-6666-4666-8666-666666666606',
-      semester_number: 6,
-      title: 'Semester VI — Global Business & Capstone Project',
-      credits: 24,
-      subjects: [
-        { code: 'BBA-601', name: 'International Business', category: 'Core' },
-        { code: 'BBA-602', name: 'Strategic Management & Corporate Governance', category: 'Core' },
-        { code: 'BBA-603', name: 'Project Management', category: 'Core' },
-        { code: 'BBA-604', name: 'Sales & Distribution Management / Security Analysis', category: 'Elective' },
-        {
-          code: 'BBA-605',
-          name: 'Industry Internship & Project Dissertation with Viva-Voce [Official KUD 2025-26 Syllabus Pending Upload]',
-          category: 'Project',
-        },
-      ],
-    },
-  ],
+  bbaSemesters: KUD_BBA_SEMESTERS,
   recruiters: [
     {
       id: '77777777-7777-4777-8777-777777777701',

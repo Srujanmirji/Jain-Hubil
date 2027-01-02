@@ -1,5 +1,16 @@
 import { governanceChartHref, isGovernanceChartEnabled } from '@/lib/governance-chart';
 
+// One list for the Programs menu and the BBA page guide, in the order the sections appear on the page.
+export const BBA_SECTIONS: [label: string, href: string][] = [
+  ['Programme Overview', '/bba#about-bba'],
+  ['Programme Objectives', '/bba#objectives-outcomes'],
+  ['Programme Outcomes', '/bba#programme-outcomes'],
+  ['Value Enhancement Programmes', '/bba#veps'],
+  ['Course Structure', '/bba#course-structure'],
+  ['Semester-wise Curriculum', '/bba#curriculum'],
+  ['Skill Development', '/bba#skill-development'],
+];
+
 export const navigation = [
   {
     name: 'About',
@@ -35,18 +46,13 @@ export const navigation = [
     href: '/bba',
     groups: [
       {
-        name: 'Academic information',
-        links: [
-          ['Programme Overview', '/bba#about-bba'],
-          ['Course Structure', '/bba#course-structure'],
-          ['Semester-wise Curriculum', '/bba#curriculum'],
-          ['Learning Outcomes', '/bba#objectives-outcomes'],
-        ],
+        name: 'About the programme',
+        links: BBA_SECTIONS.slice(0, 4),
       },
       {
-        name: 'Beyond the classroom',
+        name: 'Curriculum and skills',
         links: [
-          ['Value Enhancement Programmes', '/bba#veps'],
+          ...BBA_SECTIONS.slice(4),
           ['Career Opportunities', '/placements'],
         ],
       },
@@ -136,7 +142,7 @@ export const navigation = [
       name: 'Practical learning',
       links: [
         ['Value Enhancement Programmes', '/bba#veps'],
-        ['Teaching Methodology', '/bba#pedagogy'],
+        ['Skill Development', '/bba#skill-development'],
         ['Industry Internships', '/placements#internships'],
       ],
     }],
@@ -171,7 +177,7 @@ export const navigation = [
         name: 'Resources',
         links: [
           ['Library', '/campus-life#infrastructure'],
-          ['Learning Resources', '/bba#pedagogy'],
+          ['Learning Resources', '/bba#skill-development'],
         ],
       },
     ],
