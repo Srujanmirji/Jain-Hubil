@@ -22,7 +22,7 @@ import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 export const metadata: Metadata = {
   title: 'BBA Programme (3 Years / 6 Semesters) — Curriculum, VEPs & Outcomes',
   description:
-    'Explore the 3-Year (6-Semester) Bachelor of Business Administration (BBA) at JAIN College, Hubli — affiliated to Karnataka University, Dharwad with integrated Value Enhancement Programmes.',
+    'Explore the 3-Year (6-Semester) Bachelor of Business Administration (BBA) at JAIN College, Hubballi — affiliated to Karnatak University, Dharwad with integrated Value Enhancement Programmes.',
 };
 
 const GUIDE_LINKS = [

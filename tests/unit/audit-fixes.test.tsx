@@ -26,12 +26,12 @@ describe('audit fixes', () => {
   });
 
   it('labels the map cleanly and disables the covered fallback once the map loads', () => {
-    render(<CampusLocationMap address="Hubli" campusName="Hubli Campus" mapEmbedUrl="" />);
-    expect(screen.getByText('Campus Location Map, Hubli')).toBeInTheDocument();
+    render(<CampusLocationMap address="Hubballi" campusName="Hubballi Campus" mapEmbedUrl="" />);
+    expect(screen.getByText('Campus Location Map, Hubballi')).toBeInTheDocument();
 
     const fallbackLink = screen.getByText('Get Directions on Google Maps');
     expect(fallbackLink.closest('[inert]')).toBeNull();
-    fireEvent.load(screen.getByTitle('JAIN College Hubli Campus Map'));
+    fireEvent.load(screen.getByTitle('JAIN College Hubballi Campus Map'));
     expect(fallbackLink.closest('[inert]')).not.toBeNull();
   });
 

@@ -30,7 +30,7 @@ export async function sendOptionalAlert(
   }
 
   const from =
-    process.env.RESEND_FROM_EMAIL?.trim() || 'JAIN College Hubli <onboarding@resend.dev>';
+    process.env.RESEND_FROM_EMAIL?.trim() || 'JAIN College Hubballi <onboarding@resend.dev>';
 
   try {
     const response = await fetch('https://api.resend.com/emails', {

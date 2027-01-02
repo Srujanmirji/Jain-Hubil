@@ -60,7 +60,7 @@ export async function POST(request: Request) {
   // Optional email alert (never blocks or fails HTTP 201)
   await sendOptionalAlert({
     kind: 'enquiry',
-    subject: `[JAIN Hubli BBA Enquiry] ${data.name}`,
+    subject: `[JAIN Hubballi BBA Enquiry] ${data.name}`,
     text: [
       `New BBA Admissions Enquiry`,
       `Name: ${data.name}`,

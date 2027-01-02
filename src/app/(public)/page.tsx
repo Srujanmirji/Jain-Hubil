@@ -12,9 +12,9 @@ import { CampusShowcase } from '@/components/home/CampusShowcase';
 import { HomeScrollChoreography } from '@/components/home/HomeScrollChoreography';
 
 export const metadata: Metadata = {
-  title: 'BBA Programme at JAIN College, Hubli',
+  title: 'BBA Programme at JAIN College, Hubballi',
   description:
-    'Explore the BBA programme, admissions, faculty and student life at the Jain Group of Institutions, JAIN College, Hubli.',
+    'Explore the BBA programme, admissions, faculty and student life at the Jain Group of Institutions, JAIN College, Hubballi.',
 };
 
 const VEP_TAGLINES: Record<string, string> = {
@@ -80,8 +80,8 @@ export default async function HomePage() {
               by doing business<span className="jgi-dot" aria-hidden="true">.</span>
             </h2>
             <p>
-              Study business through projects, industry visits and an internship at JAIN College, Hubli.
-              The BBA is affiliated to Karnataka University, Dharwad, and approved by AICTE.
+              Study business through projects, industry visits and an internship at JAIN College, Hubballi.
+              The BBA is affiliated to Karnatak University, Dharwad, and approved by AICTE.
             </p>
             <ul className="jgi-facts">
               <li>
@@ -107,7 +107,7 @@ export default async function HomePage() {
             <figure className="jgi-editorial-photo">
               <Image
                 src="/images/client/highlights/faculty-team.jpeg"
-                alt="JAIN College, Hubli BBA faculty team at the campus"
+                alt="JAIN College, Hubballi BBA faculty team at the campus"
                 fill
                 sizes="(max-width: 912px) 100vw, 48vw"
               />
@@ -197,7 +197,7 @@ export default async function HomePage() {
             <figure className="jgi-editorial-photo">
               <Image
                 src="/images/client/highlights/recruiters-placements.jpeg"
-                alt="JAIN College, Hubli BBA students and recruiters at the campus"
+                alt="JAIN College, Hubballi BBA students and recruiters at the campus"
                 fill
                 sizes="(max-width: 912px) 100vw, 56vw"
               />

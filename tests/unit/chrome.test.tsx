@@ -19,7 +19,7 @@ vi.mock('next/navigation', () => ({
 
 const institution = SEED_DATA.siteSettings.institution;
 
-describe('JAIN Hubli Layout Chrome & Accessibility', () => {
+describe('JAIN Hubballi Layout Chrome & Accessibility', () => {
   beforeEach(() => {
     document.documentElement.className = '';
     window.localStorage.clear();

@@ -16,7 +16,7 @@ import type { HeroSettings } from '@/types/database';
 const CAMPUS_SLIDES = [
   {
     src: '/images/client/highlights/campus-group.jpg',
-    title: 'BBA students at the JAIN College, Hubli campus entrance',
+    title: 'BBA students at the JAIN College, Hubballi campus entrance',
     focus: 'center 42%',
   },
   {
@@ -26,7 +26,7 @@ const CAMPUS_SLIDES = [
   },
   {
     src: '/images/client/highlights/cavalcade-valedictory.jpg',
-    title: 'Cavalcade valedictory at JAIN College, Hubli',
+    title: 'Cavalcade valedictory at JAIN College, Hubballi',
     focus: 'center 32%',
   },
 ];
@@ -48,7 +48,7 @@ export function HeroSection({
       ? [
           {
             src: hero.heroImageUrl,
-            title: 'JAIN College, Hubli campus',
+            title: 'JAIN College, Hubballi campus',
             focus: 'center 45%',
           },
           ...CAMPUS_SLIDES,
@@ -109,7 +109,7 @@ export function HeroSection({
   }
 
   return (
-    <section className="jgi-hero" aria-label="BBA at JAIN College, Hubli">
+    <section className="jgi-hero" aria-label="BBA at JAIN College, Hubballi">
       <figure className="jgi-hero-photo">
         {videoSrc && !reducedMotion ? (
           <video
@@ -146,7 +146,7 @@ export function HeroSection({
 
       <div className="jgi-wrap jgi-hero-wrap">
         <div className="jgi-hero-plate">
-          <p className="jgi-eyebrow-bar">BBA at JAIN College, Hubli</p>
+          <p className="jgi-eyebrow-bar">BBA at JAIN College, Hubballi</p>
           <h1 className="jgi-hero-title">
             THE
             <br />

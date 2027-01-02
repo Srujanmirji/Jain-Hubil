@@ -8,7 +8,9 @@ export function updateCollegeCopy(value: string): string {
   return value
     .replace(/\bJGI Group(?: \(Jain Group of Institutions\))?/gi, 'Jain Group of Institutions')
     .replace(/Centre (?:for|of) Management Studies/gi, 'Jain Group of Institutions')
-    .replace(/\bKarnatak University\b/gi, 'Karnataka University')
+    .replace(/\bKarnataka University\b/gi, 'Karnatak University')
+    .replace(/\bHubli\b/g, 'Hubballi')
+    .replace(/\bHUBLI\b/g, 'HUBBALLI')
     .replace(/Recognised by Govt\. of Karnataka & AICTE/gi, 'Approved by AICTE')
     .replace(/,\s*Vidyanagar\b/gi, '')
     .replace(/\bVidyanagar\s+(?:BBA\s+)?campus\b/gi, 'campus')
@@ -16,9 +18,20 @@ export function updateCollegeCopy(value: string): string {
     .replace(/\b(?:Mrs|Ms)\.\s+(Maya Kulhalli|Tanuja B)\b/gi, 'Dr. $1');
 }
 
+/** "(PhD), MBA (Finance)" becomes "PhD, MBA Finance". */
+export function withoutBrackets(qualification: string): string {
+  return qualification.replace(/[()[\]{}]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// Disclosure rows hold a name and degrees in one value: "Dr. A ((PhD), MBA)".
+function withoutDegreeBrackets(value: string): string {
+  const match = /^((?:Dr|Prof|Mrs|Mr|Ms)\.[^(]*?)\s*\((.*\b(?:Ph\.?D|MPhil|MBA|MCom|MA|MEd|BEd|BBA|BE)\b.*)\)$/i.exec(value);
+  return match ? `${match[1]}, ${withoutBrackets(match[2])}` : value;
+}
+
 // CMS rows predate the copy update. Preserve their custom entries and asset URLs.
 export function updatePublicContent<T>(value: T): T {
-  if (typeof value === 'string' && !/^(?:[a-z]+:|\/)/i.test(value)) {
+  if (typeof value === 'string' && !/^(?:[a-z]+:|\/)\S*$/i.test(value)) {
     return updateCollegeCopy(value) as T;
   }
   if (Array.isArray(value)) return value.map(updatePublicContent) as T;
@@ -67,7 +80,11 @@ export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
     ...section,
     details: section.details
       .filter((detail) => !isDinesh(detail.value))
-      .map((detail) => ({ ...detail, label: updatedDesignation(detail.value, detail.label) })),
+      .map((detail) => ({
+        ...detail,
+        label: updatedDesignation(detail.value, detail.label),
+        value: withoutDegreeBrackets(detail.value),
+      })),
   }));
   return updated;
 }

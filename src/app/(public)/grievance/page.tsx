@@ -7,7 +7,7 @@ import { GrievancePortal } from '@/components/forms/GrievancePortal';
 export const metadata: Metadata = {
   title: 'Online Grievance Redressal Portal (SGRC) & Ticket Tracker',
   description:
-    'Lodge a confidential or anonymous grievance with the Student Grievance Redressal Committee (SGRC) at JAIN College, Hubli and track status using your Ticket ID (JCH-GRV-YYYY-XXXX).',
+    'Lodge a confidential or anonymous grievance with the Student Grievance Redressal Committee (SGRC) at JAIN College, Hubballi and track status using your Ticket ID (JCH-GRV-YYYY-XXXX).',
 };
 
 export default async function GrievancePage() {

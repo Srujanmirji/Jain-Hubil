@@ -311,7 +311,7 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
           name: 'Ananya Deshpande',
           email: 'ananya@example.com',
           phone: '+91 9845012345',
-          city: 'Hubli',
+          city: 'Hubballi',
           qualification: '10+2 / II PUC',
           message: 'Interested in BBA admissions 2025-26.',
         }),
@@ -399,7 +399,7 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(tabs).toHaveLength(5);
 
       fireEvent.click(tabs[1]);
-      expect(screen.getByText(/Karnataka University, Dharwad \(KUD\) Appointed Ombudsman/i)).toBeInTheDocument();
+      expect(screen.getByText(/Karnatak University, Dharwad \(KUD\) Appointed Ombudsman/i)).toBeInTheDocument();
     });
 
     it('renders Grievance page and GrievancePortal with anonymous toggle and ticket tracker', async () => {

@@ -35,7 +35,7 @@ export function CampusLocationMap({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-jain-border bg-jain-bone px-4 py-3">
         <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-jain-navy">
           <MapPin className="h-3.5 w-3.5 text-jain-royal" aria-hidden="true" />
-          <span>Campus Location Map, Hubli</span>
+          <span>Campus Location Map, Hubballi</span>
         </p>
         <a
           href={GOOGLE_MAPS_DIRECTIONS}
@@ -77,7 +77,7 @@ export function CampusLocationMap({
         {!mapFailed && (
           <iframe
             src={iframeSrc}
-            title="JAIN College Hubli Campus Map"
+            title="JAIN College Hubballi Campus Map"
             loading="eager"
             referrerPolicy="no-referrer-when-downgrade"
             onLoad={() => setMapLoaded(true)}

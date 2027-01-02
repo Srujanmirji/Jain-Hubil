@@ -9,24 +9,24 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://hbl.jaincollege.ac.in'),
   title: {
-    default: 'JAIN College, Hubli | Bachelor of Business Administration (BBA)',
-    template: '%s | JAIN College, Hubli — BBA',
+    default: 'JAIN College, Hubballi | Bachelor of Business Administration (BBA)',
+    template: '%s | JAIN College, Hubballi — BBA',
   },
   description:
-    'JAIN College, Hubli (Jain Group of Institutions) — Exclusive Bachelor of Business Administration (BBA) campus in Hubballi, Karnataka. Affiliated to Karnataka University, Dharwad.',
+    'JAIN College, Hubballi (Jain Group of Institutions) — Exclusive Bachelor of Business Administration (BBA) campus in Hubballi, Karnataka. Affiliated to Karnatak University, Dharwad.',
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    siteName: 'JAIN College, Hubli — Jain Group of Institutions',
-    title: 'THE BUSINESS OF TOMORROW. | JAIN College, Hubli (BBA)',
+    siteName: 'JAIN College, Hubballi — Jain Group of Institutions',
+    title: 'THE BUSINESS OF TOMORROW. | JAIN College, Hubballi (BBA)',
     description:
-      '3-Year Bachelor of Business Administration (BBA) at JAIN College, Hubli with Business Analytics, AI & Advanced Excel.',
+      '3-Year Bachelor of Business Administration (BBA) at JAIN College, Hubballi with Business Analytics, AI & Advanced Excel.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'THE BUSINESS OF TOMORROW. | JAIN College, Hubli (BBA)',
+    title: 'THE BUSINESS OF TOMORROW. | JAIN College, Hubballi (BBA)',
     description:
-      '3-Year Bachelor of Business Administration (BBA) at JAIN College, Hubli, affiliated to Karnataka University, Dharwad.',
+      '3-Year Bachelor of Business Administration (BBA) at JAIN College, Hubballi, affiliated to Karnatak University, Dharwad.',
   },
   icons: {
     icon: '/images/brand/favicon.png',

@@ -35,19 +35,19 @@ const ALBUM_IDS = {
 const SEED_DOCUMENTS: SeedData['documents'] = [
   {
     id: '33333333-3333-4333-8333-333333333301',
-    title: 'JAIN College, Hubli — BBA Institutional Brochure',
+    title: 'JAIN College, Hubballi — BBA Institutional Brochure',
     category: 'brochure',
     committee_id: null,
     academic_year: '2023-24',
     file_url: '/documents/3550-Jain-college-hubli-brochure-2023-V1.pdf',
     status: 'published',
-    notes: 'Official JAIN College Hubli brochure archived from institutional records.',
+    notes: 'Official JAIN College Hubballi brochure archived from institutional records.',
     published_at: '2023-06-01T00:00:00.000Z',
     is_active: true,
   },
   {
     id: '33333333-3333-4333-8333-333333333302',
-    title: 'AICTE Letter of Approval (LoA) / Extension of Approval (EoA) — Hubli Campus',
+    title: 'AICTE Letter of Approval (LoA) / Extension of Approval (EoA) — Hubballi Campus',
     category: 'eoa',
     committee_id: null,
     academic_year: '2025-26',
@@ -59,7 +59,7 @@ const SEED_DOCUMENTS: SeedData['documents'] = [
   },
   {
     id: '33333333-3333-4333-8333-333333333303',
-    title: 'Karnataka University, Dharwad (KUD) Affiliation Order — BBA',
+    title: 'Karnatak University, Dharwad (KUD) Affiliation Order — BBA',
     category: 'affiliation',
     committee_id: null,
     academic_year: '2025-26',
@@ -194,17 +194,17 @@ const SEED_DOCUMENTS: SeedData['documents'] = [
 export const SEED_DATA: SeedData = {
   siteSettings: {
     institution: {
-      name: 'JAIN College, Hubli',
-      shortName: 'JAIN Hubli BBA',
+      name: 'JAIN College, Hubballi',
+      shortName: 'JAIN Hubballi BBA',
       trustName: 'Jain Group of Institutions',
-      affiliation: 'Karnataka University, Dharwad (KUD)',
+      affiliation: 'Karnatak University, Dharwad (KUD)',
       recognition: 'Approved by AICTE',
       aictePermanentId: 'Not published',
       aisheCode: 'Not published',
-      campusName: 'Hubli Campus',
+      campusName: 'Hubballi Campus',
       address:
-        'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Hubli – 580029',
-      city: 'Hubli',
+        'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Hubballi – 580029',
+      city: 'Hubballi',
       state: 'Karnataka',
       pincode: '580029',
       landline: '+91 836 4850394 / 95',
@@ -219,13 +219,13 @@ export const SEED_DATA: SeedData = {
       antiRaggingPortalUrl: 'https://www.antiragging.in/',
       brochureUrl: '/documents/3550-Jain-college-hubli-brochure-2023-V1.pdf',
       instagramUrl: 'https://instagram.com/jaincollege_hubballi',
-      facebookName: 'Jain Degree College Hubli',
+      facebookName: 'Jain Degree College Hubballi',
     },
     hero: {
       badge: 'Jain Group of Institutions',
-      headline: 'BBA at JAIN College, Hubli',
+      headline: 'BBA at JAIN College, Hubballi',
       highlightText: '',
-      subheadline: 'Three-year BBA affiliated to Karnataka University, Dharwad, and approved by AICTE.',
+      subheadline: 'Three-year BBA affiliated to Karnatak University, Dharwad, and approved by AICTE.',
       primaryCtaLabel: 'Ask about admissions',
       primaryCtaHref: '/admissions#enquiry-form',
       secondaryCtaLabel: 'Download brochure',
@@ -253,7 +253,7 @@ export const SEED_DATA: SeedData = {
           year1: 'Not published',
           year2: 'Not published',
           year3: 'Not published',
-          notes: 'As prescribed by Karnataka University, Dharwad',
+          notes: 'As prescribed by Karnatak University, Dharwad',
         },
         {
           component: 'Value Enhancement & Skill Certification Fee',
@@ -265,7 +265,7 @@ export const SEED_DATA: SeedData = {
       ],
       refundPolicyTitle: 'AICTE / UGC Fee Refund Policy',
       refundPolicySummary:
-        'JAIN College, Hubli strictly adheres to the AICTE Approval Process Handbook (APH 2024–27) and UGC Fee Refund Guidelines for cancellation of admission and refund of fees.',
+        'JAIN College, Hubballi strictly adheres to the AICTE Approval Process Handbook (APH 2024–27) and UGC Fee Refund Guidelines for cancellation of admission and refund of fees.',
       refundSlabs: [
         {
           pointOfTime: '15 days or more before the formally notified last date of admission',
@@ -337,7 +337,7 @@ export const SEED_DATA: SeedData = {
     admissions: {
       academicYear: '2025-26',
       eligibility:
-        'Pass in 10+2 / II PUC (any stream), or 3-year Diploma / 2-year JOC/ITI with NIOS/PU language & subject certificates from a recognised board as per Karnataka University, Dharwad norms. Scholarship for Meritorious Students available as per institutional norms.',
+        'Pass in 10+2 / II PUC (any stream), or 3-year Diploma / 2-year JOC/ITI with NIOS/PU language & subject certificates from a recognised board as per Karnatak University, Dharwad norms. Scholarship for Meritorious Students available as per institutional norms.',
       duration: '3 Years (6 Semesters) Full-Time Undergraduate Degree',
       mediumOfInstruction: 'English',
       partILanguages: ['English', 'Kannada', 'Hindi', 'Additional English'],
@@ -382,13 +382,13 @@ export const SEED_DATA: SeedData = {
         },
       ],
       academicCalendarNote:
-        'Academic dates follow Karnataka University, Dharwad semester notifications.',
+        'Academic dates follow Karnatak University, Dharwad semester notifications.',
     },
     disclosure_meta: {
       lastUpdated: '2026-12-18',
       aicteApprovalStatus: 'Approved by AICTE — EoA PDF Not published',
       eoaYear: '2025-26',
-      kudAffiliationStatus: 'Affiliated to Karnataka University, Dharwad (KUD)',
+      kudAffiliationStatus: 'Affiliated to Karnatak University, Dharwad (KUD)',
       sections: [
         {
           sectionNumber: 1,
@@ -396,11 +396,11 @@ export const SEED_DATA: SeedData = {
           summary: 'Official institutional identity and campus coordinates.',
           status: 'verified',
           details: [
-            { label: 'Institution Name', value: 'JAIN College, Hubli' },
+            { label: 'Institution Name', value: 'JAIN College, Hubballi' },
             {
               label: 'Campus Address',
               value:
-                'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Hubli – 580029, Karnataka',
+                'Suvidha Plaza, CTS No. 2927/A-6, Bailappanavar Nagar, Behind KIMS, Hubballi – 580029, Karnataka',
             },
             { label: 'Phone / Landline', value: '+91 836 4850394 / 95 | 8884426235' },
             { label: 'Official Email', value: 'info.hbl@jaincollege.ac.in' },
@@ -423,8 +423,8 @@ export const SEED_DATA: SeedData = {
           summary: 'Head of Institution details for AICTE statutory records.',
           status: 'verified',
           details: [
-            { label: 'Director and Principal', value: 'Dr. Maya Kulhalli ((PhD), MPhil, MBA, KSET, MCom, PGDFM)' },
-            { label: 'Professor', value: 'Dr. Tanuja B ((PhD), MCom, MBA)' },
+            { label: 'Director and Principal', value: 'Dr. Maya Kulhalli, PhD, MPhil, MBA, KSET, MCom, PGDFM' },
+            { label: 'Professor', value: 'Dr. Tanuja B, PhD, MCom, MBA' },
             { label: 'Contact', value: '+91 836 4850394 / 95 | info.hbl@jaincollege.ac.in' },
           ],
         },
@@ -434,7 +434,7 @@ export const SEED_DATA: SeedData = {
           summary: 'State public university affiliation for the 3-Year BBA degree.',
           status: 'verified',
           details: [
-            { label: 'Affiliating University', value: 'Karnataka University, Dharwad (KUD)' },
+            { label: 'Affiliating University', value: 'Karnatak University, Dharwad (KUD)' },
             { label: 'Affiliation Order PDF', value: 'Not published' },
           ],
         },
@@ -454,7 +454,7 @@ export const SEED_DATA: SeedData = {
         {
           sectionNumber: 6,
           title: 'Programmes Approved by AICTE',
-          summary: 'Dedicated undergraduate management programme offered at Hubli campus.',
+          summary: 'Dedicated undergraduate management programme offered at Hubballi campus.',
           status: 'editable_via_admin',
           details: [
             { label: 'Programme Name', value: 'Bachelor of Business Administration (BBA)' },
@@ -580,10 +580,10 @@ export const SEED_DATA: SeedData = {
         {
           sectionNumber: 17,
           title: 'LoA & Subsequent EoA Till Current Academic Year',
-          summary: 'AICTE Letter of Approval and year-wise Extension of Approval letters for Hubli campus.',
+          summary: 'AICTE Letter of Approval and year-wise Extension of Approval letters for Hubballi campus.',
           status: 'pending_upload',
           details: [
-            { label: 'Hubli Campus LoA / EoA PDFs', value: 'Not published' },
+            { label: 'Hubballi Campus LoA / EoA PDFs', value: 'Not published' },
           ],
         },
         {
@@ -602,19 +602,19 @@ export const SEED_DATA: SeedData = {
     },
     about_content: {
       overview:
-        'JAIN College, Hubli offers a three-year BBA in Hubli. The college is part of the Jain Group of Institutions and is affiliated to Karnataka University, Dharwad.',
+        'JAIN College, Hubballi offers a three-year BBA in Hubballi. The college is part of the Jain Group of Institutions and is affiliated to Karnatak University, Dharwad.',
       jgiLegacy:
-        'Dr. Chenraj Roychand founded the Jain Group of Institutions. Its Hubli college offers undergraduate management education.',
+        'Dr. Chenraj Roychand founded the Jain Group of Institutions. Its Hubballi college offers undergraduate management education.',
       vision:
         'To foster human development through excellence in quality management education, entrepreneurship, and ethical leadership.',
       mission: [
-        'Deliver industry-relevant BBA education aligned with Karnataka University, Dharwad and AICTE standards.',
+        'Deliver industry-relevant BBA education aligned with Karnatak University, Dharwad and AICTE standards.',
         'Integrate Value Enhancement Programmes, live projects, and corporate mentoring into every semester.',
         'Cultivate analytical thinking, communication excellence, and entrepreneurial confidence among students of North Karnataka.',
         'Promote inclusivity, community engagement through NSS, and transparent institutional governance.',
       ],
       campusProfile:
-        'Located at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS the BBA campus offers ICT-enabled classrooms, a management library, a computing lab, seminar halls, and easy connectivity across Hubli-Dharwad.',
+        'Located at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS the BBA campus offers ICT-enabled classrooms, a management library, a computing lab, seminar halls, and easy connectivity across Hubballi-Dharwad.',
       leadershipMessages: [
         {
           id: 'chairman',
@@ -625,24 +625,24 @@ export const SEED_DATA: SeedData = {
           quote:
             'Education must ignite entrepreneurship, character, and the confidence to create lasting value for society.',
           message:
-            'At Jain Group of Institutions, our commitment has always been to nurture young minds beyond textbooks. JAIN College, Hubli extends this vision to North Karnataka by equipping BBA graduates with strong business fundamentals, practical exposure, and ethical leadership.',
+            'At Jain Group of Institutions, our commitment has always been to nurture young minds beyond textbooks. JAIN College, Hubballi extends this vision to North Karnataka by equipping BBA graduates with strong business fundamentals, practical exposure, and ethical leadership.',
         },
         {
           id: 'principal',
           name: 'Dr. Maya Kulhalli',
           role: 'Director and Principal',
-          organization: 'JAIN College, Hubli',
+          organization: 'JAIN College, Hubballi',
           photoUrl: '/images/faculty/maya-kulhalli.jpg',
           quote:
             'While educating the minds of our youth, we must never forget to educate their hearts.',
           message:
-            'Every student who enters JAIN College, Hubli is mentored to discover their academic, co-curricular, and leadership potential. Through disciplined pedagogy, management fests, NSS outreach, and personal faculty guidance, we prepare confident graduates ready for corporate careers and higher studies.',
+            'Every student who enters JAIN College, Hubballi is mentored to discover their academic, co-curricular, and leadership potential. Through disciplined pedagogy, management fests, NSS outreach, and personal faculty guidance, we prepare confident graduates ready for corporate careers and higher studies.',
         },
         {
           id: 'hod-bba',
           name: 'Dr. Tanuja B',
           role: 'Professor',
-          organization: 'JAIN College, Hubli',
+          organization: 'JAIN College, Hubballi',
           photoUrl: '/images/faculty/tanuja-b.jpg',
           quote:
             'We build self-confidence, business acumen, and practical decision-making in every BBA student.',
@@ -671,9 +671,9 @@ export const SEED_DATA: SeedData = {
     },
     bba_content: {
       programName: 'Bachelor of Business Administration (BBA)',
-      degreeAwarded: 'BBA (Affiliated to Karnataka University, Dharwad)',
+      degreeAwarded: 'BBA (Affiliated to Karnatak University, Dharwad)',
       duration: '3 Years (6 Semesters)',
-      affiliatingUniversity: 'Karnataka University, Dharwad (KUD)',
+      affiliatingUniversity: 'Karnatak University, Dharwad (KUD)',
       overview:
         'The BBA covers management, finance, marketing, human resources, economics and business law over six semesters. Students also take part in Value Enhancement Programmes, management activities, industrial visits and an industry internship.',
       hodVideoUrl: '',
@@ -721,13 +721,13 @@ export const SEED_DATA: SeedData = {
         },
       ],
       assessmentStructure:
-        'Evaluated through Karnataka University, Dharwad (KUD) end-semester examinations combined with continuous internal assessment (tests, case presentations, assignments, seminars, and project viva-voce).',
+        'Evaluated through Karnatak University, Dharwad (KUD) end-semester examinations combined with continuous internal assessment (tests, case presentations, assignments, seminars, and project viva-voce).',
     },
     placements_content: {
       cellOverview:
-        'The Placement & Career Guidance Cell at JAIN College, Hubli prepares BBA students for corporate careers through structured aptitude training, Soft Skills workshops, industry expert sessions such as the Motilal Oswal New Age Investment workshop, and campus recruitment drives including Connect to Career 2024–25.',
+        'The Placement & Career Guidance Cell at JAIN College, Hubballi prepares BBA students for corporate careers through structured aptitude training, Soft Skills workshops, industry expert sessions such as the Motilal Oswal New Age Investment workshop, and campus recruitment drives including Connect to Career 2024–25.',
       internshipSupport:
-        'Every BBA student is mentored through a Mandatory Industry Internship, Industrial Visits, and financial-market workshops (including Motilal Oswal investment sessions) across Hubli-Dharwad and Bengaluru enterprises.',
+        'Every BBA student is mentored through a Mandatory Industry Internship, Industrial Visits, and financial-market workshops (including Motilal Oswal investment sessions) across Hubballi-Dharwad and Bengaluru enterprises.',
       connectToCareersHighlight:
         'Our flagship Connect to Career 2024–25 placement drive brings corporate recruiters and hiring panels directly to the campus, giving final-year BBA students live interview experience, recruiter feedback, and direct hiring opportunities.',
       testimonials: [],
@@ -738,7 +738,7 @@ export const SEED_DATA: SeedData = {
       id: '44444444-4444-4444-8444-444444444401',
       name: 'Dr. Maya Kulhalli',
       designation: 'Director and Principal',
-      qualification: '(PhD), MPhil, MBA (Finance), KSET, MCom, PGDFM',
+      qualification: 'PhD, MPhil, MBA Finance, KSET, MCom, PGDFM',
       specialization: 'Management, Accounting & Finance',
       experience_years: 17,
       joining_date: '2009-06',
@@ -754,7 +754,7 @@ export const SEED_DATA: SeedData = {
       id: '44444444-4444-4444-8444-444444444402',
       name: 'Dr. Tanuja B',
       designation: 'Professor',
-      qualification: '(PhD), MCom, MBA (Finance & Marketing)',
+      qualification: 'PhD, MCom, MBA Finance & Marketing',
       specialization: 'Marketing, Retail & Entrepreneurship',
       experience_years: 24,
       joining_date: '2011',
@@ -770,7 +770,7 @@ export const SEED_DATA: SeedData = {
       id: '44444444-4444-4444-8444-444444444403',
       name: 'Mr. Ravikumar S. Shivapuji',
       designation: 'Assistant Professor',
-      qualification: 'MBA (HR), BBA (Marketing & Finance)',
+      qualification: 'MBA HR, BBA Marketing & Finance',
       specialization: 'Human Resource Management & Organisational Behaviour',
       experience_years: 14,
       joining_date: '2015',
@@ -786,7 +786,7 @@ export const SEED_DATA: SeedData = {
       id: '44444444-4444-4444-8444-444444444404',
       name: 'Mr. Rajashekhar Beedimani',
       designation: 'Assistant Professor',
-      qualification: 'UGC-NET, MBA (HR & Marketing), BE (Mechanical)',
+      qualification: 'UGC-NET, MBA HR & Marketing, BE Mechanical',
       specialization: 'Retailing, International Business & Operations',
       experience_years: 16,
       joining_date: '2017',
@@ -802,7 +802,7 @@ export const SEED_DATA: SeedData = {
       id: '44444444-4444-4444-8444-444444444405',
       name: 'Mrs. Madhumati Shettar',
       designation: 'Assistant Professor',
-      qualification: 'MPhil, MA (Economics)',
+      qualification: 'MPhil, MA Economics',
       specialization: 'Managerial & Business Economics',
       experience_years: 16,
       joining_date: '2019',
@@ -834,7 +834,7 @@ export const SEED_DATA: SeedData = {
       id: '44444444-4444-4444-8444-444444444407',
       name: 'Mr. Sachinkumar Sarangamath',
       designation: 'Assistant Professor',
-      qualification: 'MCom (Accounts & Taxation)',
+      qualification: 'MCom Accounts & Taxation',
       specialization: 'Business Statistics, Project Management & Capital Markets',
       experience_years: 3,
       joining_date: '2021',
@@ -882,7 +882,7 @@ export const SEED_DATA: SeedData = {
       id: '44444444-4444-4444-8444-444444444410',
       name: 'Dr. Shilpa Patil',
       designation: 'Assistant Professor',
-      qualification: 'PhD (Education), MEd, MA (English), BEd',
+      qualification: 'PhD Education, MEd, MA English, BEd',
       specialization: 'English & Business Communication',
       experience_years: 8,
       joining_date: '2022',
@@ -902,7 +902,7 @@ export const SEED_DATA: SeedData = {
       name: 'Anti-Ragging Committee & Squad',
       short_name: 'Anti-Ragging',
       description:
-        'Constituted in strict compliance with UGC / AICTE Regulations on Curbing the Menace of Ragging in Higher Educational Institutions. JAIN College, Hubli maintains a zero-tolerance policy towards ragging on and off campus.',
+        'Constituted in strict compliance with UGC / AICTE Regulations on Curbing the Menace of Ragging in Higher Educational Institutions. JAIN College, Hubballi maintains a zero-tolerance policy towards ragging on and off campus.',
       helpline: '1800-180-5522 (24x7 National Anti-Ragging Helpline)',
       ombudsman_info: null,
       nodal_officer: 'Dr. Maya Kulhalli (Director and Principal)',
@@ -954,7 +954,7 @@ export const SEED_DATA: SeedData = {
         'Established under AICTE (Redressal of Grievance of Students) Regulations to provide a fair, transparent, and time-bound mechanism for resolving academic, administrative, and campus-related grievances.',
       helpline: '+91 836 4850394 / Online Grievance Portal (/grievance)',
       ombudsman_info:
-        'Karnataka University, Dharwad (KUD) Appointed Ombudsman: Contact details have yet to be published',
+        'Karnatak University, Dharwad (KUD) Appointed Ombudsman: Contact details have yet to be published',
       nodal_officer: 'Dr. Maya Kulhalli (Chairperson)',
       nodal_email: 'info.hbl@jaincollege.ac.in',
       nodal_phone: '+91 836 4850394',
@@ -1507,7 +1507,7 @@ export const SEED_DATA: SeedData = {
       category: 'Press & Media',
       event_date: '2026-27',
       description:
-        'Newspaper features and regional press coverage highlighting JAIN College, Hubli BBA achievements, events, and student milestones.',
+        'Newspaper features and regional press coverage highlighting JAIN College, Hubballi BBA achievements, events, and student milestones.',
       cover_image_url: '/images/client/albums/press-clippings-2026-27/photo-1.jpg',
       sort_order: 12,
       is_active: true,
@@ -1526,7 +1526,7 @@ export const SEED_DATA: SeedData = {
       category: 'Placements',
       event_date: '2023',
       description:
-        'Campus recruitment and career readiness drive connecting JAIN College, Hubli BBA students with industry recruiters.',
+        'Campus recruitment and career readiness drive connecting JAIN College, Hubballi BBA students with industry recruiters.',
       cover_image_url:
         '/images/gallery/placement-drive-connect-to-careers-2023/placement-drive-connect-to-careers-2023-1.jpg',
       sort_order: 13,
@@ -1546,7 +1546,7 @@ export const SEED_DATA: SeedData = {
       category: 'Management Fests',
       event_date: '2022',
       description:
-        'Flagship inter-collegiate management and youth fest hosted by JAIN College, Hubli featuring finance, marketing, HR, and best manager rounds.',
+        'Flagship inter-collegiate management and youth fest hosted by JAIN College, Hubballi featuring finance, marketing, HR, and best manager rounds.',
       cover_image_url: '/images/gallery/cavalcade/1.jpg',
       sort_order: 14,
       is_active: true,
@@ -1565,7 +1565,7 @@ export const SEED_DATA: SeedData = {
       category: 'Management Fests',
       event_date: '2023',
       description:
-        'Annual inter-collegiate fest celebrating innovation, business strategy, and student leadership at Hubli campus.',
+        'Annual inter-collegiate fest celebrating innovation, business strategy, and student leadership at Hubballi campus.',
       cover_image_url: '/images/gallery/infinity-9/infinity-9-1.jpg',
       sort_order: 15,
       is_active: true,
@@ -1622,7 +1622,7 @@ export const SEED_DATA: SeedData = {
       category: 'Campus Life',
       event_date: '2023',
       description:
-        'Welcoming new BBA students to the JAIN College, Hubli community through cultural showcases and team-building.',
+        'Welcoming new BBA students to the JAIN College, Hubballi community through cultural showcases and team-building.',
       cover_image_url: '/images/gallery/bba-freshers-meet-prarambh/1.jpg',
       sort_order: 18,
       is_active: true,
@@ -1661,7 +1661,7 @@ export const SEED_DATA: SeedData = {
       category: 'NSS & Outreach',
       event_date: '2023',
       description:
-        'State-award-winning NSS unit at JAIN College, Hubli organising community health camps and social outreach initiatives.',
+        'State-award-winning NSS unit at JAIN College, Hubballi organising community health camps and social outreach initiatives.',
       cover_image_url: '/images/gallery/free-health-camps-by-nss/free-health-camps-by-nss-1.jpg',
       sort_order: 20,
       is_active: true,
@@ -1710,7 +1710,7 @@ export const SEED_DATA: SeedData = {
     },
     {
       id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa05',
-      title: 'JAIN College, Hubli Featured in Regional Press (2026–27)',
+      title: 'JAIN College, Hubballi Featured in Regional Press (2026–27)',
       type: 'achievement',
       date: '2026-09-12',
       summary:

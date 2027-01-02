@@ -8,7 +8,7 @@ import { CampusLocationMap } from '@/components/contact/CampusLocationMap';
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Contact JAIN College, Hubli at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS, Hubli – 580029. View admissions phones, emails, map, and enquiry form.',
+    'Contact JAIN College, Hubballi at Suvidha Plaza, Bailappanavar Nagar, Behind KIMS, Hubballi – 580029. View admissions phones, emails, map, and enquiry form.',
 };
 
 export default async function ContactPage() {

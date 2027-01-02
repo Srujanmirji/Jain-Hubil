@@ -1,4 +1,4 @@
-import { updatePublicContent, updateSiteSettings, updatedDesignation } from '@/lib/college-content';
+import { updatePublicContent, updateSiteSettings, updatedDesignation, withoutBrackets } from '@/lib/college-content';
 import { updateLegacyProgrammes } from '@/data/value-enhancement';
 import { SEED_DATA } from '@/data/seed';
 import {
@@ -95,6 +95,7 @@ export async function getFaculty(): Promise<FacultyMember[]> {
     return updatePublicContent(data as unknown as FacultyMember[]).map((member) => ({
       ...member,
       designation: updatedDesignation(member.name, member.designation),
+      qualification: withoutBrackets(member.qualification),
       is_hod: /\bTanuja B\b/i.test(member.name) ? false : member.is_hod,
     }));
   } catch {

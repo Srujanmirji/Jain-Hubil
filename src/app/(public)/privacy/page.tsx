@@ -5,7 +5,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Website Privacy',
   description:
-    'How JAIN College, Hubli uses information submitted through this website.',
+    'How JAIN College, Hubballi uses information submitted through this website.',
 };
 
 export default function PrivacyPage() {
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         variant="minimal"
         title="Website privacy"
         eyebrow="Policy"
-        description="How JAIN College, Hubli uses information submitted through this website."
+        description="How JAIN College, Hubballi uses information submitted through this website."
       />
       <div className="jgi-wrap jgi-interior-section jgi-prose space-y-8">
         <section>

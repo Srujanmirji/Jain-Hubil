@@ -20,7 +20,7 @@ import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 export const metadata: Metadata = {
   title: 'BBA Placements, Recruiters & Connect to Careers',
   description:
-    'Explore BBA career readiness, Connect to Careers campus drives, published recruiter information, internship support, and alumni stories at JAIN College, Hubli.',
+    'Explore BBA career readiness, Connect to Careers campus drives, published recruiter information, internship support, and alumni stories at JAIN College, Hubballi.',
 };
 
 export default async function PlacementsPage() {
@@ -116,7 +116,7 @@ export default async function PlacementsPage() {
               Recruiters and campus drives
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-jain-muted">
-              Recruiters who have engaged with JAIN College, Hubli BBA students
+              Recruiters who have engaged with JAIN College, Hubballi BBA students
               across IT services, banking, and corporate roles.
             </p>
             {recruiters.length === 0 && (
@@ -174,7 +174,7 @@ export default async function PlacementsPage() {
                 <div className="relative aspect-[16/10] w-full bg-jain-navy">
                   <Image
                     src="/images/client/highlights/recruiters-placements.jpeg"
-                    alt="Corporate recruiters engaging with BBA students during campus placements at JAIN College, Hubli"
+                    alt="Corporate recruiters engaging with BBA students during campus placements at JAIN College, Hubballi"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -190,7 +190,7 @@ export default async function PlacementsPage() {
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
                     Corporate hiring panels and industry experts (including
                     Motilal Oswal investment workshops) regularly visit the
-                    Hubli BBA campus for drives and career mentoring.
+                    Hubballi BBA campus for drives and career mentoring.
                   </p>
                 </figcaption>
               </figure>
@@ -201,7 +201,7 @@ export default async function PlacementsPage() {
                 <div className="relative aspect-[16/10] w-full bg-jain-navy">
                   <Image
                     src="/images/client/highlights/alumni-rushali-doshi.jpg"
-                    alt="JAIN College Hubli alumna Rushali Doshi receiving a national award from Hon. Home Minister Shri Amit Shah"
+                    alt="JAIN College Hubballi alumna Rushali Doshi receiving a national award from Hon. Home Minister Shri Amit Shah"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover object-top"
@@ -216,7 +216,7 @@ export default async function PlacementsPage() {
                     Shah
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Proud JAIN College, Hubli alumna Rushali Doshi receiving a
+                    Proud JAIN College, Hubballi alumna Rushali Doshi receiving a
                     prestigious national award, exemplifying the leadership
                     nurtured on our campus.
                   </p>

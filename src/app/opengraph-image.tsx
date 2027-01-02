@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export const alt = 'JAIN College, Hubli — Bachelor of Business Administration (BBA)';
+export const alt = 'JAIN College, Hubballi — Bachelor of Business Administration (BBA)';
 export const size = {
   width: 1200,
   height: 630,
@@ -124,7 +124,7 @@ export default async function OpenGraphImage() {
                   lineHeight: 1.05,
                 }}
               >
-                JAIN COLLEGE, HUBLI
+                JAIN COLLEGE, HUBBALLI
               </span>
               <span
                 style={{
@@ -153,7 +153,7 @@ export default async function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            Campus · Hubli
+            Campus · Hubballi
           </div>
         </div>
 
@@ -210,7 +210,7 @@ export default async function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            3-Year Full-Time BBA · Affiliated to Karnataka University, Dharwad · Integrated Value Enhancement Programmes
+            3-Year Full-Time BBA · Affiliated to Karnatak University, Dharwad · Integrated Value Enhancement Programmes
           </p>
         </div>
 
