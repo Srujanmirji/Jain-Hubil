@@ -106,8 +106,8 @@ export default async function HomePage() {
           <div className="jgi-c-6" data-gsap-photo>
             <figure className="jgi-editorial-photo">
               <Image
-                src="/images/client/highlights/faculty-team.jpeg"
-                alt="JAIN College, Hubballi BBA faculty team at the campus"
+                src="/images/events/batch-ceremony-2025-26/1.webp"
+                alt="JAIN College, Hubballi students and faculty at the 2025–26 batch ceremony"
                 fill
                 sizes="(max-width: 912px) 100vw, 48vw"
               />
@@ -196,8 +196,8 @@ export default async function HomePage() {
           <div className="jgi-c-7" data-gsap-photo>
             <figure className="jgi-editorial-photo">
               <Image
-                src="/images/client/highlights/recruiters-placements.jpeg"
-                alt="JAIN College, Hubballi BBA students and recruiters at the campus"
+                src="/images/events/batch-ceremony-2025-26/4.webp"
+                alt="JAIN College, Hubballi students in blazers at the 2025–26 batch ceremony"
                 fill
                 sizes="(max-width: 912px) 100vw, 56vw"
               />

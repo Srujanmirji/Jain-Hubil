@@ -173,8 +173,8 @@ export default async function PlacementsPage() {
               <figure className="overflow-hidden border border-jain-blue/15 bg-jain-ice/40 ">
                 <div className="relative aspect-[16/10] w-full bg-jain-navy">
                   <Image
-                    src="/images/client/highlights/recruiters-placements.jpeg"
-                    alt="Corporate recruiters engaging with BBA students during campus placements at JAIN College, Hubballi"
+                    src="/images/events/connect-to-career-2024-25/5.webp"
+                    alt="A student interview at Connect to Career, 2024–25"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"

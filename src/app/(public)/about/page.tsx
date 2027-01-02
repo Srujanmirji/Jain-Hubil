@@ -76,7 +76,7 @@ export default async function AboutPage() {
         shortTitle="About"
         eyebrow="Jain Group of Institutions"
         description="Campus · Affiliated to Karnatak University, Dharwad"
-        imageSrc="/images/client/highlights/campus-group.jpg"
+        imageSrc="/images/hero/college-batch-2025-26.webp"
         imagePosition="center 40%"
         actions={
           <Link href="/bba" className="jgi-button">
@@ -205,8 +205,8 @@ export default async function AboutPage() {
             <Reveal delay={0.1} className="lg:col-span-5">
               <div className="relative aspect-[4/3] overflow-hidden border border-jain-border bg-jain-ice">
                 <Image
-                  src="/images/client/albums/industrial-visit-2024-25/photo-1.jpg"
-                  alt="JAIN College, Hubballi students and staff on an industrial visit"
+                  src="/images/events/fest-awards-2025-26/3.webp"
+                  alt="JAIN College, Hubballi students with a championship trophy at a 2025–26 fest"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"

@@ -13,21 +13,44 @@ import {
 } from 'lucide-react';
 import type { HeroSettings } from '@/types/database';
 
-const CAMPUS_SLIDES = [
+interface HeroSlide {
+  src: string;
+  title: string;
+  focus: string;
+  /** Tall photo: on wide screens it fills the right side instead of being cropped to full width. */
+  isTall?: boolean;
+  /** Pale photo: darkened so the white headline stays readable. */
+  isBright?: boolean;
+}
+
+const CAMPUS_SLIDES: HeroSlide[] = [
   {
-    src: '/images/client/highlights/campus-group.jpg',
-    title: 'BBA students at the JAIN College, Hubballi campus entrance',
-    focus: 'center 42%',
+    src: '/images/hero/college-batch-2025-26.webp',
+    title: 'Students at the JAIN College, Hubballi entrance, 2025–26',
+    focus: 'center 45%',
   },
   {
-    src: '/images/client/albums/infinity-fest-2025-26/photo-3.jpg',
-    title: 'Students presenting at Infinity Management Fest, 2025–26',
-    focus: 'center 55%',
+    src: '/images/hero/nss-state-award.webp',
+    title: 'JAIN College, Hubballi receiving the NSS State Award for 2020–21',
+    focus: '22% 40%',
+    isBright: true,
   },
   {
-    src: '/images/client/highlights/cavalcade-valedictory.jpg',
-    title: 'Cavalcade valedictory at JAIN College, Hubballi',
-    focus: 'center 32%',
+    src: '/images/hero/womens-cricket-2024-25.webp',
+    title: "Women's cricket player from JAIN College, Hubballi on the ground, 2024–25",
+    focus: 'center 30%',
+    isTall: true,
+  },
+  {
+    src: '/images/hero/university-blue-2024-25.webp',
+    title: 'University Blue athlete from JAIN College, Hubballi holding the Karnatak University, Dharwad placard, 2024–25',
+    focus: 'center 12%',
+    isTall: true,
+  },
+  {
+    src: '/images/hero/nss-award.webp',
+    title: 'JAIN College, Hubballi honoured at the Karnatak University, Dharwad NSS awards',
+    focus: 'center 40%',
   },
 ];
 
@@ -43,7 +66,7 @@ export function HeroSection({
   hero: HeroSettings;
   videoSrc?: string;
 }) {
-  const slides =
+  const slides: HeroSlide[] =
     hero.heroImageUrl && !DEFAULT_BANNERS.includes(hero.heroImageUrl)
       ? [
           {
@@ -135,6 +158,8 @@ export function HeroSection({
             alt={slide.title}
             fill
             sizes="100vw"
+            data-bright={slide.isBright || undefined}
+            data-tall={slide.isTall || undefined}
             style={{ ['--hero-focus']: slide.focus } as CSSProperties}
             priority={index === 0}
           />

@@ -147,7 +147,7 @@ export function CampusShowcase({ albums }: { albums: GalleryAlbumWithPhotos[] })
                       >
                         <Image
                           src={imgSrc}
-                          alt={album.title}
+                          alt=""
                           fill
                           priority={idx < 2}
                           sizes="(max-width: 640px) 82vw, (max-width: 1024px) 72vw, 46vw"
