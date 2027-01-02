@@ -124,7 +124,7 @@ export default async function AboutPage() {
             <Reveal delay={0.1} className="lg:col-span-5">
               <div className="relative aspect-[4/3] overflow-hidden border border-jain-border bg-jain-ice">
                 <Image
-                  src="/images/client/albums/neev-bba-orientation-2025-26/photo-1.jpg"
+                  src="/images/events/bba-orientation-2026-27/1.webp"
                   alt="BBA students at JAIN College, Hubballi orientation"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

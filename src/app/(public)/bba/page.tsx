@@ -32,12 +32,12 @@ const GUIDE_LINKS = BBA_SECTIONS.map(([label, href]) => ({ label, href: href.rep
 // College photos for the Skill Development topics, matched by title.
 const SKILL_PHOTOS: Record<string, { src: string; alt: string }> = {
   'AI & Business Analytics + Case Studies': {
-    src: '/images/client/albums/motilal-oswal-investment-2024-25/photo-3.jpg',
-    alt: 'Students watching a presentation in the college seminar hall',
+    src: '/images/events/bia-masterclass-2025-26/1.webp',
+    alt: 'Students at the BIA masterclass on data science and artificial intelligence',
   },
   'Current News Awareness (CNA) & Weekly Management Activities': {
-    src: '/images/client/albums/b-plan-2026-27/photo-2.jpg',
-    alt: 'A student team presenting charts at the B-Plan competition',
+    src: '/images/events/cna-2025-26/1.webp',
+    alt: 'Students presenting on stage at a Current News Awareness session',
   },
   'Entrepreneurial Talks & Industrial Visits': {
     src: '/images/client/albums/industrial-visit-2024-25/photo-3.jpg',

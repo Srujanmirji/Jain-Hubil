@@ -103,12 +103,11 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
     it('paginates albums with Load More, filters by category and opens/closes modal lightbox on photo click and Escape', () => {
       render(<GalleryLightbox albums={SEED_DATA.galleryAlbums} />);
 
-      // Initial paginated view shows first 6 albums and Load More button
+      // Initial paginated view shows the first 12 albums and Load More button
       expect(screen.getByText(/BBA Orientation 2026–27/i)).toBeInTheDocument();
-      const loadMoreBtn = screen.getByRole('button', { name: /Load more albums/i });
-      fireEvent.click(loadMoreBtn);
-      fireEvent.click(screen.getByRole('button', { name: /Load more albums/i }));
-      fireEvent.click(screen.getByRole('button', { name: /Load more albums/i }));
+      for (let more = screen.queryByRole('button', { name: /Load more albums/i }); more; more = screen.queryByRole('button', { name: /Load more albums/i })) {
+        fireEvent.click(more);
+      }
       expect(screen.getByText(/Cavalcade — National-Level Management Fest/i)).toBeInTheDocument();
       expect(screen.getByText(/Community Health Camps by NSS Unit/i)).toBeInTheDocument();
 
@@ -125,7 +124,7 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
 
       expect(screen.getByRole('dialog', { name: /Photo lightbox/i })).toBeInTheDocument();
 
-      // Navigate next photo (first Placements album is Connect to Career 2024-25 with 4 curated photos)
+      // Navigate next photo (the latest Placements album has 4 photos)
       const nextBtn = screen.getByRole('button', { name: /Next photo/i });
       fireEvent.click(nextBtn);
       expect(screen.getByRole('status')).toHaveTextContent('Photo 2 of 4');

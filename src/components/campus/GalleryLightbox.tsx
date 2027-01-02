@@ -15,7 +15,7 @@ interface ActiveLightbox {
   index: number;
 }
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 12;
 
 export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   const categories = useMemo(() => {

@@ -1,5 +1,6 @@
 import { updatePublicContent, updateSiteSettings, updatedDesignation, withCurrentCommittees, withoutBrackets } from '@/lib/college-content';
 import { updateLegacyProgrammes } from '@/data/value-enhancement';
+import { EVENT_ALBUMS, withEventAlbums } from '@/data/event-albums';
 import { withCurrentSemesters } from '@/data/kud-bba-curriculum';
 import { SEED_DATA } from '@/data/seed';
 import {
@@ -260,6 +261,10 @@ export async function getPlacements(): Promise<{
   }
 }
 
+const OLDER_ALBUM_SLUGS = SEED_DATA.galleryAlbums
+  .map(({ slug }) => slug)
+  .filter((slug) => !EVENT_ALBUMS.some((album) => album.slug === slug));
+
 export async function getGalleryAlbums(): Promise<GalleryAlbumWithPhotos[]> {
   if (!isSupabaseConfigured()) {
     return SEED_DATA.galleryAlbums;
@@ -287,10 +292,11 @@ export async function getGalleryAlbums(): Promise<GalleryAlbumWithPhotos[]> {
 
     const photos = (photosRes.error ? [] : photosRes.data ?? []) as GalleryPhoto[];
 
-    return updatePublicContent(albumsRes.data as GalleryAlbum[]).map((album) => ({
+    const stored = updatePublicContent(albumsRes.data as GalleryAlbum[]).map((album) => ({
       ...album,
       photos: updatePublicContent(photos.filter((photo) => photo.album_id === album.id)),
     }));
+    return withEventAlbums(stored, OLDER_ALBUM_SLUGS);
   } catch {
     return SEED_DATA.galleryAlbums;
   }

@@ -1,4 +1,5 @@
 import { COMMITTEES_2026_27 } from './committees-2026-27';
+import { EVENT_ALBUMS } from './event-albums';
 import { KUD_BBA_SEMESTERS } from './kud-bba-curriculum';
 import { CURRENT_VALUE_ENHANCEMENT_PROGRAMMES } from './value-enhancement';
 import type { SeedData } from '@/types/database';
@@ -12,18 +13,6 @@ const COMMITTEE_IDS = {
 } as const;
 
 const ALBUM_IDS = {
-  bbaOrientation2627: '22222222-2222-4222-8222-222222222211',
-  bbaFreshers2627: '22222222-2222-4222-8222-222222222212',
-  bPlan2627: '22222222-2222-4222-8222-222222222213',
-  bashaFusion2627: '22222222-2222-4222-8222-222222222214',
-  sports2627: '22222222-2222-4222-8222-222222222215',
-  neevOrientation2526: '22222222-2222-4222-8222-222222222216',
-  infinityFest2526: '22222222-2222-4222-8222-222222222217',
-  achieversDay2526: '22222222-2222-4222-8222-222222222218',
-  connectToCareer2425: '22222222-2222-4222-8222-222222222219',
-  industrialVisit2425: '22222222-2222-4222-8222-222222222220',
-  motilalOswal2425: '22222222-2222-4222-8222-222222222221',
-  pressClippings2627: '22222222-2222-4222-8222-222222222222',
   prarambh: '22222222-2222-4222-8222-222222222201',
   orientation: '22222222-2222-4222-8222-222222222202',
   cavalcade: '22222222-2222-4222-8222-222222222203',
@@ -1016,234 +1005,7 @@ export const SEED_DATA: SeedData = {
     },
   ],
   galleryAlbums: [
-    {
-      id: ALBUM_IDS.bbaOrientation2627,
-      slug: 'bba-orientation-2026-27',
-      title: 'BBA Orientation 2026–27',
-      category: 'Academics',
-      event_date: '2026-27',
-      description:
-        'Welcoming the 2026–27 BBA batch on campus with orientation sessions, management ice-breakers, and faculty mentoring.',
-      cover_image_url: '/images/client/albums/bba-orientation-2026-27/photo-1.jpg',
-      sort_order: 1,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999110${n}`,
-        album_id: ALBUM_IDS.bbaOrientation2627,
-        image_url: `/images/client/albums/bba-orientation-2026-27/photo-${n}.jpg`,
-        caption: `BBA Orientation 2026–27 — Highlight ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.bbaFreshers2627,
-      slug: 'bba-freshers-2026-27',
-      title: 'BBA Freshers 2026–27',
-      category: 'Campus Life',
-      event_date: '2026-27',
-      description:
-        'Energetic welcome celebration for incoming 2026–27 BBA students featuring talent showcases and student-led management rounds.',
-      cover_image_url: '/images/client/albums/bba-freshers-2026-27/photo-1.jpg',
-      sort_order: 2,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999120${n}`,
-        album_id: ALBUM_IDS.bbaFreshers2627,
-        image_url: `/images/client/albums/bba-freshers-2026-27/photo-${n}.jpg`,
-        caption: `BBA Freshers 2026–27 — Moment ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.bPlan2627,
-      slug: 'b-plan-2026-27',
-      title: 'B-Plan Competition 2026–27',
-      category: 'Industry & EDI',
-      event_date: '2026-27',
-      description:
-        'BBA student teams pitching startup concepts, financial models, and go-to-market strategies in the 2026–27 B-Plan showcase.',
-      cover_image_url: '/images/client/albums/b-plan-2026-27/photo-1.jpg',
-      sort_order: 3,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999130${n}`,
-        album_id: ALBUM_IDS.bPlan2627,
-        image_url: `/images/client/albums/b-plan-2026-27/photo-${n}.jpg`,
-        caption: `B-Plan Competition 2026–27 — Pitch ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.bashaFusion2627,
-      slug: 'basha-fusion-2026-27',
-      title: 'Basha Fusion 2026–27',
-      category: 'Campus Life',
-      event_date: '2026-27',
-      description:
-        'Multilingual cultural and communication showcase celebrating Kannada, Hindi, and English literary expression among BBA students.',
-      cover_image_url: '/images/client/albums/basha-fusion-2026-27/photo-1.jpg',
-      sort_order: 4,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999140${n}`,
-        album_id: ALBUM_IDS.bashaFusion2627,
-        image_url: `/images/client/albums/basha-fusion-2026-27/photo-${n}.jpg`,
-        caption: `Basha Fusion 2026–27 — Highlight ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.sports2627,
-      slug: 'sports-2026-27',
-      title: 'Annual Sports & Athletics 2026–27',
-      category: 'Campus Life',
-      event_date: '2026-27',
-      description:
-        'Inter-class and inter-collegiate sports tournaments promoting teamwork, fitness, and sportsmanship across the BBA campus.',
-      cover_image_url: '/images/client/albums/sports-2026-27/photo-1.jpg',
-      sort_order: 5,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999150${n}`,
-        album_id: ALBUM_IDS.sports2627,
-        image_url: `/images/client/albums/sports-2026-27/photo-${n}.jpg`,
-        caption: `Annual Sports 2026–27 — Highlight ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.neevOrientation2526,
-      slug: 'neev-bba-orientation-2025-26',
-      title: 'Neev — BBA Orientation by Seniors 2025–26',
-      category: 'Academics',
-      event_date: '2025-26',
-      description:
-        'Senior BBA mentors leading the Neev orientation programme to introduce incoming students to campus clubs, fests, and academic life.',
-      cover_image_url: '/images/client/albums/neev-bba-orientation-2025-26/photo-1.jpg',
-      sort_order: 6,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999160${n}`,
-        album_id: ALBUM_IDS.neevOrientation2526,
-        image_url: `/images/client/albums/neev-bba-orientation-2025-26/photo-${n}.jpg`,
-        caption: `Neev BBA Orientation 2025–26 — Photo ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.infinityFest2526,
-      slug: 'infinity-fest-2025-26',
-      title: 'Infinity Management Fest 2025–26',
-      category: 'Management Fests',
-      event_date: '2025-26',
-      description:
-        'Flagship inter-collegiate management and cultural fest Infinity 2025–26 showcasing student leadership, strategy rounds, and stage events.',
-      cover_image_url: '/images/client/albums/infinity-fest-2025-26/photo-1.jpg',
-      sort_order: 7,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999170${n}`,
-        album_id: ALBUM_IDS.infinityFest2526,
-        image_url: `/images/client/albums/infinity-fest-2025-26/photo-${n}.jpg`,
-        caption: `Infinity Management Fest 2025–26 — Highlight ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.achieversDay2526,
-      slug: 'achievers-day-2025-26',
-      title: 'Achievers Day 2025–26',
-      category: 'Campus Life',
-      event_date: '2025-26',
-      description:
-        'Celebrating academic toppers, best managers, sports champions, and NSS volunteers at the annual Achievers Day ceremony.',
-      cover_image_url: '/images/client/albums/achievers-day-2025-26/photo-1.jpg',
-      sort_order: 8,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999180${n}`,
-        album_id: ALBUM_IDS.achieversDay2526,
-        image_url: `/images/client/albums/achievers-day-2025-26/photo-${n}.jpg`,
-        caption: `Achievers Day 2025–26 — Recognition ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.connectToCareer2425,
-      slug: 'connect-to-career-2024-25',
-      title: 'Connect to Career 2024–25 — Campus Placement Drive',
-      category: 'Placements',
-      event_date: '2024-25',
-      description:
-        'Annual Connect to Career placement drive on campus bringing recruiters and hiring panels directly to BBA graduates.',
-      cover_image_url: '/images/client/albums/connect-to-career-2024-25/photo-1.jpg',
-      sort_order: 9,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999190${n}`,
-        album_id: ALBUM_IDS.connectToCareer2425,
-        image_url: `/images/client/albums/connect-to-career-2024-25/photo-${n}.jpg`,
-        caption: `Connect to Career 2024–25 — Placement Highlight ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.industrialVisit2425,
-      slug: 'industrial-visit-2024-25',
-      title: 'BBA Industrial Visit 2024–25',
-      category: 'Industry & EDI',
-      event_date: '2024-25',
-      description:
-        'Experiential industrial exposure giving BBA students first-hand insight into manufacturing, supply chain, and corporate operations.',
-      cover_image_url: '/images/client/albums/industrial-visit-2024-25/photo-1.jpg',
-      sort_order: 10,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999200${n}`,
-        album_id: ALBUM_IDS.industrialVisit2425,
-        image_url: `/images/client/albums/industrial-visit-2024-25/photo-${n}.jpg`,
-        caption: `BBA Industrial Visit 2024–25 — Photo ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.motilalOswal2425,
-      slug: 'motilal-oswal-investment-2024-25',
-      title: 'New Age Investment Session — Motilal Oswal 2024–25',
-      category: 'Industry & EDI',
-      event_date: '2024-25',
-      description:
-        'Capital markets and wealth-management workshop conducted with Motilal Oswal experts for BBA students.',
-      cover_image_url: '/images/client/albums/motilal-oswal-investment-2024-25/photo-1.jpg',
-      sort_order: 11,
-      is_active: true,
-      photos: [1, 2, 3].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999210${n}`,
-        album_id: ALBUM_IDS.motilalOswal2425,
-        image_url: `/images/client/albums/motilal-oswal-investment-2024-25/photo-${n}.jpg`,
-        caption: `Motilal Oswal Investment Session 2024–25 — Photo ${n}`,
-        sort_order: n,
-      })),
-    },
-    {
-      id: ALBUM_IDS.pressClippings2627,
-      slug: 'press-clippings-2026-27',
-      title: 'Press & Media Clippings 2026–27',
-      category: 'Press & Media',
-      event_date: '2026-27',
-      description:
-        'Newspaper features and regional press coverage highlighting JAIN College, Hubballi BBA achievements, events, and student milestones.',
-      cover_image_url: '/images/client/albums/press-clippings-2026-27/photo-1.jpg',
-      sort_order: 12,
-      is_active: true,
-      photos: [1, 2, 3, 4].map((n) => ({
-        id: `99999999-9999-4999-8999-99999999220${n}`,
-        album_id: ALBUM_IDS.pressClippings2627,
-        image_url: `/images/client/albums/press-clippings-2026-27/photo-${n}.jpg`,
-        caption: `Press & Media Clipping 2026–27 — Feature ${n}`,
-        sort_order: n,
-      })),
-    },
+    ...EVENT_ALBUMS,
     {
       id: ALBUM_IDS.placementDrive,
       slug: 'placement-drive-connect-to-careers-2023',
@@ -1254,7 +1016,7 @@ export const SEED_DATA: SeedData = {
         'Campus recruitment and career readiness drive connecting JAIN College, Hubballi BBA students with industry recruiters.',
       cover_image_url:
         '/images/gallery/placement-drive-connect-to-careers-2023/placement-drive-connect-to-careers-2023-1.jpg',
-      sort_order: 13,
+      sort_order: 101,
       is_active: true,
       photos: [1, 2, 3, 4, 5, 6].map((n) => ({
         id: `99999999-9999-4999-8999-99999999010${n}`,
@@ -1273,7 +1035,7 @@ export const SEED_DATA: SeedData = {
       description:
         'Flagship inter-collegiate management and youth fest hosted by JAIN College, Hubballi featuring finance, marketing, HR, and best manager rounds.',
       cover_image_url: '/images/gallery/cavalcade/1.jpg',
-      sort_order: 14,
+      sort_order: 102,
       is_active: true,
       photos: [1, 2, 3, 6, 9, 12].map((fileNum, idx) => ({
         id: `99999999-9999-4999-8999-99999999020${idx + 1}`,
@@ -1292,7 +1054,7 @@ export const SEED_DATA: SeedData = {
       description:
         'Annual inter-collegiate fest celebrating innovation, business strategy, and student leadership at Hubballi campus.',
       cover_image_url: '/images/gallery/infinity-9/infinity-9-1.jpg',
-      sort_order: 15,
+      sort_order: 103,
       is_active: true,
       photos: [1, 2, 3, 4, 5, 6].map((n) => ({
         id: `99999999-9999-4999-8999-99999999030${n}`,
@@ -1311,7 +1073,7 @@ export const SEED_DATA: SeedData = {
       description:
         'Induction and orientation sessions welcoming incoming BBA cohorts with goal-setting, time management, and corporate readiness talks.',
       cover_image_url: '/images/gallery/bba-orientation-program/1.jpg',
-      sort_order: 16,
+      sort_order: 104,
       is_active: true,
       photos: [1, 2, 3, 4, 5].map((n) => ({
         id: `99999999-9999-4999-8999-99999999040${n}`,
@@ -1330,7 +1092,7 @@ export const SEED_DATA: SeedData = {
       description:
         'Interactive leadership and entrepreneurship talks connecting BBA students with founders and management practitioners.',
       cover_image_url: '/images/gallery/entrepreneurial-talks/1.jpg',
-      sort_order: 17,
+      sort_order: 105,
       is_active: true,
       photos: [1, 2, 3, 4].map((n) => ({
         id: `99999999-9999-4999-8999-99999999050${n}`,
@@ -1349,7 +1111,7 @@ export const SEED_DATA: SeedData = {
       description:
         'Welcoming new BBA students to the JAIN College, Hubballi community through cultural showcases and team-building.',
       cover_image_url: '/images/gallery/bba-freshers-meet-prarambh/1.jpg',
-      sort_order: 18,
+      sort_order: 106,
       is_active: true,
       photos: [1, 2, 3, 4, 5, 6].map((n) => ({
         id: `99999999-9999-4999-8999-99999999060${n}`,
@@ -1369,7 +1131,7 @@ export const SEED_DATA: SeedData = {
         'Student-led BBA welcome celebration featuring talent rounds, leadership ice-breakers, and cultural performances.',
       cover_image_url:
         '/images/gallery/novato-fiesta-bba-freshers-2022/novato-fiesta-bba-freshers-2022-1.jpg',
-      sort_order: 19,
+      sort_order: 107,
       is_active: true,
       photos: [1, 2, 3, 4, 5].map((n) => ({
         id: `99999999-9999-4999-8999-99999999070${n}`,
@@ -1388,7 +1150,7 @@ export const SEED_DATA: SeedData = {
       description:
         'State-award-winning NSS unit at JAIN College, Hubballi organising community health camps and social outreach initiatives.',
       cover_image_url: '/images/gallery/free-health-camps-by-nss/free-health-camps-by-nss-1.jpg',
-      sort_order: 20,
+      sort_order: 108,
       is_active: true,
       photos: [1, 2, 3, 4, 5, 6].map((n) => ({
         id: `99999999-9999-4999-8999-99999999080${n}`,
