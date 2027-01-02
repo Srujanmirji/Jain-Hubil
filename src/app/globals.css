@@ -713,14 +713,6 @@ html.focus-highlight *:focus-visible {
   animation: jgi-settle 1800ms var(--ease-out) both, jgi-appear 600ms ease both;
 }
 .jgi-hero-photo img[data-bright] { filter: saturate(0.95) brightness(0.62); }
-/* Tall photos keep the whole person in view beside the headline. */
-@media (min-width: 57rem) {
-  .jgi-hero-photo img[data-tall] {
-    inset: 0 0 0 auto !important;
-    width: 46% !important;
-    mask-image: linear-gradient(90deg, transparent, #000 22%);
-  }
-}
 .jgi-hero-photo::after {
   content: "";
   position: absolute;

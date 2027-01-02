@@ -79,8 +79,8 @@ export default async function CampusLifePage() {
         shortTitle="Campus life"
         eyebrow="Campus Life"
         description="A vibrant campus experience that goes beyond the classroom at our campus."
-        imageSrc="/images/client/albums/sports-2026-27/photo-1.jpg"
-        imagePosition="center 38%"
+        imageSrc="/images/events/sports-2026-27/5.webp"
+        imagePosition="center 55%"
         actions={
           <a className="jgi-button" href="#gallery">
             <span>Explore campus life</span>

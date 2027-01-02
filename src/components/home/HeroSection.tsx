@@ -10,8 +10,6 @@ interface HeroSlide {
   src: string;
   title: string;
   focus: string;
-  /** Tall photo: on wide screens it fills the right side instead of being cropped to full width. */
-  isTall?: boolean;
   /** Pale photo: darkened so the white headline stays readable. */
   isBright?: boolean;
 }
@@ -31,24 +29,12 @@ const CAMPUS_SLIDES: HeroSlide[] = [
   {
     src: '/images/hero/womens-cricket-2024-25.webp',
     title: "Women's cricket player from JAIN College, Hubballi on the ground, 2024–25",
-    focus: 'center 30%',
-    isTall: true,
-  },
-  {
-    src: '/images/hero/university-blue-2024-25.webp',
-    title: 'University Blue athlete from JAIN College, Hubballi holding the Karnatak University, Dharwad placard, 2024–25',
-    focus: 'center 3%',
-    isTall: true,
+    focus: 'center 21%',
   },
   {
     src: '/images/hero/nss-award.webp',
     title: 'JAIN College, Hubballi honoured at the Karnatak University, Dharwad NSS awards',
     focus: 'center 22%',
-  },
-  {
-    src: '/images/hero/college-batch-2025-26.webp',
-    title: 'Students at the JAIN College, Hubballi entrance, 2025–26',
-    focus: 'center 45%',
   },
 ];
 
@@ -107,7 +93,6 @@ export function HeroSection({ hero }: { hero: HeroSettings }) {
           fill
           sizes="100vw"
           data-bright={slide.isBright || undefined}
-          data-tall={slide.isTall || undefined}
           style={{ ['--hero-focus']: slide.focus } as CSSProperties}
           priority={index === 0}
         />

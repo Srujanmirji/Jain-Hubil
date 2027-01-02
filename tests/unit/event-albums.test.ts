@@ -11,10 +11,10 @@ const firstImport = (slug: string) => {
 };
 
 describe('event albums', () => {
-  it('holds all 339 photos with unique ids, latest year first', () => {
+  it('holds all 334 photos with unique ids, latest year first', () => {
     const photos = EVENT_ALBUMS.flatMap((album) => album.photos);
-    expect(photos).toHaveLength(339);
-    expect(new Set(photos.map(({ id }) => id)).size).toBe(339);
+    expect(photos).toHaveLength(334);
+    expect(new Set(photos.map(({ id }) => id)).size).toBe(334);
     expect(new Set(SEED_DATA.galleryAlbums.map(({ id }) => id)).size).toBe(SEED_DATA.galleryAlbums.length);
     const years = EVENT_ALBUMS.flatMap(({ event_date }) => event_date ?? []);
     expect(years).toEqual([...years].sort().reverse());

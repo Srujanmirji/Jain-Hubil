@@ -75,7 +75,7 @@ export default async function BbaPage() {
         title="BBA programme"
         eyebrow={bba.programName}
         description={`${bba.duration} · ${institution.affiliation}`}
-        imageSrc="/images/events/bba-freshers-2026-27/1.webp"
+        imageSrc="/images/events/bba-freshers-2026-27/4.webp"
         imagePosition="center 50%"
         actions={
           <>
