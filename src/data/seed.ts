@@ -475,7 +475,7 @@ export const SEED_DATA: SeedData = {
           summary: 'Academic credentials and administrative leadership of the campus.',
           status: 'verified',
           details: [
-            { label: 'Principal and Director', value: 'Dr. Maya Kulhalli — 17+ Years Academic & Leadership Experience' },
+            { label: 'Principal and Director', value: 'Dr. Maya Kulhalli — 23+ Years Academic & Leadership Experience' },
             { label: 'Detailed CV', value: 'Available on Faculty page (/documents/maya-kulhalli.pdf)' },
           ],
         },
@@ -735,7 +735,7 @@ export const SEED_DATA: SeedData = {
       designation: 'Principal and Director',
       qualification: 'PhD, MPhil, MBA Finance, KSET, MCom, PGDFM',
       specialization: 'Management, Accounting & Finance',
-      experience_years: 17,
+      experience_years: 23,
       joining_date: '2009-06',
       aicte_id: 'Not published',
       email: 'mayakulhalli@gmail.com',

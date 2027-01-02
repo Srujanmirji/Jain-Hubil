@@ -77,7 +77,7 @@ export default async function BbaPage() {
         eyebrow={bba.programName}
         heroStat={{ value: '03', label: 'YEARS' }}
         description={`${bba.duration} · ${institution.affiliation}`}
-        imageSrc="/images/client/albums/infinity-fest-2025-26/photo-3.jpg"
+        imageSrc="/images/events/bba-orientation-2026-27/3.webp"
         imagePosition="center 40%"
         actions={
           <Link className="jgi-button" href="/admissions">

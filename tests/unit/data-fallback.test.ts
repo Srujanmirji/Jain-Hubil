@@ -151,9 +151,9 @@ describe('resilient data layer fallback', () => {
     expect(maya.name).toBe('Mrs. Maya Kulhalli');
   });
 
-  it('formats verified experience separately and labels legacy totals', () => {
+  it('formats verified experience separately and shows years without a total label', () => {
     const member = SEED_DATA.faculty[0];
-    expect(formatFacultyExperience(member)).toBe('17 years total, breakdown not published');
+    expect(formatFacultyExperience(member)).toBe('23 years, breakdown not published');
     expect(formatFacultyExperience({
       ...member,
       corporate_experience_years: 7,

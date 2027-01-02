@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SEED_DATA } from '@/data/seed';
-import { updatePublicContent, updateSiteSettings, withoutBrackets } from '@/lib/college-content';
+import { updatePublicContent, updatedExperience, updateSiteSettings, withoutBrackets } from '@/lib/college-content';
 
 describe('college names and qualifications', () => {
   it('renames Hubli and Karnataka University in database text', () => {
@@ -40,5 +40,11 @@ describe('college names and qualifications', () => {
       'Dr. Tanuja B, PhD, MCom, MBA',
       'Dr. Maya Kulhalli (Principal and Director)',
     ]);
+  });
+
+  it('updates the old stored years for Dr. Maya Kulhalli only', () => {
+    expect(updatedExperience('Dr. Maya Kulhalli', 17)).toBe(23);
+    expect(updatedExperience('Dr. Maya Kulhalli', 24)).toBe(24);
+    expect(updatedExperience('Dr. Tanuja B', 17)).toBe(17);
   });
 });

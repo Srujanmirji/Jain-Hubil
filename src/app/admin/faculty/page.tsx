@@ -345,7 +345,7 @@ export default function AdminFacultyPage() {
               </label>
             </div>
             <div>
-              <label className={LABEL_CLASS}>Legacy total experience (years)
+              <label className={LABEL_CLASS}>Experience (years)
                 <input
                   type="number"
                   step="0.5"

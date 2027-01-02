@@ -1,4 +1,4 @@
-import { updatePublicContent, updateSiteSettings, updatedDesignation, withCurrentCommittees, withoutBrackets } from '@/lib/college-content';
+import { updatePublicContent, updateSiteSettings, updatedDesignation, updatedExperience, withCurrentCommittees, withoutBrackets } from '@/lib/college-content';
 import { updateLegacyProgrammes } from '@/data/value-enhancement';
 import { EVENT_ALBUMS, withEventAlbums } from '@/data/event-albums';
 import { withCurrentSemesters } from '@/data/kud-bba-curriculum';
@@ -98,6 +98,7 @@ export async function getFaculty(): Promise<FacultyMember[]> {
       ...member,
       designation: updatedDesignation(member.name, member.designation),
       qualification: withoutBrackets(member.qualification),
+      experience_years: updatedExperience(member.name, member.experience_years),
       is_hod: /\bTanuja B\b/i.test(member.name) ? false : member.is_hod,
     }));
   } catch {

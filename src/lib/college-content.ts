@@ -53,6 +53,11 @@ export function updatedDesignation(name: string, designation: string): string {
   return designation;
 }
 
+// The stored record still has the old figure; any later staff edit is kept.
+export function updatedExperience(name: string, years: number | null): number | null {
+  return isMaya(name) && years === 17 ? 23 : years;
+}
+
 // The About page only: the BBA page still shows Dr. Tanuja B's introduction.
 export function aboutLeadershipMessages(
   messages: AboutContentSettings['leadershipMessages'],
@@ -102,7 +107,7 @@ export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
       .map((detail) => ({
         ...detail,
         label: updatedDesignation(detail.value, detail.label),
-        value: withoutDegreeBrackets(detail.value),
+        value: withoutDegreeBrackets(detail.value).replace('Dr. Maya Kulhalli — 17+ Years', 'Dr. Maya Kulhalli — 23+ Years'),
       })),
   }));
   return updated;

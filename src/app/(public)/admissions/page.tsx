@@ -51,8 +51,8 @@ export default async function AdmissionsPage() {
         title="BBA admissions"
         eyebrow="Admissions & Fees"
         description={admissions.duration}
-        imageSrc="/images/client/albums/bba-orientation-2026-27/photo-1.jpg"
-        imageAlt="BBA students during orientation at JAIN College, Hubballi"
+        imageSrc="/images/events/basha-fusion-2026-27/4.webp"
+        imageAlt="Students at the Basha Fusion event at JAIN College, Hubballi, 2026–27"
         imagePosition="center 35%"
         actions={
           <>
