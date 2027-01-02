@@ -390,7 +390,7 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(rows()).toBe(0);
     });
 
-    it('renders Committees page and switches between all 5 statutory cells with Anti-Ragging helpline', async () => {
+    it('renders Committees page and switches between all statutory cells with Anti-Ragging helpline', async () => {
       const ui = await CommitteesPage();
       render(ui);
 
@@ -400,10 +400,10 @@ describe('Task 6: Grievance API, Enquiry API & AICTE Compliance Hub', () => {
       expect(screen.getAllByText(/1800-180-5522/).length).toBeGreaterThan(0);
 
       const tabs = screen.getAllByRole('tab');
-      expect(tabs).toHaveLength(5);
+      expect(tabs).toHaveLength(9);
 
       fireEvent.click(tabs[1]);
-      expect(screen.getByText(/Karnatak University, Dharwad \(KUD\) Appointed Ombudsman/i)).toBeInTheDocument();
+      expect(screen.getByText(/Mr\. C\. B\. Hulagur, 9945609836/)).toBeInTheDocument();
     });
 
     it('renders Grievance page and GrievancePortal with anonymous toggle and ticket tracker', async () => {

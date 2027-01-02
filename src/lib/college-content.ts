@@ -1,5 +1,7 @@
+import { COMMITTEES_2026_27 } from '@/data/committees-2026-27';
 import { SEED_DATA } from '@/data/seed';
-import type { AboutContentSettings, SiteSettingsMap } from '@/types/database';
+import { publishedText } from '@/lib/published-text';
+import type { AboutContentSettings, CommitteeWithMembers, SiteSettingsMap } from '@/types/database';
 
 const isMaya = (name: string) => /\bMaya Kulhalli\b/i.test(name);
 const isTanuja = (name: string) => /\bTanuja B\b/i.test(name);
@@ -104,4 +106,24 @@ export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
       })),
   }));
   return updated;
+}
+
+const COMMITTEES_ALREADY_STORED = ['anti-ragging', 'sgrc', 'icc', 'sc-st-cell'];
+
+/**
+ * Uses the signed 2026-27 list while a stored committee has missing or placeholder members.
+ * Once staff enter every member, the stored committee is shown instead.
+ */
+export function withCurrentCommittees(stored: CommitteeWithMembers[]): CommitteeWithMembers[] {
+  const updated = stored.map((committee) => {
+    const current = COMMITTEES_2026_27.find(({ slug }) => slug === committee.slug);
+    const isComplete = committee.members.length > 0 && committee.members.every(({ name }) => publishedText(name, ''));
+    return current && !isComplete
+      ? { ...current, id: committee.id, sort_order: committee.sort_order, documents: committee.documents }
+      : committee;
+  });
+  const added = COMMITTEES_2026_27.filter(
+    ({ slug }) => !COMMITTEES_ALREADY_STORED.includes(slug) && !stored.some((committee) => committee.slug === slug),
+  );
+  return [...updated, ...added];
 }

@@ -46,7 +46,7 @@ function CommitteeSummary({ committee }: { committee: CommitteeWithMembers }) {
     .map(({ name, role }) => `${name} (${role})`)
     .join(', ');
   const details = [
-    ['Nodal officer', publishedText(committee.nodal_officer, '')],
+    ['Nodal officer / Chairperson', publishedText(committee.nodal_officer, '')],
     ['Phone', publishedText(committee.nodal_phone, '')],
     ['Email', publishedText(committee.nodal_email, '')],
     ['Members', members],

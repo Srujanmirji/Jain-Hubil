@@ -1,4 +1,4 @@
-import { updatePublicContent, updateSiteSettings, updatedDesignation, withoutBrackets } from '@/lib/college-content';
+import { updatePublicContent, updateSiteSettings, updatedDesignation, withCurrentCommittees, withoutBrackets } from '@/lib/college-content';
 import { updateLegacyProgrammes } from '@/data/value-enhancement';
 import { SEED_DATA } from '@/data/seed';
 import {
@@ -143,7 +143,7 @@ export async function getCommittees(): Promise<CommitteeWithMembers[]> {
     const members = (membersRes.error ? [] : membersRes.data ?? []) as CommitteeMember[];
     const docs = (docsRes.error ? [] : docsRes.data ?? []) as DocumentRecord[];
 
-    return updatePublicContent(committeesRes.data as CommitteeRecord[]).map((committee) => ({
+    const stored = updatePublicContent(committeesRes.data as CommitteeRecord[]).map((committee) => ({
       ...committee,
       members: updatePublicContent(members.filter((member) => member.committee_id === committee.id))
         .map((member) => ({
@@ -152,6 +152,7 @@ export async function getCommittees(): Promise<CommitteeWithMembers[]> {
         })),
       documents: updatePublicContent(docs.filter((doc) => doc.committee_id === committee.id)),
     }));
+    return withCurrentCommittees(stored);
   } catch {
     return SEED_DATA.committees;
   }
