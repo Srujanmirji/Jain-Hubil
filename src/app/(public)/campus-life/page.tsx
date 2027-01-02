@@ -20,7 +20,7 @@ import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 export const metadata: Metadata = {
   title: 'Campus Life, AICTE Infrastructure, Fests & Gallery',
   description:
-    'Explore JAIN College, Hubli Campus infrastructure (Classrooms, IT Centre, Library, Barrier-Free access), student fests (Prudence, Cavalcade, Infinity), NSS, and photo gallery.',
+    'Explore JAIN College, Hubballi Campus infrastructure (Classrooms, IT Centre, Library, Barrier-Free access), student fests (Prudence, Cavalcade, Infinity), NSS, and photo gallery.',
 };
 
 const CLUBS_AND_FESTS = [
@@ -35,7 +35,7 @@ const CLUBS_AND_FESTS = [
     name: 'Cavalcade — National-Level Fest',
     badge: 'Inter-Collegiate',
     description:
-      'Signature annual youth and management extravaganza hosted by JAIN College, Hubli bringing together colleges from across Karnataka.',
+      'Signature annual youth and management extravaganza hosted by JAIN College, Hubballi bringing together colleges from across Karnataka.',
     icon: Sparkles,
   },
   {

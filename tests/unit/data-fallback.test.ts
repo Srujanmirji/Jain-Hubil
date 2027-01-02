@@ -153,7 +153,7 @@ describe('resilient data layer fallback', () => {
 
   it('formats verified experience separately and labels legacy totals', () => {
     const member = SEED_DATA.faculty[0];
-    expect(formatFacultyExperience(member)).toBe('17 years total (breakdown not published)');
+    expect(formatFacultyExperience(member)).toBe('17 years total, breakdown not published');
     expect(formatFacultyExperience({
       ...member,
       corporate_experience_years: 7,

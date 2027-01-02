@@ -1,5 +1,5 @@
 /**
- * Idempotent Supabase seed script for JAIN College, Hubli (BBA Website).
+ * Idempotent Supabase seed script for JAIN College, Hubballi (BBA Website).
  *
  * Usage:
  *   NEXT_PUBLIC_SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx scripts/seed-supabase.ts
@@ -93,7 +93,7 @@ async function main() {
     .upsert(SEED_DATA.noticesEvents, { onConflict: 'id' });
   if (noticeErr) throw new Error(`notices_events seed failed: ${noticeErr.message}`);
 
-  console.log('Supabase seed completed successfully for JAIN College, Hubli (BBA).');
+  console.log('Supabase seed completed successfully for JAIN College, Hubballi (BBA).');
 }
 
 main().catch((err) => {

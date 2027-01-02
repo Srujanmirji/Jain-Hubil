@@ -20,7 +20,7 @@ vi.mock('@/lib/data', () => ({
   getNoticesEvents: vi.fn(async () => SEED_DATA.noticesEvents),
 }));
 
-describe('JAIN Hubli BBA Homepage & About Page', () => {
+describe('JAIN Hubballi BBA Homepage & About Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -65,7 +65,7 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
 
       // Editorial header & legacy
       expect(
-        screen.getByRole('heading', { level: 1, name: /About JAIN College, Hubli/i }),
+        screen.getByRole('heading', { level: 1, name: /About JAIN College, Hubballi/i }),
       ).toBeInTheDocument();
       expect(screen.getAllByText(/Jain Group of Institutions/i).length).toBeGreaterThanOrEqual(1);
 
@@ -86,7 +86,7 @@ describe('JAIN Hubli BBA Homepage & About Page', () => {
       // Campus address & statutory quick links
       expect(
         screen.getByText(
-          /Suvidha Plaza, CTS No\. 2927\/A-6, Bailappanavar Nagar, Behind KIMS, Hubli – 580029/i,
+          /Suvidha Plaza, CTS No\. 2927\/A-6, Bailappanavar Nagar, Behind KIMS, Hubballi – 580029/i,
         ),
       ).toBeInTheDocument();
       expect(

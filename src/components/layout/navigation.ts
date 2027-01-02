@@ -3,7 +3,7 @@ import { governanceChartHref, isGovernanceChartEnabled } from '@/lib/governance-
 export const navigation = [
   {
     name: 'About',
-    title: 'JAIN College, Hubli',
+    title: 'JAIN College, Hubballi',
     description:
       'Meet the people and institutions behind the Jain Group of Institutions.',
     href: '/about',

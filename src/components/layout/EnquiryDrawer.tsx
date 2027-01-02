@@ -287,7 +287,7 @@ export function EnquiryDrawer({ isOpen, onClose, institution }: EnquiryDrawerPro
                     type="text"
                     value={form.city}
                     onChange={(e) => setForm((prev) => ({ ...prev, city: e.target.value }))}
-                    placeholder="Hubli / Dharwad"
+                    placeholder="Hubballi / Dharwad"
                     className="mt-1 block w-full border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-jain-muted focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1"
                   />
                 </div>

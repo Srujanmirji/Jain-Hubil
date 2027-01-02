@@ -21,9 +21,9 @@ import { Reveal } from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 
 export const metadata: Metadata = {
-  title: 'About JAIN College, Hubli — Jain Group of Institutions Legacy, Vision & Governance',
+  title: 'About JAIN College, Hubballi — Jain Group of Institutions Legacy, Vision & Governance',
   description:
-    'Learn about JAIN College, Hubli, Jain Group of Institutions legacy, Vision & Mission, Leadership Messages, and AICTE compliance.',
+    'Learn about JAIN College, Hubballi, Jain Group of Institutions legacy, Vision & Mission, Leadership Messages, and AICTE compliance.',
 };
 
 function getInitials(name: string): string {
@@ -46,7 +46,7 @@ export default async function AboutPage() {
         title={`About ${institution.name}`}
         shortTitle="About"
         eyebrow="Jain Group of Institutions"
-        description="Campus · Affiliated to Karnataka University, Dharwad"
+        description="Campus · Affiliated to Karnatak University, Dharwad"
         imageSrc="/images/client/highlights/campus-group.jpg"
         imagePosition="center 40%"
         actions={
@@ -93,7 +93,7 @@ export default async function AboutPage() {
               <div className="relative aspect-[4/3] overflow-hidden border border-jain-border bg-jain-ice">
                 <Image
                   src="/images/client/albums/neev-bba-orientation-2025-26/photo-1.jpg"
-                  alt="BBA students at JAIN College, Hubli orientation"
+                  alt="BBA students at JAIN College, Hubballi orientation"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"

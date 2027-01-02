@@ -25,7 +25,7 @@ describe('JGI Oxford Royal design tokens & brand assets', () => {
     expect(css).toContain('Manrope Variable');
   });
 
-  it('includes official Hubli logo and favicon in public/images/brand', () => {
+  it('includes official Hubballi logo and favicon in public/images/brand', () => {
     expect(fs.existsSync(path.join(process.cwd(), 'public/images/brand/Jain-college-logo.png'))).toBe(true);
     expect(fs.existsSync(path.join(process.cwd(), 'public/images/brand/favicon.png'))).toBe(true);
   });

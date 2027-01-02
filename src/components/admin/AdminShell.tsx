@@ -103,7 +103,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <Image src="/images/brand/favicon.png" width={40} height={40} alt="" />
           <div>
             <p className="font-display text-lg font-bold uppercase tracking-wide leading-tight text-white">
-              JAIN Hubli
+              JAIN Hubballi
             </p>
             <p className="text-xs font-semibold uppercase tracking-wider text-jain-powder">
               Staff administration

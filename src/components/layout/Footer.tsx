@@ -24,7 +24,7 @@ export interface FooterProps {
 }
 
 const QUICK_LINKS = [
-  { label: 'About JAIN Hubli', href: '/about' },
+  { label: 'About JAIN Hubballi', href: '/about' },
   { label: 'BBA Programme', href: '/bba' },
   { label: 'Faculty Directory', href: '/faculty' },
   { label: 'Placements & Careers', href: '/placements' },
@@ -61,7 +61,7 @@ export function Footer({ institution, onApplyClick }: FooterProps) {
             <div className="inline-flex items-center rounded-sm bg-white px-3 py-1.5">
               <Image
                 src="/images/brand/Jain-college-logo.png"
-                alt="JAIN College, Hubli"
+                alt="JAIN College, Hubballi"
                 width={140}
                 height={42}
                 priority

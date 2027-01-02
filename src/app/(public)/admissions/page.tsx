@@ -22,7 +22,7 @@ import { Reveal } from '@/components/motion/Reveal';
 export const metadata: Metadata = {
   title: 'BBA Admissions, Eligibility, Fee Structure & Refund Policy',
   description:
-    'Check BBA eligibility, application steps and available admissions documents. Contact the admissions team at JAIN College, Hubli.',
+    'Check BBA eligibility, application steps and available admissions documents. Contact the admissions team at JAIN College, Hubballi.',
 };
 
 export default async function AdmissionsPage() {
@@ -52,7 +52,7 @@ export default async function AdmissionsPage() {
         eyebrow="Admissions & Fees"
         description={admissions.duration}
         imageSrc="/images/client/albums/bba-orientation-2026-27/photo-1.jpg"
-        imageAlt="BBA students during orientation at JAIN College, Hubli"
+        imageAlt="BBA students during orientation at JAIN College, Hubballi"
         imagePosition="center 35%"
         actions={
           <>
@@ -120,7 +120,7 @@ export default async function AdmissionsPage() {
                   </h3>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
-                  As prescribed under Karnataka University, Dharwad (KUD) BBA regulations:
+                  As prescribed under Karnatak University, Dharwad (KUD) BBA regulations:
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {admissions.partILanguages.map((lang) => (
@@ -380,7 +380,7 @@ export default async function AdmissionsPage() {
                 Speak with Our BBA Admissions Counsellors
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-blue-100/90">
-                Have questions about eligibility, Karnataka University registration, Value
+                Have questions about eligibility, Karnatak University registration, Value
                 Enhancement Programmes, or campus visits? Fill out the enquiry form or walk in to
                 our campus during visiting hours ({institution.visitingHours}).
               </p>

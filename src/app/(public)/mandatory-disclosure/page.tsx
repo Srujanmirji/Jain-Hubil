@@ -10,7 +10,7 @@ import { governanceChartHref, isGovernanceChartEnabled } from '@/lib/governance-
 
 export const metadata: Metadata = {
   title: 'AICTE Mandatory Disclosure — Annexure 18',
-  description: 'Public Annexure 18 institutional disclosures and official documents for JAIN College, Hubli.',
+  description: 'Public Annexure 18 institutional disclosures and official documents for JAIN College, Hubballi.',
 };
 
 export default async function MandatoryDisclosurePage() {

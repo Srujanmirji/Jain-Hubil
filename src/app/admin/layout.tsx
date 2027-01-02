@@ -3,8 +3,8 @@ import { AdminShell } from '@/components/admin/AdminShell';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Staff Admin CMS | JAIN College, Hubli',
-    template: '%s | Admin CMS — JAIN College, Hubli',
+    default: 'Staff Admin CMS | JAIN College, Hubballi',
+    template: '%s | Admin CMS — JAIN College, Hubballi',
   },
   robots: {
     index: false,

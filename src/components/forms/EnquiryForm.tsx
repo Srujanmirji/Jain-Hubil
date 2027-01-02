@@ -213,7 +213,7 @@ export function EnquiryForm({
                 type="text"
                 value={form.city}
                 onChange={(e) => setForm((prev) => ({ ...prev, city: e.target.value }))}
-                placeholder="Hubli / Dharwad"
+                placeholder="Hubballi / Dharwad"
                 className={inputClass}
               />
             </div>

@@ -47,7 +47,7 @@ export function SemesterCurriculum({
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 bg-jain-ice/60 px-6 py-5 sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-jain-blue">
-            Karnataka University, Dharwad (KUD) Curriculum
+            Karnatak University, Dharwad (KUD) Curriculum
           </p>
           <h3 className="mt-1 font-serif text-xl font-bold text-jain-navy">
             Semester-Wise Subject Structure (Semesters I–VI)

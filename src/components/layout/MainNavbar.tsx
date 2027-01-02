@@ -154,7 +154,7 @@ export function MainNavbar({ onApplyClick, brochureUrl }: MainNavbarProps) {
             priority
           />
           <span>
-            <strong>JAIN COLLEGE, HUBLI</strong>
+            <strong>JAIN COLLEGE, HUBBALLI</strong>
             <small>Jain Group of Institutions</small>
           </span>
         </Link>

@@ -74,7 +74,7 @@ function AdminLoginForm() {
           alt="JGI"
           priority
         />
-        <p>JAIN College, Hubli</p>
+        <p>JAIN College, Hubballi</p>
         <span>Jain Group of Institutions</span>
       </div>
       <div className="jgi-login-form">

@@ -5,7 +5,7 @@ import { FacultyDirectory } from '@/components/faculty/FacultyDirectory';
 
 export const metadata: Metadata = {
   title: 'BBA Faculty Directory & AICTE Faculty Disclosure',
-  description: 'Find BBA faculty members at JAIN College, Hubli, with academic profiles, downloadable CVs and AICTE disclosures.',
+  description: 'Find BBA faculty members at JAIN College, Hubballi, with academic profiles, downloadable CVs and AICTE disclosures.',
 };
 
 export default async function FacultyPage() {

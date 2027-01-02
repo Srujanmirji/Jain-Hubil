@@ -151,7 +151,7 @@ export async function POST(request: Request) {
   // 4. Optional email alert (never blocks or fails HTTP 201)
   await sendOptionalAlert({
     kind: 'grievance',
-    subject: `[JAIN Hubli Grievance] ${ticketId} — ${data.category}`,
+    subject: `[JAIN Hubballi Grievance] ${ticketId} — ${data.category}`,
     text: [
       `New Grievance Ticket: ${ticketId}`,
       `Category: ${data.category}`,
