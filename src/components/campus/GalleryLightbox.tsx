@@ -15,8 +15,6 @@ interface ActiveLightbox {
   index: number;
 }
 
-const PAGE_SIZE = 12;
-
 export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   const categories = useMemo(() => {
     const unique = Array.from(new Set(albums.map((a) => a.category)));
@@ -24,7 +22,6 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
   }, [albums]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [lightbox, setLightbox] = useState<ActiveLightbox | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -35,12 +32,6 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
     if (selectedCategory === 'All') return albums;
     return albums.filter((album) => album.category === selectedCategory);
   }, [albums, selectedCategory]);
-
-  const visibleAlbums = useMemo(
-    () => filteredAlbums.slice(0, visibleCount),
-    [filteredAlbums, visibleCount],
-  );
-  const hasMore = visibleAlbums.length < filteredAlbums.length;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -112,10 +103,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
               key={category}
               type="button"
               aria-pressed={isActive}
-              onClick={() => {
-                setSelectedCategory(category);
-                setVisibleCount(PAGE_SIZE);
-              }}
+              onClick={() => setSelectedCategory(category)}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
                 isActive
                   ? 'bg-jain-navy text-white '
@@ -130,7 +118,7 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
 
       {/* Compact Editorial Album Grid */}
       <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleAlbums.map((album) => {
+        {filteredAlbums.map((album) => {
           const photos =
             album.photos.length > 0
               ? album.photos
@@ -199,35 +187,6 @@ export function GalleryLightbox({ albums }: GalleryLightboxProps) {
           );
         })}
       </div>
-
-      {/* Pagination / Load More */}
-      {filteredAlbums.length > PAGE_SIZE && (
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-jain-border pt-6 sm:flex-row">
-          <p className="text-xs font-semibold text-jain-muted">
-            Showing <strong className="text-jain-navy">{visibleAlbums.length}</strong> of{' '}
-            <strong className="text-jain-navy">{filteredAlbums.length}</strong> campus albums
-          </p>
-          <div className="flex items-center gap-3">
-            {hasMore ? (
-              <button
-                type="button"
-                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                className="jgi-button"
-              >
-                Load more albums ({Math.min(PAGE_SIZE, filteredAlbums.length - visibleAlbums.length)} more)
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setVisibleCount(PAGE_SIZE)}
-                className="inline-flex min-h-11 items-center border border-jain-border bg-white px-4 py-2 text-xs font-bold text-jain-navy transition hover:bg-jain-ice cursor-pointer"
-              >
-                Show fewer albums
-              </button>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* Modal Lightbox */}
       {lightbox && currentPhoto && (

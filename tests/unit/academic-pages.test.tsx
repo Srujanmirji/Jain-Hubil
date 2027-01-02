@@ -100,14 +100,13 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
   });
 
   describe('GalleryLightbox', () => {
-    it('paginates albums with Load More, filters by category and opens/closes modal lightbox on photo click and Escape', () => {
+    it('shows all albums, filters by category and opens/closes modal lightbox on photo click and Escape', () => {
       render(<GalleryLightbox albums={SEED_DATA.galleryAlbums} />);
 
-      // Initial paginated view shows the first 12 albums and Load More button
+      // Every album shows at once, with no Load More button
+      expect(screen.getAllByRole('article')).toHaveLength(SEED_DATA.galleryAlbums.length);
+      expect(screen.queryByRole('button', { name: /load more/i })).not.toBeInTheDocument();
       expect(screen.getByText(/BBA Orientation 2026–27/i)).toBeInTheDocument();
-      for (let more = screen.queryByRole('button', { name: /Load more albums/i }); more; more = screen.queryByRole('button', { name: /Load more albums/i })) {
-        fireEvent.click(more);
-      }
       expect(screen.getByText(/Cavalcade — National-Level Management Fest/i)).toBeInTheDocument();
       expect(screen.getByText(/Community Health Camps by NSS Unit/i)).toBeInTheDocument();
 
