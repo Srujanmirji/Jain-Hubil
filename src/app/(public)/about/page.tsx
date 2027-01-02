@@ -234,7 +234,10 @@ export default async function AboutPage() {
           <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {aboutLeadershipMessages(about.leadershipMessages).map((leader) => (
               <StaggerItem key={leader.id} className="h-full">
-                <article className="flex h-full flex-col border border-jain-border bg-white p-6">
+                <article
+                  id={/chairman/i.test(leader.role) ? 'chairman-message' : /director/i.test(leader.role) ? 'director-message' : undefined}
+                  className="flex h-full flex-col border border-jain-border bg-white p-6"
+                >
                   <div className="flex items-center gap-4">
                     {leader.photoUrl ? (
                       <div className="relative h-24 w-20 shrink-0 overflow-hidden border border-jain-border bg-jain-ice">

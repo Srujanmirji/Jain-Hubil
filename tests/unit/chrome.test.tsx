@@ -55,6 +55,26 @@ describe('JAIN Hubballi Layout Chrome & Accessibility', () => {
       expect(bba).toHaveFocus();
     });
 
+    it('lists the About links in order', () => {
+      render(<MainNavbar onApplyClick={vi.fn()} brochureUrl={institution.brochureUrl} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+      const mobile = screen.getByRole('navigation', { name: 'Mobile navigation' });
+      const about = within(mobile).getByRole('button', { name: 'About' });
+      fireEvent.click(about);
+      const panel = document.getElementById(about.getAttribute('aria-controls')!)!;
+      const labels = within(panel).getAllByRole('link').map((link) => link.textContent);
+      expect(labels).toEqual([
+        'Institutional Overview',
+        'Jain Group of Institutions',
+        'Vision and Mission',
+        'JAIN College Hubballi Overview',
+        'Chairman’s Message',
+        'Director’s Message',
+        'Affiliations and Approvals',
+      ]);
+      expect(labels).not.toContain('Infrastructure');
+    });
+
     it('expands and closes the mobile navigation', () => {
       render(<MainNavbar onApplyClick={vi.fn()} brochureUrl={institution.brochureUrl} />);
       fireEvent.click(screen.getByRole('button', { name: 'Menu' }));

@@ -81,6 +81,10 @@ describe('JAIN Hubballi BBA Homepage & About Page', () => {
       expect(headings[position + 1]).toBe('Messages from Our Leadership');
       expect(container).toHaveTextContent(/Our core values: Achievement, Integrity, Fairness/);
 
+      // Header menu targets
+      expect(container.querySelector('#chairman-message')).toHaveTextContent('Dr. Chenraj Roychand');
+      expect(container.querySelector('#director-message')).toHaveTextContent('Dr. Maya Kulhalli');
+
       // Current leadership messages
       expect(screen.getAllByText(/Dr\. Chenraj Roychand/i).length).toBeGreaterThanOrEqual(1);
       expect(container).not.toHaveTextContent(/Dinesh Nilkant|Vidyanagar|JGI Group/i);

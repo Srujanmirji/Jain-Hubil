@@ -14,15 +14,16 @@ export const navigation = [
           ['Institutional Overview', '/about#overview-heading'],
           ['Jain Group of Institutions', '/about#overview-heading'],
           ['Vision and Mission', '/about#vision-mission-heading'],
+          ['JAIN College Hubballi Overview', '/about#hubballi-overview-heading'],
         ],
       },
       {
         name: 'Leadership and governance',
         links: [
-          ['Director’s Message', '/about#leadership-heading'],
+          ['Chairman’s Message', '/about#chairman-message'],
+          ['Director’s Message', '/about#director-message'],
           ...(isGovernanceChartEnabled() ? [['Governance', governanceChartHref]] : []),
           ['Affiliations and Approvals', '/mandatory-disclosure'],
-          ['Infrastructure', '/campus-life#infrastructure'],
         ],
       },
     ],
