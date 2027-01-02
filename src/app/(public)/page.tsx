@@ -106,8 +106,8 @@ export default async function HomePage() {
           <div className="jgi-c-6" data-gsap-photo>
             <figure className="jgi-editorial-photo">
               <Image
-                src="/images/client/highlights/faculty-team.jpeg"
-                alt="JAIN College, Hubballi BBA faculty team at the campus"
+                src="/images/events/batch-ceremony-2025-26/1.webp"
+                alt="JAIN College, Hubballi students and faculty at the 2025–26 batch ceremony"
                 fill
                 sizes="(max-width: 912px) 100vw, 48vw"
               />
@@ -196,8 +196,8 @@ export default async function HomePage() {
           <div className="jgi-c-7" data-gsap-photo>
             <figure className="jgi-editorial-photo">
               <Image
-                src="/images/client/highlights/recruiters-placements.jpeg"
-                alt="JAIN College, Hubballi BBA students and recruiters at the campus"
+                src="/images/events/batch-ceremony-2025-26/4.webp"
+                alt="JAIN College, Hubballi students in blazers at the 2025–26 batch ceremony"
                 fill
                 sizes="(max-width: 912px) 100vw, 56vw"
               />
@@ -209,25 +209,25 @@ export default async function HomePage() {
       {/* Section E — Live Campus Notices & Circulars Strip */}
       {activeNotices.length > 0 && (
         <section
-          className="border-t border-jain-powder/15 bg-jain-midnight py-12 text-jain-bone md:py-14"
+          className="border-t border-jain-navy/15 bg-jain-ice py-12 text-jain-ink md:py-14"
           aria-labelledby="campus-notices-heading"
         >
           <div className="jgi-wrap">
-            <div className="flex flex-col gap-3 border-b border-jain-powder/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3 border-b border-jain-navy/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-jain-powder">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-jain-blue">
                   Campus Desk
                 </p>
                 <h2
                   id="campus-notices-heading"
-                  className="mt-1 font-display text-3xl font-extrabold uppercase leading-none tracking-tight text-white md:text-4xl"
+                  className="mt-1 font-display text-3xl font-extrabold uppercase leading-none tracking-tight text-jain-navy md:text-4xl"
                 >
-                  Notices &amp; Announcements<span className="jgi-dot" aria-hidden="true">.</span>
+                  Notices &amp; Announcements<span className="jgi-dot !text-jain-blue" aria-hidden="true">.</span>
                 </h2>
               </div>
               <Link
                 href="/mandatory-disclosure"
-                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-jain-powder transition-colors hover:text-jain-cta"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-jain-blue transition-colors hover:text-jain-blue"
               >
                 <span>View statutory notices &amp; documents</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -243,15 +243,15 @@ export default async function HomePage() {
                 return (
                   <li
                     key={notice.id}
-                    className="group border-l-2 border-jain-powder/25 pl-4 transition-colors hover:border-jain-cta"
+                    className="group border-l-2 border-jain-navy/25 pl-4 transition-colors hover:border-jain-blue"
                   >
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em]">
-                      <span className={notice.is_pinned ? 'inline-flex items-center gap-1 text-jain-cta' : 'text-jain-powder'}>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-bold uppercase tracking-[0.12em]">
+                      <span className={notice.is_pinned ? 'inline-flex items-center gap-1 text-jain-navy' : 'text-jain-blue'}>
                         {notice.is_pinned && <Pin className="h-3 w-3 shrink-0" aria-hidden="true" />}
                         {NOTICE_TYPE_LABELS[notice.type] ?? notice.type}
                       </span>
-                      <span className="text-jain-powder/40" aria-hidden="true">·</span>
-                      <time dateTime={notice.date} className="font-mono text-[11px] font-medium text-jain-powder">
+                      <span className="text-jain-muted" aria-hidden="true">·</span>
+                      <time dateTime={notice.date} className="font-tabular text-xs font-medium text-jain-blue">
                         {formatNoticeDate(notice.date)}
                       </time>
                     </div>
@@ -262,27 +262,27 @@ export default async function HomePage() {
                           href={notice.link_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1.5 inline-flex items-start gap-1.5 text-base font-bold leading-snug text-white transition-colors hover:text-jain-cta"
+                          className="mt-1.5 inline-flex items-start gap-1.5 text-base font-bold leading-snug text-jain-navy transition-colors hover:text-jain-blue"
                         >
                           <span>{notice.title}</span>
-                          <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-jain-powder" aria-hidden="true" />
+                          <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-jain-blue" aria-hidden="true" />
                         </a>
                       ) : (
                         <Link
                           href={notice.link_url}
-                          className="mt-1.5 inline-flex items-start gap-1.5 text-base font-bold leading-snug text-white transition-colors hover:text-jain-cta"
+                          className="mt-1.5 inline-flex items-start gap-1.5 text-base font-bold leading-snug text-jain-navy transition-colors hover:text-jain-blue"
                         >
                           <span>{notice.title}</span>
-                          <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-jain-powder transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                          <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-jain-blue transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                         </Link>
                       )
                     ) : (
-                      <h3 className="mt-1.5 text-base font-bold leading-snug text-white">
+                      <h3 className="mt-1.5 text-base font-bold leading-snug text-jain-navy">
                         {notice.title}
                       </h3>
                     )}
 
-                    <p className="mt-1 text-xs leading-relaxed text-jain-bone/75">
+                    <p className="mt-1 text-xs leading-relaxed text-jain-muted">
                       {notice.summary}
                     </p>
                   </li>

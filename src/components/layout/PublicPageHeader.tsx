@@ -26,7 +26,6 @@ export function PublicPageHeader({
   imageSrc,
   imageAlt = '',
   imagePosition = 'center 35%',
-  heroStat,
   variant = 'cinematic',
   aside,
 }: {
@@ -40,7 +39,6 @@ export function PublicPageHeader({
   imageSrc?: string;
   imageAlt?: string;
   imagePosition?: string;
-  heroStat?: { value: string; label: string };
   variant?: 'cinematic' | 'split' | 'minimal' | 'stat';
   aside?: ReactNode;
 }) {
@@ -50,7 +48,9 @@ export function PublicPageHeader({
       ? 'jgi-inner-header--minimal'
       : variant === 'split'
         ? 'jgi-inner-header--split'
-        : '';
+        : showFullBleedBg
+          ? 'jgi-inner-header--photo'
+          : '';
 
   return (
     <header className={`jgi-inner-header ${variantClass}`} id={id}>
@@ -61,7 +61,7 @@ export function PublicPageHeader({
             alt={imageAlt}
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 72vw"
+            sizes="100vw"
             style={{ objectPosition: imagePosition }}
           />
         </div>
@@ -107,22 +107,10 @@ export function PublicPageHeader({
           <div className="jgi-inner-heading">
             <div>
               {eyebrow && <p className="jgi-eyebrow-bar !mt-0">{eyebrow}</p>}
-              {heroStat ? (
-                <div className="mt-3">
-                  <div className="jgi-display text-7xl text-white sm:text-8xl">
-                    {heroStat.value}
-                    <span className="block text-4xl text-white sm:text-5xl lg:text-6xl">
-                      {heroStat.label}
-                    </span>
-                  </div>
-                  <h1 className="sr-only">{title}</h1>
-                </div>
-              ) : (
-                <h1 className="jgi-page-title mt-2">
-                  {title}
-                  <span className="jgi-dot" aria-hidden="true">.</span>
-                </h1>
-              )}
+              <h1 className="jgi-page-title mt-2">
+                {title}
+                <span className="jgi-dot" aria-hidden="true">.</span>
+              </h1>
               {description && <p>{description}</p>}
               {actions && <div className="jgi-page-actions">{actions}</div>}
             </div>

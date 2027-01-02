@@ -16,13 +16,16 @@ describe('audit fixes', () => {
     expect(publishedText('Languages [Kannada / Hindi]')).toBe('Languages [Kannada / Hindi]');
   });
 
-  it('lists subjects without internal notes and still says the syllabus is unpublished', () => {
+  it('lists subjects without internal notes and links to the university syllabus', () => {
     const { container } = render(<SemesterCurriculum semesters={SEED_DATA.bbaSemesters} />);
     for (const numeral of ['I', 'II', 'III', 'IV', 'V', 'VI']) {
       fireEvent.click(screen.getByRole('button', { name: `Semester ${numeral}` }));
       expect(container).not.toHaveTextContent(/pending upload/i);
     }
-    expect(container).toHaveTextContent('Official syllabus awaiting publication');
+    expect(screen.getByRole('link', { name: /Official syllabus on the university website/i })).toHaveAttribute(
+      'href',
+      'https://www.kud.ac.in/neprevised.php',
+    );
   });
 
   it('labels the map cleanly and disables the covered fallback once the map loads', () => {

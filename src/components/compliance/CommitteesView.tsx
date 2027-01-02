@@ -26,6 +26,7 @@ const COMMITTEE_HASH_ALIASES: Record<string, string[]> = {
   icc: ['icc', 'posh'],
   'sc-st-cell': ['sc-st-cell', 'sc-st', 'scst'],
   iqac: ['iqac'],
+  counseling: ['counseling', 'counselling'],
 };
 
 function findCommitteeIndexByHash(
@@ -135,9 +136,11 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
             <h2 className="mt-1.5 font-serif text-2xl font-bold text-jain-navy sm:text-3xl">
               {activeCommittee.name}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700">
-              {activeCommittee.description}
-            </p>
+            {activeCommittee.description && (
+              <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                {activeCommittee.description}
+              </p>
+            )}
           </div>
 
           {activeCommittee.external_url && (
@@ -222,12 +225,12 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
           )}
         </div>
 
-        {/* KUD Ombudsman Info (for SGRC) */}
+        {/* Ombudsman (for SGRC) */}
         {activeCommittee.ombudsman_info && (
           <div className="mt-4 border border-jain-navy/15 bg-jain-navy p-4 text-white">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-jain-cta">
               <Scale className="h-4 w-4" aria-hidden="true" />
-              <span>University Appointed Ombudsman</span>
+              <span>Ombudsman</span>
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-blue-100">
               {publishedText(activeCommittee.ombudsman_info)}
@@ -259,7 +262,7 @@ export function CommitteesView({ committees }: CommitteesViewProps) {
                       Role
                     </th>
                     <th scope="col" className="px-4 py-3">
-                      Designation
+                      Designation / department
                     </th>
                     <th scope="col" className="px-4 py-3">
                       Contact

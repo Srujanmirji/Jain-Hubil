@@ -57,8 +57,8 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
       expect(groups).toHaveLength(6);
       expect(groups[0].open).toBe(true);
       expect(groups.slice(1).every((group) => !group.open)).toBe(true);
-      ['Management Principles & Practice', 'Organisational Behaviour', 'Principles of Marketing',
-        'Financial Management', 'Entrepreneurship Development Programme', 'International Business'].forEach((subject, index) => {
+      ['Principles of Management', 'Elements of Marketing', 'Cost and Management Accounting',
+        'Organizational Behaviour', 'Research Methodology', 'Strategic Management'].forEach((subject, index) => {
         expect(groups[index]).toHaveTextContent(subject);
       });
     });
@@ -100,15 +100,13 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
   });
 
   describe('GalleryLightbox', () => {
-    it('paginates albums with Load More, filters by category and opens/closes modal lightbox on photo click and Escape', () => {
+    it('shows all albums, filters by category and opens/closes modal lightbox on photo click and Escape', () => {
       render(<GalleryLightbox albums={SEED_DATA.galleryAlbums} />);
 
-      // Initial paginated view shows first 6 albums and Load More button
+      // Every album shows at once, with no Load More button
+      expect(screen.getAllByRole('article')).toHaveLength(SEED_DATA.galleryAlbums.length);
+      expect(screen.queryByRole('button', { name: /load more/i })).not.toBeInTheDocument();
       expect(screen.getByText(/BBA Orientation 2026–27/i)).toBeInTheDocument();
-      const loadMoreBtn = screen.getByRole('button', { name: /Load more albums/i });
-      fireEvent.click(loadMoreBtn);
-      fireEvent.click(screen.getByRole('button', { name: /Load more albums/i }));
-      fireEvent.click(screen.getByRole('button', { name: /Load more albums/i }));
       expect(screen.getByText(/Cavalcade — National-Level Management Fest/i)).toBeInTheDocument();
       expect(screen.getByText(/Community Health Camps by NSS Unit/i)).toBeInTheDocument();
 
@@ -125,7 +123,7 @@ describe('Task 5: Academic, Admissions, Faculty, Placements, Campus Life & Conta
 
       expect(screen.getByRole('dialog', { name: /Photo lightbox/i })).toBeInTheDocument();
 
-      // Navigate next photo (first Placements album is Connect to Career 2024-25 with 4 curated photos)
+      // Navigate next photo (the latest Placements album has 4 photos)
       const nextBtn = screen.getByRole('button', { name: /Next photo/i });
       fireEvent.click(nextBtn);
       expect(screen.getByRole('status')).toHaveTextContent('Photo 2 of 4');

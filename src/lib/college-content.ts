@@ -1,4 +1,7 @@
-import type { SiteSettingsMap } from '@/types/database';
+import { COMMITTEES_2026_27 } from '@/data/committees-2026-27';
+import { SEED_DATA } from '@/data/seed';
+import { publishedText } from '@/lib/published-text';
+import type { AboutContentSettings, CommitteeWithMembers, SiteSettingsMap } from '@/types/database';
 
 const isMaya = (name: string) => /\bMaya Kulhalli\b/i.test(name);
 const isTanuja = (name: string) => /\bTanuja B\b/i.test(name);
@@ -10,6 +13,7 @@ export function updateCollegeCopy(value: string): string {
     .replace(/Centre (?:for|of) Management Studies/gi, 'Jain Group of Institutions')
     .replace(/\bKarnataka University\b/gi, 'Karnatak University')
     .replace(/\bHubli\b/g, 'Hubballi')
+    .replace(/\bDirector (?:and|&) Principal\b/g, 'Principal and Director')
     .replace(/\bHUBLI\b/g, 'HUBBALLI')
     .replace(/Recognised by Govt\. of Karnataka & AICTE/gi, 'Approved by AICTE')
     .replace(/,\s*Vidyanagar\b/gi, '')
@@ -44,15 +48,35 @@ export function updatePublicContent<T>(value: T): T {
 }
 
 export function updatedDesignation(name: string, designation: string): string {
-  if (isMaya(name)) return 'Director and Principal';
+  if (isMaya(name)) return 'Principal and Director';
   if (isTanuja(name)) return 'Professor';
   return designation;
 }
+
+// The stored record still has the old figure; any later staff edit is kept.
+export function updatedExperience(name: string, years: number | null): number | null {
+  return isMaya(name) && years === 17 ? 23 : years;
+}
+
+// The About page only: the BBA page still shows Dr. Tanuja B's introduction.
+export function aboutLeadershipMessages(
+  messages: AboutContentSettings['leadershipMessages'],
+): AboutContentSettings['leadershipMessages'] {
+  return messages.filter(({ name }) => !isTanuja(name));
+}
+
+// Stored rows still holding the previous default text get the new one; staff edits are kept.
+const PREVIOUS_OVERVIEW =
+  'JAIN College, Hubballi offers a three-year BBA in Hubballi. The college is part of the Jain Group of Institutions and is affiliated to Karnatak University, Dharwad.';
+const PREVIOUS_LEGACY =
+  'Dr. Chenraj Roychand founded the Jain Group of Institutions. Its Hubballi college offers undergraduate management education.';
 
 export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
   const updated = updatePublicContent(settings);
   updated.institution.mapEmbedUrl = updated.institution.mapEmbedUrl?.replace(/(?:\+|%20)Vidyanagar\b/gi, '') ?? '';
   const about = updated.about_content;
+  if (about.overview === PREVIOUS_OVERVIEW) about.overview = SEED_DATA.siteSettings.about_content.overview;
+  if (about.jgiLegacy === PREVIOUS_LEGACY) about.jgiLegacy = '';
   const originalChart = about.orgChart;
   const previousDirector = originalChart.find((node) => isDinesh(node.holder));
   const removedTitle = previousDirector?.title;
@@ -70,9 +94,9 @@ export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
     .map((node) => {
       let reportsTo = node.reportsTo;
       if (reportsTo && reportsTo === removedTitle) {
-        reportsTo = isMaya(node.holder) ? previousDirector?.reportsTo : 'Director and Principal';
+        reportsTo = isMaya(node.holder) ? previousDirector?.reportsTo : 'Principal and Director';
       } else if (reportsTo && (reportsTo === originalMayaTitle || reportsTo === originalTanujaTitle)) {
-        reportsTo = 'Director and Principal';
+        reportsTo = 'Principal and Director';
       }
       return { ...node, title: updatedDesignation(node.holder, node.title), reportsTo };
     });
@@ -83,8 +107,28 @@ export function updateSiteSettings(settings: SiteSettingsMap): SiteSettingsMap {
       .map((detail) => ({
         ...detail,
         label: updatedDesignation(detail.value, detail.label),
-        value: withoutDegreeBrackets(detail.value),
+        value: withoutDegreeBrackets(detail.value).replace('Dr. Maya Kulhalli — 17+ Years', 'Dr. Maya Kulhalli — 23+ Years'),
       })),
   }));
   return updated;
+}
+
+const COMMITTEES_ALREADY_STORED = ['anti-ragging', 'sgrc', 'icc', 'sc-st-cell'];
+
+/**
+ * Uses the signed 2026-27 list while a stored committee has missing or placeholder members.
+ * Once staff enter every member, the stored committee is shown instead.
+ */
+export function withCurrentCommittees(stored: CommitteeWithMembers[]): CommitteeWithMembers[] {
+  const updated = stored.map((committee) => {
+    const current = COMMITTEES_2026_27.find(({ slug }) => slug === committee.slug);
+    const isComplete = committee.members.length > 0 && committee.members.every(({ name }) => publishedText(name, ''));
+    return current && !isComplete
+      ? { ...current, id: committee.id, sort_order: committee.sort_order, documents: committee.documents }
+      : committee;
+  });
+  const added = COMMITTEES_2026_27.filter(
+    ({ slug }) => !COMMITTEES_ALREADY_STORED.includes(slug) && !stored.some((committee) => committee.slug === slug),
+  );
+  return [...updated, ...added];
 }

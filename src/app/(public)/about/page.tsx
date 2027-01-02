@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Target,
 } from 'lucide-react';
+import { aboutLeadershipMessages } from '@/lib/college-content';
 import { getSiteSettings } from '@/lib/data';
 import { Reveal } from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
@@ -26,6 +27,14 @@ export const metadata: Metadata = {
     'Learn about JAIN College, Hubballi, Jain Group of Institutions legacy, Vision & Mission, Leadership Messages, and AICTE compliance.',
 };
 
+// Supplied by the college; shown word for word.
+const HUBBALLI_OVERVIEW = [
+  "Jain college Hubballi caters to students' need of academics and touches their lives by adding to their personality development. Education is nothing but being humble, positive and developing positive attitude leading to positive results. Our college is a platform to support the youth and equip them with good education which in turn builds a strong nation.",
+  'The pride of student hood is experienced on this platform; where students showcase their skills in event management, practical learning from live projects in corporates. Our students impress their parents & teachers with their humble attitude and with their knowledge, skills, innovative ideas and creativity, new projects and ventures. Our students have brought laurels to the Institute on various occasions & brought up the name of Jain College in this part of North Karnataka.',
+  'We at Jain College Hubballi give free of cost value added programs which ensure weight age to the degree program & train the students to be employed in corporate with confidence. We also make sure to give practical knowledge by live projects & academic activities. It is a top-notch Institute in this part of North Karnataka supported by close monitoring & guidance by head office at Bangalore.',
+  'Our core values: Achievement, Integrity, Fairness, Respect, Care and Team work, Tolerance, Transparency. These form the foundations on which we perform our work. These are the values we hold on to and extend to our students each and every day and in every possible way.',
+];
+
 function getInitials(name: string): string {
   const cleaned = name.replace(/^(Dr\.|Prof\.|Mrs\.|Mr\.|Ms\.)\s+/i, '');
   return cleaned
@@ -34,6 +43,26 @@ function getInitials(name: string): string {
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('');
+}
+
+// Staff can write links as [label](https://address).
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/).map((part) => {
+    const link = /^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/.exec(part);
+    return link ? (
+      <a
+        key={part}
+        href={link[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-jain-royal underline"
+      >
+        {link[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
 }
 
 export default async function AboutPage() {
@@ -47,7 +76,7 @@ export default async function AboutPage() {
         shortTitle="About"
         eyebrow="Jain Group of Institutions"
         description="Campus · Affiliated to Karnatak University, Dharwad"
-        imageSrc="/images/client/highlights/campus-group.jpg"
+        imageSrc="/images/hero/college-batch-2025-26.webp"
         imagePosition="center 40%"
         actions={
           <Link href="/bba" className="jgi-button">
@@ -60,7 +89,7 @@ export default async function AboutPage() {
       {/* Institutional Overview & JGI Legacy (White Band) */}
       <section className="bg-white jgi-interior-section" aria-labelledby="overview-heading">
         <div className="jgi-wrap">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <Reveal className="lg:col-span-7">
               <h2
                 id="overview-heading"
@@ -68,8 +97,11 @@ export default async function AboutPage() {
               >
                 Institutional overview
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-700">{about.overview}</p>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">{about.jgiLegacy}</p>
+              {[...about.overview.split(/\n\s*\n/), about.jgiLegacy].filter(Boolean).map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-base leading-relaxed text-slate-700">
+                  {withLinks(paragraph)}
+                </p>
+              ))}
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
@@ -92,7 +124,7 @@ export default async function AboutPage() {
             <Reveal delay={0.1} className="lg:col-span-5">
               <div className="relative aspect-[4/3] overflow-hidden border border-jain-border bg-jain-ice">
                 <Image
-                  src="/images/client/albums/neev-bba-orientation-2025-26/photo-1.jpg"
+                  src="/images/events/bba-orientation-2026-27/1.webp"
                   alt="BBA students at JAIN College, Hubballi orientation"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -155,6 +187,36 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      {/* JAIN College Hubballi overview (White Band) */}
+      <section className="bg-white jgi-interior-section" aria-labelledby="hubballi-overview-heading">
+        <div className="jgi-wrap">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <Reveal className="lg:col-span-7">
+              <h2 id="hubballi-overview-heading" className="jgi-section-title">
+                JAIN College Hubballi overview
+              </h2>
+              {HUBBALLI_OVERVIEW.map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-base leading-relaxed text-slate-700">
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
+
+            <Reveal delay={0.1} className="lg:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden border border-jain-border bg-jain-ice">
+                <Image
+                  src="/images/events/fest-awards-2025-26/3.webp"
+                  alt="JAIN College, Hubballi students with a championship trophy at a 2025–26 fest"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* Leadership Messages (White Band) */}
       <section className="bg-jain-ice jgi-interior-section" aria-labelledby="leadership-heading">
         <div className="jgi-wrap">
@@ -170,9 +232,12 @@ export default async function AboutPage() {
           </Reveal>
 
           <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {about.leadershipMessages.map((leader) => (
+            {aboutLeadershipMessages(about.leadershipMessages).map((leader) => (
               <StaggerItem key={leader.id} className="h-full">
-                <article className="flex h-full flex-col border border-jain-border bg-white p-6">
+                <article
+                  id={/chairman/i.test(leader.role) ? 'chairman-message' : /director/i.test(leader.role) ? 'director-message' : undefined}
+                  className="flex h-full flex-col border border-jain-border bg-white p-6"
+                >
                   <div className="flex items-center gap-4">
                     {leader.photoUrl ? (
                       <div className="relative h-24 w-20 shrink-0 overflow-hidden border border-jain-border bg-jain-ice">

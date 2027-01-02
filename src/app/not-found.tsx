@@ -21,7 +21,7 @@ export default async function NotFound() {
         <section className="relative isolate flex min-h-[70svh] items-center overflow-hidden bg-jain-navy py-16 lg:py-24">
           <div className="jgi-inner-header-media" aria-hidden="true">
             <Image
-              src="/images/client/highlights/campus-group.jpg"
+              src="/images/hero/college-batch-2025-26.webp"
               alt=""
               fill
               priority

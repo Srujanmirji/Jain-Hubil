@@ -6,7 +6,7 @@ export function formatFacultyExperience(member: FacultyMember): string {
   if (corporate == null && academic == null) {
     return member.experience_years == null
       ? 'Experience not published'
-      : `${member.experience_years} years total, breakdown not published`;
+      : `${member.experience_years} years, breakdown not published`;
   }
   const years = (value: number) => `${value} ${value === 1 ? 'year' : 'years'}`;
   return [

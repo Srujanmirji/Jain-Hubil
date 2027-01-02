@@ -294,7 +294,7 @@ export interface DocumentRecord {
 export interface BbaSubject {
   code: string;
   name: string;
-  category: 'Core' | 'Language' | 'Elective' | 'Skill Enhancement' | 'Project';
+  category: 'Core' | 'Language' | 'Elective' | 'Skill Enhancement' | 'Specialisation' | 'Compulsory' | 'Project';
   credits?: number;
 }
 

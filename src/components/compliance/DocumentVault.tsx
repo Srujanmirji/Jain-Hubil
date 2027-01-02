@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Download, FileClock, FileText, Search } from 'lucide-react';
+import { Download, FileClock } from 'lucide-react';
 import Link from 'next/link';
 import { isPublishedDocument } from '@/lib/document-availability';
 import type { DocumentCategory, DocumentRecord } from '@/types/database';
@@ -23,8 +23,7 @@ const CATEGORY_LABELS: Record<DocumentCategory | 'all', string> = {
   committee: 'Statutory Committees',
 };
 
-const CATEGORY_ORDER: Array<DocumentCategory | 'all'> = [
-  'all',
+const CATEGORY_ORDER: DocumentCategory[] = [
   'eoa',
   'affiliation',
   'disclosure',
@@ -36,163 +35,93 @@ const CATEGORY_ORDER: Array<DocumentCategory | 'all'> = [
   'committee',
 ];
 
-export function DocumentVault({ documents }: DocumentVaultProps) {
-  const [selectedCategory, setSelectedCategory] = useState<
-    DocumentCategory | 'all'
-  >('all');
-  const [availability, setAvailability] = useState<'published' | 'pending'>('published');
-  const publishedCount = documents.filter(isPublishedDocument).length;
-  const availableDocuments = useMemo(
-    () => documents.filter((doc) => isPublishedDocument(doc) === (availability === 'published')),
-    [documents, availability],
-  );
-  const [query, setQuery] = useState('');
-  const [year, setYear] = useState('');
-  const years = [
-    ...new Set(availableDocuments.map((doc) => doc.academic_year).filter(Boolean)),
-  ]
-    .sort()
-    .reverse();
+const FIELD_CLASS = 'block min-h-11 w-full border border-jain-muted bg-white px-3 text-base text-jain-navy';
 
-  const filteredDocs = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return availableDocuments.filter((doc) => {
-      if (year && doc.academic_year !== year) return false;
-      if (selectedCategory !== 'all' && doc.category !== selectedCategory) {
-        return false;
-      }
-      if (!normalizedQuery) return true;
-      return (
-        doc.title.toLowerCase().includes(normalizedQuery) ||
-        doc.academic_year.toLowerCase().includes(normalizedQuery) ||
-        CATEGORY_LABELS[doc.category].toLowerCase().includes(normalizedQuery) ||
-        (doc.notes?.toLowerCase().includes(normalizedQuery) ?? false)
-      );
-    });
-  }, [availableDocuments, selectedCategory, query, year]);
+export function DocumentVault({ documents }: DocumentVaultProps) {
+  const [category, setCategory] = useState<DocumentCategory | 'all' | ''>('');
+  const [year, setYear] = useState('');
+  const [query, setQuery] = useState('');
+  const years = [...new Set(documents.map((doc) => doc.academic_year).filter(Boolean))].sort().reverse();
+  const normalizedQuery = query.trim().toLowerCase();
+  // Nothing is listed until the visitor chooses or types something.
+  const hasSelection = Boolean(category || year || normalizedQuery);
+
+  const filteredDocs = useMemo(
+    () =>
+      documents
+        .filter((doc) => {
+          if (year && doc.academic_year !== year) return false;
+          if (category && category !== 'all' && doc.category !== category) return false;
+          return [doc.title, doc.academic_year, CATEGORY_LABELS[doc.category], doc.notes ?? ''].some((text) =>
+            text.toLowerCase().includes(normalizedQuery),
+          );
+        })
+        .sort((a, b) => Number(isPublishedDocument(b)) - Number(isPublishedDocument(a))),
+    [documents, category, normalizedQuery, year],
+  );
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-3" role="group" aria-label="Document availability">
-        {(['published', 'pending'] as const).map((status) => (
-          <button
-            key={status}
-            type="button"
-            aria-pressed={availability === status}
-            className="jgi-filter-button"
-            onClick={() => {
-              setAvailability(status);
-              setSelectedCategory('all');
-              setYear('');
-            }}
+      <div className="grid gap-4 border border-jain-border bg-white p-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="document-type" className="mb-1 block text-sm font-semibold">
+            Document type
+          </label>
+          <select
+            id="document-type"
+            className={FIELD_CLASS}
+            value={category}
+            onChange={(event) => setCategory(event.target.value as DocumentCategory | 'all' | '')}
           >
-            {status === 'published' ? `Published files (${publishedCount})` : `Awaiting publication (${documents.length - publishedCount})`}
-          </button>
-        ))}
-      </div>
-      <p className="text-sm">
-        Need a file that isn’t available? <Link href="/contact" className="underline">Contact the college office</Link>.
-      </p>
-      <div className="flex flex-col gap-4 rounded-2xl border border-jain-blue/15 bg-white p-5 shadow-xs">
-        <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
-          <div>
-            <label
-              htmlFor="document-search"
-              className="mb-1 block text-sm font-semibold"
-            >
-              Search official documents
-            </label>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                id="document-search"
-                placeholder="Search by document title, academic year, or category..."
-                className="block w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-jain-blue focus-visible:ring-2 focus-visible:ring-jain-cta"
-              />
-            </div>
-          </div>
-          <div>
-            <label
-              htmlFor="document-year"
-              className="mb-1 block text-sm font-semibold"
-            >
-              Academic year
-            </label>
-            <select
-              id="document-year"
-              className="w-full border border-jain-muted bg-white px-3 text-sm"
-              value={year}
-              onChange={(event) => setYear(event.target.value)}
-            >
-              <option value="">All academic years</option>
-              {years.map((entry) => (
-                <option key={entry}>{entry}</option>
-              ))}
-            </select>
-          </div>
+            <option value="">Select a document type</option>
+            <option value="all">{CATEGORY_LABELS.all}</option>
+            {CATEGORY_ORDER.filter((entry) => documents.some((doc) => doc.category === entry)).map((entry) => (
+              <option key={entry} value={entry}>
+                {CATEGORY_LABELS[entry]}
+              </option>
+            ))}
+          </select>
         </div>
-
-        <div
-          role="group"
-          aria-label="Filter documents by category"
-          className="flex flex-wrap gap-2"
-        >
-          {CATEGORY_ORDER.map((category) => {
-            const isActive = selectedCategory === category;
-            const count =
-              category === 'all'
-                ? availableDocuments.length
-                : availableDocuments.filter((d) => d.category === category).length;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setSelectedCategory(category)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 ${
-                  isActive
-                    ? 'bg-jain-navy text-white shadow-xs'
-                    : 'border border-jain-blue/20 bg-jain-ice/50 text-jain-navy hover:bg-jain-ice'
-                }`}
-              >
-                <span>{CATEGORY_LABELS[category]}</span>
-                <span
-                  className={`font-tabular rounded-full px-1.5 py-0.5 text-xs ${
-                    isActive
-                      ? 'bg-white/20 text-white'
-                      : 'bg-white text-jain-royal'
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+        <div>
+          <label htmlFor="document-year" className="mb-1 block text-sm font-semibold">
+            Academic year
+          </label>
+          <select
+            id="document-year"
+            className={FIELD_CLASS}
+            value={year}
+            onChange={(event) => setYear(event.target.value)}
+          >
+            <option value="">Any academic year</option>
+            {years.map((entry) => (
+              <option key={entry}>{entry}</option>
+            ))}
+          </select>
         </div>
-      </div>
-
-      {/* Document Cards / Rows */}
-      {filteredDocs.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-          <FileText
-            className="mx-auto h-8 w-8 text-slate-400"
-            aria-hidden="true"
+        <div className="sm:col-span-2">
+          <label htmlFor="document-search" className="mb-1 block text-sm font-semibold">
+            Search official documents
+          </label>
+          <input
+            type="search"
+            id="document-search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="For example, brochure"
+            className={FIELD_CLASS}
           />
-          <p role="status" className="mt-2 text-sm font-semibold text-jain-navy">
-            No matching documents found
-          </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Try clearing your search filter or selecting &ldquo;All
-            Documents&rdquo;.
-          </p>
         </div>
-      ) : (
+      </div>
+
+      <p role="status" className="text-sm text-jain-muted">
+        {!hasSelection
+          ? 'No documents are shown until you make a selection.'
+          : filteredDocs.length === 0
+            ? 'No documents match your selection.'
+            : `${filteredDocs.length} ${filteredDocs.length === 1 ? 'document' : 'documents'} found`}
+      </p>
+
+      {hasSelection && filteredDocs.length > 0 && (
         <div className="divide-y divide-jain-border border-y border-jain-border">
           {filteredDocs.map((doc) => {
             const isPublished = isPublishedDocument(doc);

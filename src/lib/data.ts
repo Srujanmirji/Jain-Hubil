@@ -1,5 +1,7 @@
-import { updatePublicContent, updateSiteSettings, updatedDesignation, withoutBrackets } from '@/lib/college-content';
+import { updatePublicContent, updateSiteSettings, updatedDesignation, updatedExperience, withCurrentCommittees, withoutBrackets } from '@/lib/college-content';
 import { updateLegacyProgrammes } from '@/data/value-enhancement';
+import { EVENT_ALBUMS, withEventAlbums } from '@/data/event-albums';
+import { withCurrentSemesters } from '@/data/kud-bba-curriculum';
 import { SEED_DATA } from '@/data/seed';
 import {
   createPublicSupabaseClient,
@@ -96,6 +98,7 @@ export async function getFaculty(): Promise<FacultyMember[]> {
       ...member,
       designation: updatedDesignation(member.name, member.designation),
       qualification: withoutBrackets(member.qualification),
+      experience_years: updatedExperience(member.name, member.experience_years),
       is_hod: /\bTanuja B\b/i.test(member.name) ? false : member.is_hod,
     }));
   } catch {
@@ -143,7 +146,7 @@ export async function getCommittees(): Promise<CommitteeWithMembers[]> {
     const members = (membersRes.error ? [] : membersRes.data ?? []) as CommitteeMember[];
     const docs = (docsRes.error ? [] : docsRes.data ?? []) as DocumentRecord[];
 
-    return updatePublicContent(committeesRes.data as CommitteeRecord[]).map((committee) => ({
+    const stored = updatePublicContent(committeesRes.data as CommitteeRecord[]).map((committee) => ({
       ...committee,
       members: updatePublicContent(members.filter((member) => member.committee_id === committee.id))
         .map((member) => ({
@@ -152,6 +155,7 @@ export async function getCommittees(): Promise<CommitteeWithMembers[]> {
         })),
       documents: updatePublicContent(docs.filter((doc) => doc.committee_id === committee.id)),
     }));
+    return withCurrentCommittees(stored);
   } catch {
     return SEED_DATA.committees;
   }
@@ -207,7 +211,7 @@ export async function getBbaSemesters(): Promise<BbaSemester[]> {
       return SEED_DATA.bbaSemesters;
     }
 
-    return updatePublicContent(data as BbaSemester[]);
+    return withCurrentSemesters(updatePublicContent(data as BbaSemester[]));
   } catch {
     return SEED_DATA.bbaSemesters;
   }
@@ -258,6 +262,10 @@ export async function getPlacements(): Promise<{
   }
 }
 
+const OLDER_ALBUM_SLUGS = SEED_DATA.galleryAlbums
+  .map(({ slug }) => slug)
+  .filter((slug) => !EVENT_ALBUMS.some((album) => album.slug === slug));
+
 export async function getGalleryAlbums(): Promise<GalleryAlbumWithPhotos[]> {
   if (!isSupabaseConfigured()) {
     return SEED_DATA.galleryAlbums;
@@ -285,10 +293,11 @@ export async function getGalleryAlbums(): Promise<GalleryAlbumWithPhotos[]> {
 
     const photos = (photosRes.error ? [] : photosRes.data ?? []) as GalleryPhoto[];
 
-    return updatePublicContent(albumsRes.data as GalleryAlbum[]).map((album) => ({
+    const stored = updatePublicContent(albumsRes.data as GalleryAlbum[]).map((album) => ({
       ...album,
       photos: updatePublicContent(photos.filter((photo) => photo.album_id === album.id)),
     }));
+    return withEventAlbums(stored, OLDER_ALBUM_SLUGS);
   } catch {
     return SEED_DATA.galleryAlbums;
   }

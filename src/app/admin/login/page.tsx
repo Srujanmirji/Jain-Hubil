@@ -60,7 +60,7 @@ function AdminLoginForm() {
       <div className="jgi-login-brand">
         <div className="jgi-login-brand-bg" aria-hidden="true">
           <Image
-            src="/images/client/highlights/campus-group.jpg"
+            src="/images/hero/college-batch-2025-26.webp"
             alt=""
             fill
             sizes="50vw"

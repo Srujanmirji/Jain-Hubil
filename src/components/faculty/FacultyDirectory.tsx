@@ -143,7 +143,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-sans text-base font-extrabold leading-snug text-jain-navy">{member.name}</h3>
                     {member.is_hod && (
-                      <span className="bg-jain-cta/25 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-jain-navy">
+                      <span className="bg-jain-cta/25 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wider text-jain-navy">
                         HOD
                       </span>
                     )}
@@ -168,14 +168,14 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
 
               <dl className="mt-4 flex-1 space-y-2 border-t border-jain-border/70 pt-3.5 text-xs text-jain-ink">
                 <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
                     Qualification
                   </dt>
                   <dd className="mt-0.5 font-semibold text-jain-navy">{member.qualification}</dd>
                 </div>
                 {member.specialization && (
                   <div>
-                    <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
                       Specialization
                     </dt>
                     <dd className="mt-0.5 text-jain-muted">{member.specialization}</dd>
@@ -185,7 +185,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                   !member.aicte_id.startsWith('[') &&
                   !/^not published$/i.test(member.aicte_id.trim()) && (
                     <div>
-                      <dt className="text-[11px] font-bold uppercase tracking-wider text-jain-muted">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-jain-muted">
                         AICTE Faculty ID
                       </dt>
                       <dd className="mt-0.5 font-semibold text-jain-navy">{member.aicte_id}</dd>
@@ -200,7 +200,7 @@ export function FacultyDirectory({ faculty }: FacultyDirectoryProps) {
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-jain-royal hover:underline focus-visible:ring-2 focus-visible:ring-jain-cta focus-visible:ring-offset-1 rounded"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="truncate max-w-[160px]">{member.email}</span>
+                    <span className="break-all">{member.email}</span>
                   </a>
                 ) : (
                   <span className="text-xs text-jain-muted">Email on request</span>

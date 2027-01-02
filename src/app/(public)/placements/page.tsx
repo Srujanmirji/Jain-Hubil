@@ -57,8 +57,8 @@ export default async function PlacementsPage() {
         shortTitle="Placements"
         eyebrow="Placements & Careers"
         description="Corporate readiness, industry exposure and career opportunities for BBA students."
-        imageSrc="/images/client/albums/connect-to-career-2024-25/photo-1.jpg"
-        imagePosition="center 35%"
+        imageSrc="/images/events/career-opportunity-2025-26/1.webp"
+        imagePosition="center 78%"
         actions={
           <a href="#placement-records" className="jgi-button">
             <span>Placement records</span>
@@ -173,8 +173,8 @@ export default async function PlacementsPage() {
               <figure className="overflow-hidden border border-jain-blue/15 bg-jain-ice/40 ">
                 <div className="relative aspect-[16/10] w-full bg-jain-navy">
                   <Image
-                    src="/images/client/highlights/recruiters-placements.jpeg"
-                    alt="Corporate recruiters engaging with BBA students during campus placements at JAIN College, Hubballi"
+                    src="/images/events/connect-to-career-2024-25/5.webp"
+                    alt="A student interview at Connect to Career, 2024–25"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"

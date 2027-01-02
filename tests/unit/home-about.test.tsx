@@ -74,11 +74,28 @@ describe('JAIN Hubballi BBA Homepage & About Page', () => {
       expect(screen.getByRole('heading', { name: /Our Mission/i })).toBeInTheDocument();
       expect(screen.getByText(SEED_DATA.siteSettings.about_content.vision)).toBeInTheDocument();
 
+      // College overview sits between Vision & Mission and the leadership messages
+      const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+      const position = headings.indexOf('JAIN College Hubballi overview');
+      expect(headings[position - 1]).toBe('Vision & Mission');
+      expect(headings[position + 1]).toBe('Messages from Our Leadership');
+      expect(container).toHaveTextContent(/Our core values: Achievement, Integrity, Fairness/);
+
+      // Header menu targets
+      expect(container.querySelector('#chairman-message')).toHaveTextContent('Dr. Chenraj Roychand');
+      expect(container.querySelector('#director-message')).toHaveTextContent('Dr. Maya Kulhalli');
+
       // Current leadership messages
       expect(screen.getAllByText(/Dr\. Chenraj Roychand/i).length).toBeGreaterThanOrEqual(1);
       expect(container).not.toHaveTextContent(/Dinesh Nilkant|Vidyanagar|JGI Group/i);
       expect(screen.getAllByText(/Maya Kulhalli/i).length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText(/Dr\. Tanuja B/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText('Principal and Director')).toBeInTheDocument();
+      expect(container).not.toHaveTextContent(/Tanuja/i);
+      expect(screen.getByRole('link', { name: 'Jain degree college' })).toHaveAttribute(
+        'href',
+        'https://jaindegreecollege.ac.in/',
+      );
+      expect(container).toHaveTextContent(/welcoming you to the campus soon\./);
 
       expect(screen.queryByRole('heading', { name: /Organizational Chart/i })).not.toBeInTheDocument();
       expect(screen.queryByText('AICTE Governance Transparency')).not.toBeInTheDocument();
