@@ -11,7 +11,6 @@ export const navigation = [
       {
         name: 'The college',
         links: [
-          ['Institutional Overview', '/about#overview-heading'],
           ['Jain Group of Institutions', '/about#overview-heading'],
           ['Vision and Mission', '/about#vision-mission-heading'],
           ['JAIN College Hubballi Overview', '/about#hubballi-overview-heading'],

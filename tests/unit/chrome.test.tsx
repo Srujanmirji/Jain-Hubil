@@ -64,7 +64,6 @@ describe('JAIN Hubballi Layout Chrome & Accessibility', () => {
       const panel = document.getElementById(about.getAttribute('aria-controls')!)!;
       const labels = within(panel).getAllByRole('link').map((link) => link.textContent);
       expect(labels).toEqual([
-        'Institutional Overview',
         'Jain Group of Institutions',
         'Vision and Mission',
         'JAIN College Hubballi Overview',
