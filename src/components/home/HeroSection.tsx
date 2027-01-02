@@ -25,9 +25,9 @@ interface HeroSlide {
 
 const CAMPUS_SLIDES: HeroSlide[] = [
   {
-    src: '/images/hero/college-batch-2025-26.webp',
-    title: 'Students at the JAIN College, Hubballi entrance, 2025–26',
-    focus: 'center 45%',
+    src: '/images/client/highlights/campus-group.jpg',
+    title: 'BBA students at the JAIN College, Hubballi campus entrance',
+    focus: 'center 42%',
   },
   {
     src: '/images/hero/nss-state-award.webp',
@@ -51,6 +51,11 @@ const CAMPUS_SLIDES: HeroSlide[] = [
     src: '/images/hero/nss-award.webp',
     title: 'JAIN College, Hubballi honoured at the Karnatak University, Dharwad NSS awards',
     focus: 'center 40%',
+  },
+  {
+    src: '/images/hero/college-batch-2025-26.webp',
+    title: 'Students at the JAIN College, Hubballi entrance, 2025–26',
+    focus: 'center 45%',
   },
 ];
 
