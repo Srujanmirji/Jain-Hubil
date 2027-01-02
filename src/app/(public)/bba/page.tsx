@@ -72,18 +72,17 @@ export default async function BbaPage() {
   return (
     <>
       <PublicPageHeader
-        title={bba.programName}
-        shortTitle="BBA programme"
+        title="BBA programme"
         eyebrow={bba.programName}
-        heroStat={{ value: '03', label: 'YEARS' }}
         description={`${bba.duration} · ${institution.affiliation}`}
-        imageSrc="/images/events/bba-orientation-2026-27/3.webp"
-        imagePosition="center 40%"
+        imageSrc="/images/events/bba-freshers-2026-27/1.webp"
+        imagePosition="center 74%"
+        isPhotoFull
         actions={
-          <Link className="jgi-button" href="/admissions">
-            <span>BBA admissions</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <>
+            <Link href="/admissions" className="jgi-button">BBA admissions</Link>
+            <a href="#course-structure" className="jgi-text-link">Course structure</a>
+          </>
         }
       />
 

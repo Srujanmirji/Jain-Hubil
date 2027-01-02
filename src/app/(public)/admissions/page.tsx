@@ -47,13 +47,12 @@ export default async function AdmissionsPage() {
   return (
     <>
       <PublicPageHeader
-        variant="split"
         title="BBA admissions"
         eyebrow="Admissions & Fees"
         description={admissions.duration}
-        imageSrc="/images/events/basha-fusion-2026-27/4.webp"
-        imageAlt="Students at the Basha Fusion event at JAIN College, Hubballi, 2026–27"
-        imagePosition="center 35%"
+        imageSrc="/images/events/infinity-fest-2025-26/10.webp"
+        imagePosition="center 40%"
+        isPhotoFull
         actions={
           <>
             <a href="#enquiry-form" className="jgi-button">Ask about admissions</a>

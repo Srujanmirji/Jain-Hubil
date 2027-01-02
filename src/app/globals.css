@@ -1138,6 +1138,29 @@ html.focus-highlight *:focus-visible {
   }
 }
 
+/* Full photo header: BBA programme and BBA admissions. */
+.jgi-inner-header--photo {
+  display: flex;
+  min-height: clamp(27rem, 40vw, 38rem);
+}
+.jgi-inner-header--photo > .jgi-wrap {
+  display: flex;
+  flex-direction: column;
+}
+.jgi-inner-header--photo .jgi-inner-heading { margin-top: auto; }
+.jgi-inner-header--photo .jgi-inner-header-media { inset: 0; }
+.jgi-inner-header--photo .jgi-inner-header-media::after {
+  background:
+    linear-gradient(90deg, rgb(var(--jain-night-rgb) / 0.84) 0%, rgb(var(--jain-night-rgb) / 0.56) 26%, rgb(var(--jain-night-rgb) / 0.06) 56%, transparent 100%),
+    linear-gradient(180deg, rgb(var(--jain-night-rgb) / 0.3) 0%, transparent 30%, transparent 65%, rgb(var(--jain-night-rgb) / 0.35) 100%);
+}
+@media (max-width: 57rem) {
+  .jgi-inner-header--photo { min-height: 33rem; }
+  .jgi-inner-header--photo .jgi-inner-header-media::after {
+    background: linear-gradient(180deg, rgb(var(--jain-night-rgb) / 0.88) 0%, rgb(var(--jain-night-rgb) / 0.7) 12%, rgb(var(--jain-night-rgb) / 0.12) 28%, rgb(var(--jain-night-rgb) / 0.7) 55%, rgb(var(--jain-night-rgb) / 0.92) 100%);
+  }
+}
+
 .jgi-breadcrumb ol, .jgi-breadcrumb li { display: flex; align-items: center; gap: 0.4rem; }
 .jgi-breadcrumb ol { flex-wrap: wrap; column-gap: 0.5rem; row-gap: 0; }
 .jgi-breadcrumb li { font-size: 0.8125rem; min-width: 0; overflow-wrap: anywhere; color: var(--jain-powder); }
